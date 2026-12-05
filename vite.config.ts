@@ -18,6 +18,20 @@ export default defineConfig({
       // "update available" banner instead of silently swapping code mid-run.
       registerType: 'prompt',
       includeAssets: ['icon.svg'],
+      workbox: {
+        // Keep sprites once they've been seen, so the party still shows offline.
+        runtimeCaching: [
+          {
+            urlPattern: /^https:\/\/raw\.githubusercontent\.com\/PokeAPI\/sprites\//,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'pokemon-sprites',
+              expiration: { maxEntries: 1200, maxAgeSeconds: 60 * 60 * 24 * 365 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+        ],
+      },
       manifest: {
         name: 'Nuzlocke Tracker',
         short_name: 'Nuzlocke',

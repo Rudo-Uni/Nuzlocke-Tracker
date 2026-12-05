@@ -3,6 +3,7 @@ import { TYPES } from '../lib/data';
 import { matchup, partyWeakness, sendIn, weaknessLevel } from '../lib/battle';
 import { displayName, getEncounter } from '../lib/runs';
 import type { Run } from '../lib/types';
+import { Sprite } from './Sprite';
 import { TypeBadge } from './TypeBadge';
 
 export function BattleHelper({ run }: { run: Run }) {
@@ -25,6 +26,8 @@ export function BattleHelper({ run }: { run: Run }) {
         />
         {enemy.trim() && !result && <p className="unknown-type big">? Not in the Pokédex</p>}
         {result && (
+          <div className="enemy-result">
+          <Sprite name={result.name} size={128} className="enemy-sprite" />
           <div className="matchup">
             <Row label="Types">
               <TypeBadge type={result.type1} />
@@ -47,6 +50,7 @@ export function BattleHelper({ run }: { run: Run }) {
                 <span className="muted">No party member has a type it's weak to.</span>
               )}
             </Row>
+          </div>
           </div>
         )}
         <p className="muted small">Goes by types only: abilities (like Levitate) and moves aren't counted.</p>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import expected from '../../tests/expected-results.json';
-import { LOCATIONS, POKEDEX } from './data';
+import { LOCATIONS, POKEDEX, SPRITE_BASE, spriteUrl } from './data';
 import { duplicateKey, evolutionOptions, findDuplicates, isDuplicate, isUnexpectedForm } from './evolution';
 import { emptyEncounter } from './runs';
 
@@ -24,6 +24,17 @@ describe('whole Pokédex sanity (catches shifted-row bugs like the Pawmi one)', 
 
   it('every name is unique', () => {
     expect(names.size).toBe(POKEDEX.length);
+  });
+
+  it('every entry has its own sprite: species use their dex number, forms a 10000+ id', () => {
+    const ids = POKEDEX.map((p) => p.spriteId);
+    expect(new Set(ids).size).toBe(POKEDEX.length);
+    for (const p of POKEDEX) {
+      if (p.form) expect(p.spriteId, p.name).toBeGreaterThan(10000);
+      else expect(p.spriteId, p.name).toBe(p.id);
+    }
+    expect(spriteUrl('Vulpix (Alolan)')).toBe(`${SPRITE_BASE}10103.png`);
+    expect(spriteUrl('Krillia')).toBeUndefined();
   });
 
   it('every evolution target exists and shares the evolution line', () => {

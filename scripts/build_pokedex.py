@@ -6,6 +6,8 @@ Usage:
 
 Output (relative to the repo root):
     data/pokedex.json     1,025 species + 77 alternate forms whose typing differs
+                          (spriteId = PokeAPI pokemon id: the dex number for species,
+                          10000+ for forms; used for sprite image URLs)
     data/type-chart.json  modern (Gen 6+) 18x18 type chart
 
 This is the same logic used for the Google Sheets trackers, which were
@@ -130,7 +132,7 @@ def main():
         evo += EXTRA_EVOLUTIONS.get(n, [])
         ty = poke_types[sid]
         dex.append({"id": sid, "name": n, "species": n, "form": None, "evolutionLine": line_of[sid],
-                    "type1": ty[1], "type2": ty.get(2), "evolvesInto": evo})
+                    "type1": ty[1], "type2": ty.get(2), "evolvesInto": evo, "spriteId": sid})
     for f in forms:
         evo = []
         if f["region"]:
@@ -143,7 +145,8 @@ def main():
         base = names[f["sid"]]
         dex.append({"id": f["sid"], "name": f["name"], "species": base,
                     "form": f["name"][len(base) + 2:-1], "evolutionLine": line_of[f["sid"]],
-                    "type1": f["types"][1], "type2": f["types"].get(2), "evolvesInto": evo})
+                    "type1": f["types"][1], "type2": f["types"].get(2), "evolvesInto": evo,
+                    "spriteId": f["pid"]})
 
     chart = {a: {d: 1.0 for d in TYPE_ORDER} for a in TYPE_ORDER}
     for r in t["type_efficacy"]:

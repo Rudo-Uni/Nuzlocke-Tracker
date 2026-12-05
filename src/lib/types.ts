@@ -9,6 +9,8 @@ export interface PokedexEntry {
   type1: string;
   type2: string | null;
   evolvesInto: string[];
+  /** PokéAPI pokemon id: the dex number for species, 10000+ for forms. */
+  spriteId: number;
 }
 
 export type LocationKind = 'wild' | 'water' | 'gift' | 'custom';

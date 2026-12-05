@@ -256,6 +256,13 @@ main {
   color: var(--muted);
   border-style: dashed;
 }
+.party-sprites {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 96px;
+}
+.fusion-plus { color: var(--muted); font-weight: 700; margin: 0 -4px; }
 .party-name { font-weight: 700; }
 .party-species { font-size: 13px; }
 .party-foot {
@@ -338,6 +345,24 @@ select.status-failed { color: var(--failed); font-weight: 600; }
   border-top: 1px solid var(--border);
 }
 
+/* ---- Sprites ---- */
+.sprite {
+  image-rendering: pixelated;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.sprite-missing {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 28px;
+  font-weight: 700;
+  border: 2px dashed var(--border);
+  border-radius: 50%;
+  transform: scale(0.6);
+}
+
 /* ---- Types ---- */
 .types { display: inline-flex; gap: 4px; flex-wrap: wrap; }
 .type-badge {
@@ -366,7 +391,13 @@ select.status-failed { color: var(--failed); font-weight: 600; }
 }
 .battle h2 { margin-bottom: 10px; }
 .enemy-input { width: 100%; font-size: 16px; padding: 8px 10px; }
-.matchup { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.enemy-result {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  margin-top: 12px;
+}
+.matchup { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .matchup-row { display: flex; gap: 12px; align-items: baseline; }
 .matchup-label { width: 80px; flex-shrink: 0; color: var(--muted); font-weight: 600; }
 .matchup-values { display: flex; gap: 4px; flex-wrap: wrap; }

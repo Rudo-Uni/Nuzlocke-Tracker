@@ -1,6 +1,7 @@
 import { findPokemon } from '../lib/data';
 import { MAX_PARTY, displayName, getEncounter, runLocations, statusCounts, toggleParty } from '../lib/runs';
 import type { Run } from '../lib/types';
+import { Sprite } from './Sprite';
 import { PokemonTypes, TYPE_COLORS } from './TypeBadge';
 
 interface Props {
@@ -39,6 +40,17 @@ export function PartyPanel({ run, onChange }: Props) {
           return (
             <div key={id} className="party-card">
               {fusions && <FusionBar head={enc.pokemon} body={enc.body} />}
+              <div className="party-sprites">
+                {fusions && enc.body.trim() ? (
+                  <>
+                    <Sprite name={enc.pokemon} size={88} />
+                    <span className="fusion-plus">+</span>
+                    <Sprite name={enc.body} size={88} />
+                  </>
+                ) : (
+                  <Sprite name={name} />
+                )}
+              </div>
               <div className="party-name">{enc.nickname || name || '?'}</div>
               <div className="party-species">
                 {fusions ? [enc.pokemon, enc.body].filter(Boolean).join(' + ') : name}

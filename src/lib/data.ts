@@ -35,6 +35,16 @@ export function findPokemon(name: string | null | undefined): PokedexEntry | und
   return byName.get(name.trim().toLowerCase());
 }
 
+// Pixel sprites from PokéAPI's sprite repository. Every Pokédex entry
+// (all 1,025 species and 77 forms) has one there.
+export const SPRITE_BASE = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/';
+
+/** Sprite image address for a Pokémon, or undefined if the name isn't in the Pokédex. */
+export function spriteUrl(name: string | null | undefined): string | undefined {
+  const mon = findPokemon(name);
+  return mon ? `${SPRITE_BASE}${mon.spriteId}.png` : undefined;
+}
+
 /** Every Pokédex name, for the searchable picker. */
 export const ALL_NAMES = POKEDEX.map((p) => p.name);
 
