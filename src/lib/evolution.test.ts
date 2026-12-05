@@ -1,0 +1,62 @@
+import { describe, expect, it } from 'vitest';
+import expected from '../../tests/expected-results.json';
+import { LOCATIONS, POKEDEX } from './data';
+import { duplicateKey, evolutionOptions, findDuplicates, isDuplicate, isUnexpectedForm } from './evolution';
+import { emptyEncounter } from './runs';
+
+describe('evolution options (expected-results.json)', () => {
+  for (const [name, want] of Object.entries(expected.evolutionOptions)) {
+    it(name, () => expect(evolutionOptions(name)).toEqual(want));
+  }
+});
+
+describe('duplicate check (expected-results.json)', () => {
+  for (const c of expected.duplicateCheck.cases) {
+    it(`${c.a} vs ${c.b}`, () => {
+      expect(isDuplicate(c.a, c.b)).toBe(c.duplicate);
+      if (c.duplicate) expect(duplicateKey(c.a)).toBe(c.line);
+    });
+  }
+});
+
+describe('whole Pokédex sanity (catches shifted-row bugs like the Pawmi one)', () => {
+  const names = new Set(POKEDEX.map((p) => p.name));
+
+  it('every name is unique', () => {
+    expect(names.size).toBe(POKEDEX.length);
+  });
+
+  it('every evolution target exists and shares the evolution line', () => {
+    const byName = new Map(POKEDEX.map((p) => [p.name, p]));
+    for (const mon of POKEDEX) {
+      for (const target of mon.evolvesInto) {
+        expect(byName.has(target), `${mon.name} -> ${target}`).toBe(true);
+        expect(byName.get(target)!.evolutionLine, `${mon.name} -> ${target}`).toBe(mon.evolutionLine);
+      }
+    }
+  });
+});
+
+describe('current form warning', () => {
+  it('blank is fine', () => expect(isUnexpectedForm('Pikachu', '')).toBe(false));
+  it('a listed evolution is fine', () => expect(isUnexpectedForm('Pikachu', 'raichu (alolan)')).toBe(false));
+  it('anything else warns', () => expect(isUnexpectedForm('Pikachu', 'Gengar')).toBe(true));
+});
+
+describe('findDuplicates', () => {
+  const locs = LOCATIONS['emerald-randolocke'].slice(0, 4);
+  const enc = (pokemon: string, status: '' | 'Alive' | 'Failed' = 'Alive') => ({ ...emptyEncounter(), pokemon, status });
+
+  it('flags clashing lines both ways and ignores failed encounters', () => {
+    const dupes = findDuplicates(
+      {
+        [locs[0].id]: enc('Pichu'),
+        [locs[1].id]: enc('Raichu (Alolan)'),
+        [locs[2].id]: enc('Pikachu', 'Failed'),
+        [locs[3].id]: enc('Lotad'),
+      },
+      locs,
+    );
+    expect(dupes).toEqual({ [locs[0].id]: [locs[1].id], [locs[1].id]: [locs[0].id] });
+  });
+});

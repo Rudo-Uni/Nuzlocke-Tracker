@@ -1,0 +1,45 @@
+{
+ "games": [
+  {
+   "id": "emerald-randolocke",
+   "name": "Pokémon Randolocke",
+   "baseGame": "Pokémon Emerald (US), patched",
+   "platform": "GBA (mGBA recommended)",
+   "download": "https://www.pokecommunity.com/threads/pok%C3%A9mon-randolocke-v1-1.537596/",
+   "locationsFile": "emerald-randolocke-locations.json",
+   "pokedex": "All 1,025 species plus regional and other alternate forms (pokedex.json)",
+   "fusions": false,
+   "trackTypes": true,
+   "features": [
+    "Randomizer built into the game: each new save gets its own randomization, so no re-patching between runs",
+    "Level caps at each gym, plus a Cap Candy that levels a Pokemon straight to the current cap",
+    "Portable heal (Porta Heal); options to stop it reviving fainted Pokemon",
+    "Options to enforce nicknames, first-encounter-only per location, and no bag in trainer battles",
+    "Abilities and trainers (including gym leaders) are randomized too",
+    "Built on the modern pokeemerald-expansion engine, so it uses the modern type chart with Fairy"
+   ],
+   "knownIssues": [
+    "v1.1 reported moves re-randomizing on reset; the dev said a fix was planned for v1.2",
+    "How it handles trade evolutions is not confirmed; check the readme in the download"
+   ]
+  },
+  {
+   "id": "infinite-fusion",
+   "name": "Pokémon Infinite Fusion",
+   "baseGame": "Standalone fan game (Pokémon Essentials / RPG Maker XP), set in Kanto with Johto and Sevii post-game",
+   "platform": "PC",
+   "locationsFile": "infinite-fusion-locations.json",
+   "pokedex": "The game has its own roster (not every Gen 1-9 species). The tracker uses free text with Gen 1-9 names as suggestions",
+   "fusions": true,
+   "fusionModel": "Each catch is a head Pokemon and an optional body Pokemon (head first, body second)",
+   "trackTypes": false,
+   "features": [
+    "Modes chosen when starting a new game while another save exists: Classic, Remix, Randomizer",
+    "Randomizer can randomize wild Pokemon, trainers and items separately; Randomness Degree limits how far base stat totals can drift",
+    "Viewing Randomizer options flags the save as Random and blocks the Pokedex completion reward",
+    "Debug mode (add '$DEBUG = true' under 'def mainfunction' in Data/Scripts/999_Main/999_Main) can add Rare Candies; its warp tool is buggy",
+    "No built-in level cap was confirmed; honour-system caps are the usual approach"
+   ]
+  }
+ ]
+}

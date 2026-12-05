@@ -1,0 +1,519 @@
+{
+ "game": "emerald-randolocke",
+ "region": "Hoenn",
+ "note": "Rough story order. Postgame areas are left out. Randolocke randomizes what appears at each location, not the locations themselves.",
+ "locations": [
+  {
+   "id": "hoenn_starter",
+   "order": 1,
+   "name": "Starter",
+   "region": "Hoenn",
+   "kind": "gift",
+   "note": "Gift from Prof. Birch on Route 101"
+  },
+  {
+   "id": "hoenn_route-101",
+   "order": 2,
+   "name": "Route 101",
+   "region": "Hoenn",
+   "kind": "wild",
+   "note": null
+  },
+  {
+   "id": "hoenn_route-103",
+   "order": 3,
+   "name": "Route 103",
+   "region": "Hoenn",
+   "kind": "wild",
+   "note": null
+  },
+  {
+   "id": "hoenn_oldale-town",
+   "order": 4,
+   "name": "Oldale Town",
+   "region": "Hoenn",
+   "kind": "wild",
+   "note": "Added during play (spelled \"Ordale Town\" in the sheet)"
+  },
+  {
+   "id": "hoenn_route-102",
+   "order": 5,
+   "name": "Route 102",
+   "region": "Hoenn",
+   "kind": "wild",
+   "note": null
+  },
+  {
+   "id": "hoenn_petalburg-city",
+   "order": 6,
+   "name": "Petalburg City",
+   "region": "Hoenn",
+   "kind": "water",
+   "note": "Water only (Surf/fishing)"
+  },
+  {
+   "id": "hoenn_route-104",
+   "order": 7,
+   "name": "Route 104",
+   "region": "Hoenn",
+   "kind": "wild",
+   "note": null
+  },
+  {
+   "id": "hoenn_petalburg-woods",
+   "order": 8,
+   "name": "Petalburg Woods",
+   "region": "Hoenn",
+   "kind": "wild",
+   "note": null
+  },
+  {
+   "id": "hoenn_route-116",
+   "order": 9,
+   "name": "Route 116",
+   "region": "Hoenn",
+   "kind": "wild",
+   "note": null
+  },
+  {
+   "id": "hoenn_rusturf-tunnel",
+   "order": 10,
+   "name": "Rusturf Tunnel",
+   "region": "Hoenn",
+   "kind": "wild",
+   "note": null
+  },
+  {
+   "id": "hoenn_dewford-town",
+   "order": 11,
+   "name": "Dewford Town",
+   "region": "Hoenn",
+   "kind": "water",
+   "note": "Fishing only"
+  },
+  {
+   "id": "hoenn_route-106",
+   "order": 12,
+   "name": "Route 106",
+   "region": "Hoenn",
+   "kind": "water",
+   "note": "Water only"
+  },
+  {
+   "id": "hoenn_granite-cave",
+   "order": 13,
+   "name": "Granite Cave",
+   "region": "Hoenn",
+   "kind": "wild",
+   "note": null
+  },
+  {
+   "id": "hoenn_route-107",
+   "order": 14,
+   "name": "Route 107",
+   "region": "Hoenn",
+   "kind": "water",
+   "note": "Water only"
+  },
+  {
+   "id": "hoenn_route-109",
+   "order": 15,
+   "name": "Route 109",
+   "region": "Hoenn",
+   "kind": "wild",
+   "note": null
+  },
+  {
+   "id": "hoenn_slateport-city",
+   "order": 16,
+   "name": "Slateport City",
+   "region": "Hoenn",
+   "kind": "water",
+   "note": "Water only"
+  },
+  {
+   "id": "hoenn_route-110",
+   "order": 17,
+   "name": "Route 110",
+   "region": "Hoenn",
+   "kind": "wild",
+   "note": null
+  },
+  {
+   "id": "hoenn_route-117",
+   "order": 18,
+   "name": "Route 117",
+   "region": "Hoenn",
+   "kind": "wild",
+   "note": null
+  },
+  {
+   "id": "hoenn_route-111",
+   "order": 19,
+   "name": "Route 111",
+   "region": "Hoenn",
+   "kind": "wild",
+   "note": "Desert needs Go-Goggles"
+  },
+  {
+   "id": "hoenn_route-112",
+   "order": 20,
+   "name": "Route 112",
+   "region": "Hoenn",
+   "kind": "wild",
+   "note": null
+  },
+  {
+   "id": "hoenn_fiery-path",
+   "order": 21,
+   "name": "Fiery Path",
+   "region": "Hoenn",
+   "kind": "wild",
+   "note": null
+  },
+  {
+   "id": "hoenn_route-113",
+   "order": 22,
+   "name": "Route 113",
+   "region": "Hoenn",
+   "kind": "wild",
+   "note": null
+  },
+  {
+   "id": "hoenn_route-114",
+   "order": 23,
+   "name": "Route 114",
+   "region": "Hoenn",
+   "kind": "wild",
+   "note": null
+  },
+  {
+   "id": "hoenn_meteor-falls",
+   "order": 24,
+   "name": "Meteor Falls",
+   "region": "Hoenn",
+   "kind": "wild",
+   "note": null
+  },
+  {
+   "id": "hoenn_jagged-pass",
+   "order": 25,
+   "name": "Jagged Pass",
+   "region": "Hoenn",
+   "kind": "wild",
+   "note": null
+  },
+  {
+   "id": "hoenn_lavaridge-egg",
+   "order": 26,
+   "name": "Lavaridge Egg",
+   "region": "Hoenn",
+   "kind": "gift",
+   "note": "Gift egg from old lady in Lavaridge"
+  },
+  {
+   "id": "hoenn_mirage-tower",
+   "order": 27,
+   "name": "Mirage Tower",
+   "region": "Hoenn",
+   "kind": "gift",
+   "note": "Fossil gift (Route 111 desert)"
+  },
+  {
+   "id": "hoenn_route-105",
+   "order": 28,
+   "name": "Route 105",
+   "region": "Hoenn",
+   "kind": "water",
+   "note": "Water only"
+  },
+  {
+   "id": "hoenn_route-108",
+   "order": 29,
+   "name": "Route 108",
+   "region": "Hoenn",
+   "kind": "water",
+   "note": "Water only"
+  },
+  {
+   "id": "hoenn_abandoned-ship",
+   "order": 30,
+   "name": "Abandoned Ship",
+   "region": "Hoenn",
+   "kind": "wild",
+   "note": null
+  },
+  {
+   "id": "hoenn_route-115",
+   "order": 31,
+   "name": "Route 115",
+   "region": "Hoenn",
+   "kind": "wild",
+   "note": null
+  },
+  {
+   "id": "hoenn_route-118",
+   "order": 32,
+   "name": "Route 118",
+   "region": "Hoenn",
+   "kind": "wild",
+   "note": null
+  },
+  {
+   "id": "hoenn_new-mauville",
+   "order": 33,
+   "name": "New Mauville",
+   "region": "Hoenn",
+   "kind": "wild",
+   "note": null
+  },
+  {
+   "id": "hoenn_route-119",
+   "order": 34,
+   "name": "Route 119",
+   "region": "Hoenn",
+   "kind": "wild",
+   "note": null
+  },
+  {
+   "id": "hoenn_weather-institute",
+   "order": 35,
+   "name": "Weather Institute",
+   "region": "Hoenn",
+   "kind": "gift",
+   "note": "Castform gift"
+  },
+  {
+   "id": "hoenn_route-120",
+   "order": 36,
+   "name": "Route 120",
+   "region": "Hoenn",
+   "kind": "wild",
+   "note": null
+  },
+  {
+   "id": "hoenn_route-121",
+   "order": 37,
+   "name": "Route 121",
+   "region": "Hoenn",
+   "kind": "wild",
+   "note": null
+  },
+  {
+   "id": "hoenn_safari-zone",
+   "order": 38,
+   "name": "Safari Zone",
+   "region": "Hoenn",
+   "kind": "wild",
+   "note": null
+  },
+  {
+   "id": "hoenn_route-122",
+   "order": 39,
+   "name": "Route 122",
+   "region": "Hoenn",
+   "kind": "water",
+   "note": "Water only"
+  },
+  {
+   "id": "hoenn_mt-pyre",
+   "order": 40,
+   "name": "Mt. Pyre",
+   "region": "Hoenn",
+   "kind": "wild",
+   "note": null
+  },
+  {
+   "id": "hoenn_route-123",
+   "order": 41,
+   "name": "Route 123",
+   "region": "Hoenn",
+   "kind": "wild",
+   "note": null
+  },
+  {
+   "id": "hoenn_lilycove-city",
+   "order": 42,
+   "name": "Lilycove City",
+   "region": "Hoenn",
+   "kind": "water",
+   "note": "Water only"
+  },
+  {
+   "id": "hoenn_magma-hideout",
+   "order": 43,
+   "name": "Magma Hideout",
+   "region": "Hoenn",
+   "kind": "wild",
+   "note": null
+  },
+  {
+   "id": "hoenn_route-124",
+   "order": 44,
+   "name": "Route 124",
+   "region": "Hoenn",
+   "kind": "water",
+   "note": "Water only"
+  },
+  {
+   "id": "hoenn_mossdeep-city",
+   "order": 45,
+   "name": "Mossdeep City",
+   "region": "Hoenn",
+   "kind": "water",
+   "note": "Water only"
+  },
+  {
+   "id": "hoenn_route-125",
+   "order": 46,
+   "name": "Route 125",
+   "region": "Hoenn",
+   "kind": "water",
+   "note": "Water only"
+  },
+  {
+   "id": "hoenn_shoal-cave",
+   "order": 47,
+   "name": "Shoal Cave",
+   "region": "Hoenn",
+   "kind": "wild",
+   "note": null
+  },
+  {
+   "id": "hoenn_route-126",
+   "order": 48,
+   "name": "Route 126",
+   "region": "Hoenn",
+   "kind": "water",
+   "note": "Water only"
+  },
+  {
+   "id": "hoenn_underwater",
+   "order": 49,
+   "name": "Underwater",
+   "region": "Hoenn",
+   "kind": "wild",
+   "note": "Dive spots on Routes 124/126"
+  },
+  {
+   "id": "hoenn_route-127",
+   "order": 50,
+   "name": "Route 127",
+   "region": "Hoenn",
+   "kind": "water",
+   "note": "Water only"
+  },
+  {
+   "id": "hoenn_route-128",
+   "order": 51,
+   "name": "Route 128",
+   "region": "Hoenn",
+   "kind": "water",
+   "note": "Water only"
+  },
+  {
+   "id": "hoenn_seafloor-cavern",
+   "order": 52,
+   "name": "Seafloor Cavern",
+   "region": "Hoenn",
+   "kind": "wild",
+   "note": null
+  },
+  {
+   "id": "hoenn_sootopolis-city",
+   "order": 53,
+   "name": "Sootopolis City",
+   "region": "Hoenn",
+   "kind": "water",
+   "note": "Water only"
+  },
+  {
+   "id": "hoenn_cave-of-origin",
+   "order": 54,
+   "name": "Cave of Origin",
+   "region": "Hoenn",
+   "kind": "wild",
+   "note": null
+  },
+  {
+   "id": "hoenn_route-129",
+   "order": 55,
+   "name": "Route 129",
+   "region": "Hoenn",
+   "kind": "water",
+   "note": "Water only"
+  },
+  {
+   "id": "hoenn_route-130",
+   "order": 56,
+   "name": "Route 130",
+   "region": "Hoenn",
+   "kind": "water",
+   "note": "Water only"
+  },
+  {
+   "id": "hoenn_route-131",
+   "order": 57,
+   "name": "Route 131",
+   "region": "Hoenn",
+   "kind": "water",
+   "note": "Water only"
+  },
+  {
+   "id": "hoenn_pacifidlog-town",
+   "order": 58,
+   "name": "Pacifidlog Town",
+   "region": "Hoenn",
+   "kind": "water",
+   "note": "Water only"
+  },
+  {
+   "id": "hoenn_route-132",
+   "order": 59,
+   "name": "Route 132",
+   "region": "Hoenn",
+   "kind": "water",
+   "note": "Water only"
+  },
+  {
+   "id": "hoenn_route-133",
+   "order": 60,
+   "name": "Route 133",
+   "region": "Hoenn",
+   "kind": "water",
+   "note": "Water only"
+  },
+  {
+   "id": "hoenn_route-134",
+   "order": 61,
+   "name": "Route 134",
+   "region": "Hoenn",
+   "kind": "water",
+   "note": "Water only"
+  },
+  {
+   "id": "hoenn_sky-pillar",
+   "order": 62,
+   "name": "Sky Pillar",
+   "region": "Hoenn",
+   "kind": "wild",
+   "note": null
+  },
+  {
+   "id": "hoenn_ever-grande-city",
+   "order": 63,
+   "name": "Ever Grande City",
+   "region": "Hoenn",
+   "kind": "water",
+   "note": "Water only"
+  },
+  {
+   "id": "hoenn_victory-road",
+   "order": 64,
+   "name": "Victory Road",
+   "region": "Hoenn",
+   "kind": "wild",
+   "note": null
+  }
+ ]
+}

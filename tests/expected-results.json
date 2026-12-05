@@ -1,0 +1,453 @@
+{
+ "description": "Expected outputs, checked against the audited Google Sheets Battle tab (Dec 2026). Uses the modern type chart; abilities are ignored.",
+ "matchups": {
+  "Gyarados": {
+   "type1": "Water",
+   "type2": "Flying",
+   "weak4x": [
+    "Electric"
+   ],
+   "weak2x": [
+    "Rock"
+   ],
+   "resists": [
+    "Fire",
+    "Water",
+    "Fighting",
+    "Bug",
+    "Steel"
+   ],
+   "immune": [
+    "Ground"
+   ]
+  },
+  "Ferrothorn": {
+   "type1": "Grass",
+   "type2": "Steel",
+   "weak4x": [
+    "Fire"
+   ],
+   "weak2x": [
+    "Fighting"
+   ],
+   "resists": [
+    "Normal",
+    "Water",
+    "Electric",
+    "Grass (1/4)",
+    "Psychic",
+    "Rock",
+    "Dragon",
+    "Steel",
+    "Fairy"
+   ],
+   "immune": [
+    "Poison"
+   ]
+  },
+  "Gengar": {
+   "type1": "Ghost",
+   "type2": "Poison",
+   "weak4x": [],
+   "weak2x": [
+    "Ground",
+    "Psychic",
+    "Ghost",
+    "Dark"
+   ],
+   "resists": [
+    "Grass",
+    "Poison (1/4)",
+    "Bug (1/4)",
+    "Fairy"
+   ],
+   "immune": [
+    "Normal",
+    "Fighting"
+   ]
+  },
+  "Marowak (Alolan)": {
+   "type1": "Fire",
+   "type2": "Ghost",
+   "weak4x": [],
+   "weak2x": [
+    "Water",
+    "Ground",
+    "Rock",
+    "Ghost",
+    "Dark"
+   ],
+   "resists": [
+    "Fire",
+    "Grass",
+    "Ice",
+    "Poison",
+    "Bug (1/4)",
+    "Steel",
+    "Fairy"
+   ],
+   "immune": [
+    "Normal",
+    "Fighting"
+   ]
+  },
+  "Shedinja": {
+   "type1": "Bug",
+   "type2": "Ghost",
+   "weak4x": [],
+   "weak2x": [
+    "Fire",
+    "Flying",
+    "Rock",
+    "Ghost",
+    "Dark"
+   ],
+   "resists": [
+    "Grass",
+    "Poison",
+    "Ground",
+    "Bug"
+   ],
+   "immune": [
+    "Normal",
+    "Fighting"
+   ]
+  },
+  "Swampert": {
+   "type1": "Water",
+   "type2": "Ground",
+   "weak4x": [
+    "Grass"
+   ],
+   "weak2x": [],
+   "resists": [
+    "Fire",
+    "Poison",
+    "Rock",
+    "Steel"
+   ],
+   "immune": [
+    "Electric"
+   ]
+  },
+  "Gardevoir": {
+   "type1": "Psychic",
+   "type2": "Fairy",
+   "weak4x": [],
+   "weak2x": [
+    "Poison",
+    "Ghost",
+    "Steel"
+   ],
+   "resists": [
+    "Fighting (1/4)",
+    "Psychic"
+   ],
+   "immune": [
+    "Dragon"
+   ]
+  },
+  "Raichu (Alolan)": {
+   "type1": "Electric",
+   "type2": "Psychic",
+   "weak4x": [],
+   "weak2x": [
+    "Ground",
+    "Bug",
+    "Ghost",
+    "Dark"
+   ],
+   "resists": [
+    "Electric",
+    "Fighting",
+    "Flying",
+    "Psychic",
+    "Steel"
+   ],
+   "immune": []
+  },
+  "Skarmory": {
+   "type1": "Steel",
+   "type2": "Flying",
+   "weak4x": [],
+   "weak2x": [
+    "Fire",
+    "Electric"
+   ],
+   "resists": [
+    "Normal",
+    "Grass (1/4)",
+    "Flying",
+    "Psychic",
+    "Bug (1/4)",
+    "Dragon",
+    "Steel",
+    "Fairy"
+   ],
+   "immune": [
+    "Poison",
+    "Ground"
+   ]
+  },
+  "Ninetales (Alolan)": {
+   "type1": "Ice",
+   "type2": "Fairy",
+   "weak4x": [
+    "Steel"
+   ],
+   "weak2x": [
+    "Fire",
+    "Poison",
+    "Rock"
+   ],
+   "resists": [
+    "Ice",
+    "Bug",
+    "Dark"
+   ],
+   "immune": [
+    "Dragon"
+   ]
+  },
+  "Hariyama": {
+   "type1": "Fighting",
+   "type2": null,
+   "weak4x": [],
+   "weak2x": [
+    "Flying",
+    "Psychic",
+    "Fairy"
+   ],
+   "resists": [
+    "Bug",
+    "Rock",
+    "Dark"
+   ],
+   "immune": []
+  }
+ },
+ "unknownPokemon": {
+  "input": "Krillia",
+  "expected": "type shows '?', other matchup fields blank"
+ },
+ "sendIn": {
+  "rule": "party members whose type1 or type2 is an attacking type the enemy takes 2x or more from",
+  "party": [
+   "Swampert",
+   "Gardevoir",
+   "Raichu (Alolan)",
+   "Skarmory",
+   "Ninetales (Alolan)",
+   "Hariyama"
+  ],
+  "expected": {
+   "Gyarados": [
+    "Raichu (Alolan)"
+   ],
+   "Ferrothorn": [
+    "Hariyama"
+   ],
+   "Gengar": [
+    "Swampert",
+    "Gardevoir",
+    "Raichu (Alolan)"
+   ],
+   "Marowak (Alolan)": [
+    "Swampert"
+   ],
+   "Shedinja": [
+    "Skarmory"
+   ]
+  }
+ },
+ "partyWeaknessCheck": {
+  "party": [
+   "Swampert",
+   "Gardevoir",
+   "Raichu (Alolan)",
+   "Skarmory",
+   "Ninetales (Alolan)",
+   "Hariyama"
+  ],
+  "rule": "weak = multiplier >= 2; resist_or_immune = multiplier < 1; highlight orange at weak==2, red at weak>=3",
+  "expected": {
+   "Normal": {
+    "weak": 0,
+    "resist_or_immune": 1
+   },
+   "Fire": {
+    "weak": 2,
+    "resist_or_immune": 1
+   },
+   "Water": {
+    "weak": 0,
+    "resist_or_immune": 0
+   },
+   "Electric": {
+    "weak": 1,
+    "resist_or_immune": 2
+   },
+   "Grass": {
+    "weak": 1,
+    "resist_or_immune": 1
+   },
+   "Ice": {
+    "weak": 0,
+    "resist_or_immune": 1
+   },
+   "Fighting": {
+    "weak": 0,
+    "resist_or_immune": 2
+   },
+   "Poison": {
+    "weak": 2,
+    "resist_or_immune": 2
+   },
+   "Ground": {
+    "weak": 1,
+    "resist_or_immune": 1
+   },
+   "Flying": {
+    "weak": 1,
+    "resist_or_immune": 2
+   },
+   "Psychic": {
+    "weak": 1,
+    "resist_or_immune": 3
+   },
+   "Bug": {
+    "weak": 1,
+    "resist_or_immune": 3
+   },
+   "Rock": {
+    "weak": 1,
+    "resist_or_immune": 2
+   },
+   "Ghost": {
+    "weak": 2,
+    "resist_or_immune": 0
+   },
+   "Dragon": {
+    "weak": 0,
+    "resist_or_immune": 3
+   },
+   "Dark": {
+    "weak": 1,
+    "resist_or_immune": 2
+   },
+   "Steel": {
+    "weak": 2,
+    "resist_or_immune": 3
+   },
+   "Fairy": {
+    "weak": 1,
+    "resist_or_immune": 1
+   }
+  }
+ },
+ "evolutionOptions": {
+  "Pawmi": [
+   "Pawmo",
+   "Pawmot"
+  ],
+  "Eevee": [
+   "Vaporeon",
+   "Jolteon",
+   "Flareon",
+   "Espeon",
+   "Umbreon",
+   "Leafeon",
+   "Glaceon",
+   "Sylveon"
+  ],
+  "Lombre": [
+   "Ludicolo"
+  ],
+  "Kecleon": [],
+  "Wurmple": [
+   "Silcoon",
+   "Beautifly",
+   "Cascoon",
+   "Dustox"
+  ],
+  "Kirlia": [
+   "Gardevoir",
+   "Gallade"
+  ],
+  "Pikachu": [
+   "Raichu",
+   "Raichu (Alolan)"
+  ],
+  "Meowth": [
+   "Persian"
+  ],
+  "Meowth (Galarian)": [
+   "Perrserker"
+  ],
+  "Vulpix (Alolan)": [
+   "Ninetales (Alolan)"
+  ],
+  "Zigzagoon (Galarian)": [
+   "Linoone (Galarian)",
+   "Obstagoon"
+  ],
+  "Mime Jr.": [
+   "Mr. Mime",
+   "Mr. Rime",
+   "Mr. Mime (Galarian)"
+  ],
+  "Goomy": [
+   "Sliggoo",
+   "Goodra",
+   "Sliggoo (Hisuian)",
+   "Goodra (Hisuian)"
+  ],
+  "Bulbasaur": [
+   "Ivysaur",
+   "Venusaur"
+  ],
+  "Tandemaus": [
+   "Maushold"
+  ]
+ },
+ "duplicateCheck": {
+  "rule": "two catches clash when their evolutionLine matches (uses the original catch, not the current form)",
+  "cases": [
+   {
+    "a": "Pichu",
+    "b": "Raichu (Alolan)",
+    "duplicate": true,
+    "line": "Pichu"
+   },
+   {
+    "a": "Vulpix",
+    "b": "Vulpix (Alolan)",
+    "duplicate": true,
+    "line": "Vulpix"
+   },
+   {
+    "a": "Azurill",
+    "b": "Azumarill",
+    "duplicate": true,
+    "line": "Azurill"
+   },
+   {
+    "a": "Eevee",
+    "b": "Umbreon",
+    "duplicate": true,
+    "line": "Eevee"
+   },
+   {
+    "a": "Lombre",
+    "b": "Lotad",
+    "duplicate": true,
+    "line": "Lotad"
+   },
+   {
+    "a": "Pawmi",
+    "b": "Pikachu",
+    "duplicate": false
+   }
+  ]
+ }
+}

@@ -1,0 +1,33 @@
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import { VitePWA } from 'vite-plugin-pwa';
+import pkg from './package.json';
+
+export default defineConfig({
+  // Relative paths so the built site works at any address, including
+  // GitHub Pages' https://<user>.github.io/<repo>/.
+  base: './',
+  define: {
+    __APP_VERSION__: JSON.stringify(pkg.version),
+    __BUILD_DATE__: JSON.stringify(new Date().toISOString().slice(0, 10)),
+  },
+  plugins: [
+    react(),
+    VitePWA({
+      // 'prompt': when a new version is published, the app shows an
+      // "update available" banner instead of silently swapping code mid-run.
+      registerType: 'prompt',
+      includeAssets: ['icon.svg'],
+      manifest: {
+        name: 'Nuzlocke Tracker',
+        short_name: 'Nuzlocke',
+        description: 'Track Nuzlocke runs: encounters, party and battle help.',
+        theme_color: '#1f2937',
+        background_color: '#111827',
+        display: 'standalone',
+        start_url: '.',
+        icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
+      },
+    }),
+  ],
+});
