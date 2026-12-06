@@ -425,6 +425,20 @@ select.status-failed { color: var(--failed); font-weight: 600; }
   border-top: 1px solid var(--border);
 }
 
+/* ---- Game folder (real fusion sprites) ---- */
+.game-folder-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 14px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.fusion-types { display: flex; align-items: center; gap: 6px; }
+.fusion-types .fusion-sprite { margin: -8px 0; }
+
 /* ---- Sprites ---- */
 .sprite {
   image-rendering: pixelated;

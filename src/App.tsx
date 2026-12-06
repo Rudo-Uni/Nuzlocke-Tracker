@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { ALL_NAMES, SPECIES_NAMES, getGame } from './lib/data';
+import { ALL_NAMES, getGame } from './lib/data';
+import { IF_NAMES } from './lib/infiniteFusion';
 import { createRun, exportRun, importRunFile, loadStore, saveStore, type Store } from './lib/runs';
 import type { GameId, Run } from './lib/types';
 import { BattleHelper } from './components/BattleHelper';
 import { EncounterTable } from './components/EncounterTable';
+import { GameFolderBar } from './components/FusionSprites';
 import { NewRunForm } from './components/NewRunForm';
 import { PartyPanel } from './components/PartyPanel';
 import { UpdateBanner } from './components/UpdateBanner';
@@ -143,6 +145,7 @@ export default function App() {
                 <h2>{run.name}</h2>
                 <span className="muted">{game.name}</span>
               </div>
+              {run.gameId === 'infinite-fusion' && <GameFolderBar />}
               <PartyPanel run={run} onChange={updateRun} />
               {game.trackTypes ? (
                 // Encounters on the left, battle helper alongside on the right.
@@ -160,9 +163,9 @@ export default function App() {
         )}
       </main>
 
-      {/* One shared suggestion list: full Pokédex for Emerald, species names for Infinite Fusion. */}
+      {/* One shared suggestion list: full Pokédex for Emerald, the game's own roster for Infinite Fusion. */}
       <datalist id="dex-names">
-        {(run?.gameId === 'infinite-fusion' ? SPECIES_NAMES : ALL_NAMES).map((n) => (
+        {(run?.gameId === 'infinite-fusion' ? IF_NAMES : ALL_NAMES).map((n) => (
           <option key={n} value={n} />
         ))}
       </datalist>

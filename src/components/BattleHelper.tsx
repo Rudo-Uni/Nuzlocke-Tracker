@@ -3,6 +3,8 @@ import { TYPES } from '../lib/data';
 import { fusionTyping, matchupOf, partyWeaknessFor, sendInFor, typingOf, weaknessLevel } from '../lib/battle';
 import { displayName, getEncounter } from '../lib/runs';
 import type { Run } from '../lib/types';
+import { plainSpriteName } from '../lib/infiniteFusion';
+import { FusionSprite } from './FusionSprites';
 import { Sprite } from './Sprite';
 import { TypeBadge } from './TypeBadge';
 
@@ -60,11 +62,22 @@ export function BattleHelper({ run }: { run: Run }) {
         {enemy.trim() && !result && <p className="unknown-type big">? Not in the Pokédex</p>}
         {result && (
           <div className="enemy-result">
-          {body.trim() ? (
-            <div className="enemy-sprites">
-              <Sprite name={enemy} size={80} />
-              <Sprite name={body} size={80} />
-            </div>
+          {fusions ? (
+            <FusionSprite
+              head={enemy}
+              body={body}
+              size={112}
+              fallback={
+                body.trim() ? (
+                  <div className="enemy-sprites">
+                    <Sprite name={plainSpriteName(enemy)} size={80} />
+                    <Sprite name={plainSpriteName(body)} size={80} />
+                  </div>
+                ) : (
+                  <Sprite name={plainSpriteName(enemy)} size={96} className="enemy-sprite" />
+                )
+              }
+            />
           ) : (
             <Sprite name={result.name} size={96} className="enemy-sprite" />
           )}

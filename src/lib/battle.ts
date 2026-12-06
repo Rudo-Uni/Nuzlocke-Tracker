@@ -1,4 +1,5 @@
 import { CHART, TYPES, findPokemon } from './data';
+import { findIF } from './infiniteFusion';
 
 /** A name plus its one or two types: a single Pokémon or an Infinite Fusion. */
 export interface Typing {
@@ -13,8 +14,15 @@ export function typingOf(name: string | null | undefined): Typing | null {
   return mon ? { name: mon.name, type1: mon.type1, type2: mon.type2 } : null;
 }
 
+/** Types of a Pokémon in Infinite Fusion: the game's own data first, then the main-series Pokédex. */
+export function ifTypingOf(name: string | null | undefined): Typing | null {
+  const e = findIF(name);
+  return e ? { name: e.name, type1: e.type1, type2: e.type2 } : typingOf(name);
+}
+
 /**
- * Infinite Fusion typing, as the game works it out (FusedSpecies.rb):
+ * Infinite Fusion typing, as the game works it out (FusedSpecies.rb), using
+ * the game's own species types:
  * - first type: the head's first type; a Normal/Flying head counts as Flying;
  * - second type: the body's second type (its only type if it has one), or the
  *   body's first type when that would repeat the first type.
@@ -22,10 +30,10 @@ export function typingOf(name: string | null | undefined): Typing | null {
  * types are used. Null if either name isn't in the Pokédex.
  */
 export function fusionTyping(head: string, body: string): Typing | null {
-  const h = findPokemon(head);
+  const h = ifTypingOf(head);
   if (!h) return null;
-  if (!body.trim()) return typingOf(head);
-  const b = findPokemon(body);
+  if (!body.trim()) return h;
+  const b = ifTypingOf(body);
   if (!b) return null;
   const type1 = h.type1 === 'Normal' && h.type2 === 'Flying' ? 'Flying' : h.type1;
   let type2 = b.type2 ?? b.type1;

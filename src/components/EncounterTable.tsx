@@ -15,7 +15,9 @@ import {
   updateEncounter,
 } from '../lib/runs';
 import { STATUSES, type Encounter, type Location, type Run } from '../lib/types';
+import { plainSpriteName } from '../lib/infiniteFusion';
 import { EvolutionPicker } from './EvolutionPicker';
+import { FusionSprite } from './FusionSprites';
 import { Sprite } from './Sprite';
 import { PokemonTypes } from './TypeBadge';
 
@@ -334,18 +336,21 @@ function FusionRow({ loc, run, onUpdate, onToggleParty, onClear, onRemove }: Row
       <LocationCell loc={loc} onRemove={onRemove} />
       <td>
         <div className="mon-cell">
-          {enc.pokemon.trim() ? <Sprite name={enc.pokemon} size={40} /> : <span className="sprite-slot small" />}
+          {enc.pokemon.trim() ? <Sprite name={plainSpriteName(enc.pokemon)} size={40} /> : <span className="sprite-slot small" />}
           <input list="dex-names" value={enc.pokemon} onChange={(e) => onUpdate({ pokemon: e.target.value })} />
         </div>
       </td>
       <td>
         <div className="mon-cell">
-          {enc.body.trim() ? <Sprite name={enc.body} size={40} /> : <span className="sprite-slot small" />}
+          {enc.body.trim() ? <Sprite name={plainSpriteName(enc.body)} size={40} /> : <span className="sprite-slot small" />}
           <input list="dex-names" value={enc.body} placeholder="Unfused" onChange={(e) => onUpdate({ body: e.target.value })} />
         </div>
       </td>
       <td>
-        <PokemonTypes name={enc.pokemon} body={enc.body} />
+        <div className="fusion-types">
+          {enc.pokemon.trim() && enc.body.trim() && <FusionSprite head={enc.pokemon} body={enc.body} size={56} />}
+          <PokemonTypes name={enc.pokemon} body={enc.body} fusion />
+        </div>
       </td>
       <StatusCell enc={enc} onUpdate={onUpdate} />
       <PartyCell run={run} loc={loc} onToggleParty={onToggleParty} />

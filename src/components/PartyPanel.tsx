@@ -1,6 +1,8 @@
 import { fusionTyping } from '../lib/battle';
 import { MAX_PARTY, displayName, getEncounter, runLocations, statusCounts, toggleParty } from '../lib/runs';
 import type { Run } from '../lib/types';
+import { plainSpriteName } from '../lib/infiniteFusion';
+import { FusionSprite } from './FusionSprites';
 import { Sprite } from './Sprite';
 import { PokemonTypes, TYPE_COLORS } from './TypeBadge';
 
@@ -41,12 +43,24 @@ export function PartyPanel({ run, onChange }: Props) {
             <div key={id} className="party-card">
               {fusions && <FusionBar head={enc.pokemon} body={enc.body} />}
               <div className="party-sprites">
-                {fusions && enc.body.trim() ? (
-                  <>
-                    <Sprite name={enc.pokemon} size={88} />
-                    <span className="fusion-plus">+</span>
-                    <Sprite name={enc.body} size={88} />
-                  </>
+                {fusions ? (
+                  // The game's own sprite when the game folder is connected; otherwise head + body.
+                  <FusionSprite
+                    head={enc.pokemon}
+                    body={enc.body}
+                    size={112}
+                    fallback={
+                      enc.body.trim() ? (
+                        <>
+                          <Sprite name={plainSpriteName(enc.pokemon)} size={88} />
+                          <span className="fusion-plus">+</span>
+                          <Sprite name={plainSpriteName(enc.body)} size={88} />
+                        </>
+                      ) : (
+                        <Sprite name={plainSpriteName(enc.pokemon)} />
+                      )
+                    }
+                  />
                 ) : (
                   <Sprite name={name} />
                 )}
@@ -55,7 +69,7 @@ export function PartyPanel({ run, onChange }: Props) {
               <div className="party-species">
                 {fusions ? [enc.pokemon, enc.body].filter(Boolean).join(' + ') : name}
               </div>
-              <PokemonTypes name={fusions ? enc.pokemon : name} body={fusions ? enc.body : ''} />
+              <PokemonTypes name={fusions ? enc.pokemon : name} body={fusions ? enc.body : ''} fusion={fusions} />
               <div className="party-foot">
                 <span className="muted">{where}</span>
                 <button className="link" onClick={() => onChange(toggleParty(run, id))} title="Remove from party">

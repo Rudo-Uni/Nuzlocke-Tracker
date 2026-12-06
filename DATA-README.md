@@ -13,9 +13,11 @@ Everything worked out while building the Google Sheets trackers and the Infinite
 | `data/type-chart.json` | Modern 18×18 type chart. `chart[attacker][defender]` gives the damage multiplier. |
 | `data/emerald-randolocke-locations.json` | 64 Hoenn encounter locations in story order, with kind (`wild`, `water`, `gift`) and notes. |
 | `data/infinite-fusion-locations.json` | 100 locations in four regions: Kanto (51), Kanto post-game (4), Sevii Islands (13), Johto (32). IDs match the existing tracker page's saved data. |
+| `data/infinite-fusion-dex.json` | Infinite Fusion's own dex numbers (594 entries, forms included) with the game's own types. Gen 1-2 match the national dex; later Pokémon don't. The game's sprite sheets are named by these numbers. Built from the Infinite Fusion wiki and checked against the sprite sheets in the game folder. |
 | `data/games.json` | Per-game settings and notes: features, download link, whether to track types and fusions, known issues. |
 | `tests/expected-results.json` | Known-good answers for matchups, Send in, party weakness counts, evolution options and duplicate checks. Use these as automated tests. |
 | `scripts/build_pokedex.py` | Rebuilds `pokedex.json` and `type-chart.json` from PokéAPI's public CSVs (`python scripts/build_pokedex.py`). |
+| `scripts/build_if_dex.py` | Rebuilds `infinite-fusion-dex.json` from the Infinite Fusion wiki (`python scripts/build_if_dex.py`). |
 
 ## Data shapes
 

@@ -1,4 +1,4 @@
-import { fusionTyping } from '../lib/battle';
+import { fusionTyping, typingOf } from '../lib/battle';
 
 // Conventional type colours, used for badges and fusion bars.
 export const TYPE_COLORS: Record<string, string> = {
@@ -20,12 +20,13 @@ export function TypeBadge({ type }: { type: string }) {
 }
 
 /**
- * Both types of a Pokémon, or of an Infinite Fusion when a body is given.
+ * Both types of a Pokémon. For Infinite Fusion (`fusion`), uses the game's own
+ * types and fuses head + body when a body is given.
  * Shows "?" when a name isn't in the Pokédex.
  */
-export function PokemonTypes({ name, body = '' }: { name: string; body?: string }) {
+export function PokemonTypes({ name, body = '', fusion = false }: { name: string; body?: string; fusion?: boolean }) {
   if (!name.trim()) return null;
-  const mon = fusionTyping(name, body);
+  const mon = fusion ? fusionTyping(name, body) : typingOf(name);
   if (!mon) return <span className="unknown-type" title="Not in the Pokédex">?</span>;
   return (
     <span className="types">
