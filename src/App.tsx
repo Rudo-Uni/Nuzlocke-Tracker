@@ -9,9 +9,43 @@ import { EncounterTable } from './components/EncounterTable';
 import { GameFolderBar } from './components/FusionSprites';
 import { NewRunForm } from './components/NewRunForm';
 import { PartyPanel } from './components/PartyPanel';
+import { PokedexPage } from './components/PokedexPage';
 import { UpdateBanner } from './components/UpdateBanner';
 
+// Which page is open, from the address: "#pokedex/Ralts" is the Pokédex page; anything else is the tracker.
+type Page = { page: 'tracker' } | { page: 'pokedex'; name: string };
+
+function readPage(): Page {
+  const hash = decodeURIComponent(window.location.hash.slice(1));
+  if (hash === 'pokedex' || hash.startsWith('pokedex/')) return { page: 'pokedex', name: hash.slice('pokedex/'.length) };
+  return { page: 'tracker' };
+}
+
 export default function App() {
+  const [page, setPage] = useState<Page>(readPage);
+  const [lastDexName, setLastDexName] = useState('');
+  useEffect(() => {
+    const onHash = () => setPage(readPage());
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+  useEffect(() => {
+    if (page.page === 'pokedex' && page.name) setLastDexName(page.name);
+  }, [page]);
+
+  const openTracker = () => {
+    window.location.hash = '';
+  };
+  const openPokedex = (name = lastDexName) => {
+    window.location.hash = name ? `pokedex/${encodeURIComponent(name)}` : 'pokedex';
+  };
+  // Typing a name updates the address without adding a back-button step for every letter.
+  const selectDex = (name: string, push: boolean) => {
+    if (push) return openPokedex(name);
+    history.replaceState(null, '', `#pokedex/${encodeURIComponent(name)}`);
+    setLastDexName(name);
+  };
+
   const [store, setStore] = useState<Store>(loadStore);
   const [saveFailed, setSaveFailed] = useState(false);
   const [showNewRun, setShowNewRun] = useState(false);
@@ -75,7 +109,15 @@ export default function App() {
       <UpdateBanner />
       <header className="app-header">
         <h1>Nuzlocke Tracker</h1>
-        {store.runs.length > 0 && (
+        <nav className="page-nav" aria-label="Pages">
+          <button aria-current={page.page === 'tracker' ? 'page' : undefined} onClick={openTracker}>
+            Tracker
+          </button>
+          <button aria-current={page.page === 'pokedex' ? 'page' : undefined} onClick={() => openPokedex()}>
+            Pokédex
+          </button>
+        </nav>
+        {page.page === 'tracker' && store.runs.length > 0 && (
           <select
             className="run-select"
             value={store.activeRunId ?? ''}
@@ -92,7 +134,7 @@ export default function App() {
             ))}
           </select>
         )}
-        <div className="header-actions">
+        <div className="header-actions" hidden={page.page !== 'tracker'}>
           <button onClick={() => setShowNewRun(true)}>New run</button>
           {run && <button onClick={renameRun}>Rename</button>}
           {run && <button onClick={downloadRun}>Export</button>}
@@ -123,7 +165,9 @@ export default function App() {
       )}
 
       <main>
-        {showWelcome ? (
+        {page.page === 'pokedex' ? (
+          <PokedexPage name={page.name} onSelect={selectDex} />
+        ) : showWelcome ? (
           <div className="welcome">
             {!run && (
               <p className="muted">

@@ -532,3 +532,44 @@ select.status-failed { color: var(--failed); font-weight: 600; }
 .nature-grid td.neutral button.link { color: var(--muted); }
 .nature-grid td.picked { background: var(--accent); }
 .nature-grid td.picked button.link { color: var(--accent-text); font-weight: 700; }
+
+[hidden] { display: none !important; }
+
+/* ---- Page switch (Tracker / Pokédex) ---- */
+.page-nav { display: flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.page-nav button { border: 0; border-radius: 0; padding: 5px 14px; background: transparent; }
+.page-nav button[aria-current='page'] { background: var(--accent); color: var(--accent-text); }
+
+/* ---- Pokédex page ---- */
+.pokedex { display: flex; flex-direction: column; gap: 16px; max-width: 1100px; margin: 0 auto; }
+.dex-search { display: flex; flex-direction: column; gap: 8px; }
+.dex-search .lookup-input { max-width: 420px; font-size: 16px; }
+.dex-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 16px; }
+@media (max-width: 800px) { .dex-top { grid-template-columns: 1fr; } }
+.dex-summary { display: flex; align-items: center; gap: 16px; }
+.dex-name { font-size: 26px; margin: 2px 0 8px; }
+.dex-types { display: flex; gap: 6px; }
+.stat-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+.stat-table th { text-align: left; font-weight: 600; color: var(--muted); width: 72px; padding: 4px 0; white-space: nowrap; }
+.stat-value { width: 44px; text-align: right; padding-right: 10px; font-variant-numeric: tabular-nums; font-weight: 600; }
+.stat-bar-cell { width: 100%; }
+.stat-bar { height: 10px; border-radius: 5px; min-width: 4px; }
+.stat-bar.low { background: #ef4444; }
+.stat-bar.mid { background: #f59e0b; }
+.stat-bar.good { background: #22c55e; }
+.stat-bar.high { background: #14b8a6; }
+.stat-total th, .stat-total td { border-top: 1px solid var(--border); padding-top: 6px; }
+.dex-evolutions { display: flex; flex-direction: column; gap: 10px; }
+.evo-tree { overflow-x: auto; padding: 4px 0; }
+.evo-node { display: flex; align-items: center; gap: 8px; }
+.evo-branches { display: flex; flex-direction: column; gap: 10px; }
+/* Many evolutions (Eevee): two columns instead of one long list. */
+.evo-branches.many { display: grid; grid-template-columns: repeat(2, auto); gap: 10px 16px; }
+.evo-branch { display: flex; align-items: center; gap: 8px; }
+.evo-how { display: flex; flex-direction: column; align-items: center; text-align: center; font-size: 13px; width: 170px; flex-shrink: 0; }
+.evo-arrow { font-size: 22px; color: var(--muted); line-height: 1; }
+.evo-mon {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 6px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); min-width: 104px;
+}
+.evo-mon.current { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; font-weight: 700; }

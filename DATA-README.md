@@ -16,11 +16,13 @@ Everything worked out while building the Google Sheets trackers and the Infinite
 | `data/infinite-fusion-dex.json` | Infinite Fusion's own dex numbers (594 entries, forms included) with the game's own types and name parts (a fusion is named head prefix + body suffix). Name parts come from the game's SplitNames.rb (`python scripts/build_if_dex.py "path/to/Pokemon Infinite Fusion"`); 22 of the newest Pokémon are missing from the game's number table there, so the script uses their species' entry instead. Gen 1-2 match the national dex; later Pokémon don't. The game's sprite sheets are named by these numbers. Built from the Infinite Fusion wiki and checked against the sprite sheets in the game folder. |
 | `data/abilities.json` | Every main-series ability (315) with the generation it came from and what it does in plain English (PokeAPI's short effect, current games). Both games use modern abilities: the Randolocke runs on pokeemerald-expansion and randomizes abilities from every generation. |
 | `data/natures.json` | The 25 natures with the stat each raises and lowers by 10%; neutral natures note their square on the usual grid. |
+| `data/species-details.json` | Base stats and evolutions for all 1,025 species (normal forms), for the Pokédex page. Each evolution says how it happens in plain English, as in the main-series games (fan games sometimes change methods). Only downloaded when the Pokédex page is opened. |
 | `data/games.json` | Per-game settings and notes: features, download link, whether to track types and fusions, known issues. |
 | `tests/expected-results.json` | Known-good answers for matchups, Send in, party weakness counts, evolution options and duplicate checks. Use these as automated tests. |
 | `scripts/build_pokedex.py` | Rebuilds `pokedex.json` and `type-chart.json` from PokéAPI's public CSVs (`python scripts/build_pokedex.py`). |
 | `scripts/build_if_dex.py` | Rebuilds `infinite-fusion-dex.json` from the Infinite Fusion wiki (`python scripts/build_if_dex.py`). |
 | `scripts/build_lookups.py` | Rebuilds `abilities.json` and `natures.json` from PokeAPI's CSV files (`python scripts/build_lookups.py`, or `--offline` to reuse the cache). |
+| `scripts/build_species_details.py` | Rebuilds `species-details.json` from PokeAPI's CSV files (`python scripts/build_species_details.py`, or `--offline`). |
 
 ## Data shapes
 
