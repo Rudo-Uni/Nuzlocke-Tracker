@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import expected from '../../tests/expected-results.json';
-import { matchup, partyWeakness, sendIn, weaknessLevel } from './battle';
+import { fusionTyping, matchup, matchupOf, partyWeakness, partyWeaknessFor, sendIn, sendInFor, weaknessLevel } from './battle';
 
 describe('enemy matchups (expected-results.json)', () => {
   for (const [name, want] of Object.entries(expected.matchups)) {
@@ -59,5 +59,56 @@ describe('party weakness check', () => {
     expect(weaknessLevel(2)).toBe('orange');
     expect(weaknessLevel(3)).toBe('red');
     expect(weaknessLevel(5)).toBe('red');
+  });
+});
+
+describe('Infinite Fusion typing', () => {
+  const types = (head: string, body: string) => {
+    const t = fusionTyping(head, body);
+    return t && [t.type1, t.type2];
+  };
+
+  it("head's first type + body's second type", () => {
+    // Litwick (Ghost/Fire) head, Smoochum (Ice/Psychic) body
+    expect(types('Litwick', 'Smoochum')).toEqual(['Ghost', 'Psychic']);
+    expect(fusionTyping('Litwick', 'Smoochum')?.name).toBe('Litwick/Smoochum');
+  });
+
+  it("single-type body gives its only type", () => {
+    expect(types('Gengar', 'Pikachu')).toEqual(['Ghost', 'Electric']);
+  });
+
+  it('a Normal/Flying head counts as Flying', () => {
+    expect(types('Pidgey', 'Charmander')).toEqual(['Flying', 'Fire']);
+  });
+
+  it("falls back to the body's first type instead of repeating the head's type", () => {
+    // Gastly (Ghost/Poison) head, Sableye (Dark/Ghost) body: Ghost would repeat, so Dark
+    expect(types('Gastly', 'Sableye')).toEqual(['Ghost', 'Dark']);
+  });
+
+  it('same type both ways gives a single type', () => {
+    expect(types('Charmander', 'Vulpix')).toEqual(['Fire', null]);
+  });
+
+  it('no body means the head on its own', () => {
+    expect(types('Bulbasaur', '  ')).toEqual(['Grass', 'Poison']);
+  });
+
+  it('unknown head or body gives null', () => {
+    expect(fusionTyping('Krillia', 'Pikachu')).toBeNull();
+    expect(fusionTyping('Pikachu', 'Krillia')).toBeNull();
+  });
+
+  it('battle maths works on a fusion', () => {
+    const lit = fusionTyping('Litwick', 'Smoochum')!;
+    // Ghost/Psychic: Ghost and Dark hit both types, so 4x; immune to Normal and Fighting
+    expect(matchupOf(lit).weak4x.sort()).toEqual(['Dark', 'Ghost']);
+    expect(matchupOf(lit).weak2x).toEqual([]);
+    expect(matchupOf(lit).immune.sort()).toEqual(['Fighting', 'Normal']);
+    // Gengar head + Pikachu body is Ghost/Electric; Pikachu alone is Electric.
+    const party = [fusionTyping('Gengar', 'Pikachu')!, fusionTyping('Pikachu', '')!];
+    expect(sendInFor(lit, party)).toEqual(['Gengar/Pikachu']);
+    expect(partyWeaknessFor(party).Ground.weak).toBe(2);
   });
 });

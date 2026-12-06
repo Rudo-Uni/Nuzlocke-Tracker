@@ -3,7 +3,7 @@
 Everything worked out while building the Google Sheets trackers and the Infinite Fusion tracker page, packaged for building a tracker website. Covers two games:
 
 - **Emerald Randolocke** (randomized Emerald ROM hack): full tracker with types, evolutions and battle help.
-- **Pokémon Infinite Fusion**: simpler tracker with fusions (head + body) and no type maths.
+- **Pokémon Infinite Fusion**: tracker with fusions (head + body). Fusion types are worked out from the head and body, so the battle helper works too.
 
 ## What's in here
 

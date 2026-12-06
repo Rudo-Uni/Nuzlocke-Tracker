@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { LOCATIONS, locationId } from './data';
 import {
+  clearEncounter,
+  hasEntry,
   MAX_PARTY,
   addCustomLocation,
   createRun,
+  emptyEncounter,
+  getEncounter,
   exportRun,
   importRunFile,
   runLocations,
@@ -94,5 +98,31 @@ describe('export and import', () => {
   it('rejects files that are neither format', () => {
     expect(() => importRunFile('not json')).toThrow(/valid JSON/);
     expect(() => importRunFile('{"hello": 1}')).toThrow(/isn't a Nuzlocke Tracker run/);
+  });
+});
+
+describe('clearing a row', () => {
+  it('wipes the encounter and takes it out of the party, keeping other rows', () => {
+    let run = createRun('emerald-randolocke', 'Test');
+    const [a, b] = LOCATIONS['emerald-randolocke'].map((l) => l.id);
+    run = updateEncounter(run, a, { pokemon: 'Mudkip', currentForm: 'Marshtomp', status: 'Alive' });
+    run = updateEncounter(run, b, { pokemon: 'Zigzagoon', status: 'Alive' });
+    run = toggleParty(toggleParty(run, a), b);
+    expect(hasEntry(run, a)).toBe(true);
+
+    const cleared = clearEncounter(run, a);
+    expect(hasEntry(cleared, a)).toBe(false);
+    expect(getEncounter(cleared, a)).toEqual(emptyEncounter());
+    expect(cleared.party).toEqual([b]);
+    expect(getEncounter(cleared, b).pokemon).toBe('Zigzagoon');
+    // The original run isn't changed.
+    expect(run.party).toEqual([a, b]);
+  });
+
+  it('a row with only blanks counts as empty', () => {
+    const run = createRun('emerald-randolocke', 'Test');
+    const id = LOCATIONS['emerald-randolocke'][0].id;
+    expect(hasEntry(run, id)).toBe(false);
+    expect(hasEntry(updateEncounter(run, id, { pokemon: '  ' }), id)).toBe(false);
   });
 });

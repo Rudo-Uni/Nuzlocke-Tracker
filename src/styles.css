@@ -287,10 +287,19 @@ td {
 .encounters td input:not([type='checkbox']),
 .encounters td select { width: 100%; }
 .encounters.fusion td:nth-child(2),
-.encounters.fusion td:nth-child(3) { min-width: 170px; }
+.encounters.fusion td:nth-child(3) { min-width: 170px; width: 26%; }
+.encounters td select.status { min-width: 96px; }
 .encounters.compact td:nth-child(2) { min-width: 260px; width: 45%; }
 .encounters td { vertical-align: middle; }
 tr.gone td { opacity: 0.45; }
+tr.gone td.clear-cell { opacity: 1; }
+.clear-cell { width: 1%; white-space: nowrap; }
+.clear-btn {
+  font-size: 12px;
+  padding: 3px 8px;
+  color: var(--muted);
+}
+.clear-btn:hover:not(:disabled) { color: var(--danger); border-color: var(--danger); }
 
 /* Pokémon cell: sprite, name (or input), Evolve button */
 .mon-cell {
@@ -458,6 +467,9 @@ select.status-failed { color: var(--failed); font-weight: 600; }
 }
 .battle h2 { margin-bottom: 10px; }
 .enemy-input { width: 100%; font-size: 16px; padding: 8px 10px; }
+.enemy-fusion { display: flex; align-items: center; gap: 8px; }
+.enemy-fusion .fusion-plus { margin: 0; }
+.enemy-sprites { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
 .enemy-result {
   display: flex;
   gap: 16px;

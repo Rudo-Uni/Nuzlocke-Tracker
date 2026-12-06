@@ -1,5 +1,38 @@
 import { CHART, TYPES, findPokemon } from './data';
 
+/** A name plus its one or two types: a single Pokémon or an Infinite Fusion. */
+export interface Typing {
+  name: string;
+  type1: string;
+  type2: string | null;
+}
+
+/** Types of a single Pokémon, or null if the name isn't in the Pokédex. */
+export function typingOf(name: string | null | undefined): Typing | null {
+  const mon = findPokemon(name);
+  return mon ? { name: mon.name, type1: mon.type1, type2: mon.type2 } : null;
+}
+
+/**
+ * Infinite Fusion typing, as the game works it out (FusedSpecies.rb):
+ * - first type: the head's first type; a Normal/Flying head counts as Flying;
+ * - second type: the body's second type (its only type if it has one), or the
+ *   body's first type when that would repeat the first type.
+ * If both still match, the fusion has one type. With no body, the head's own
+ * types are used. Null if either name isn't in the Pokédex.
+ */
+export function fusionTyping(head: string, body: string): Typing | null {
+  const h = findPokemon(head);
+  if (!h) return null;
+  if (!body.trim()) return typingOf(head);
+  const b = findPokemon(body);
+  if (!b) return null;
+  const type1 = h.type1 === 'Normal' && h.type2 === 'Flying' ? 'Flying' : h.type1;
+  let type2 = b.type2 ?? b.type1;
+  if (type2 === type1) type2 = b.type1;
+  return { name: `${h.name}/${b.name}`, type1, type2: type2 === type1 ? null : type2 };
+}
+
 /** Damage multiplier of an attacking type against one or two defending types. */
 export function multiplier(attacking: string, type1: string, type2: string | null): number {
   const row = CHART[attacking];
@@ -19,8 +52,12 @@ export interface Matchup {
 
 /** Defensive matchup for a Pokémon, or null if the name isn't in the Pokédex. */
 export function matchup(name: string): Matchup | null {
-  const mon = findPokemon(name);
-  if (!mon) return null;
+  const t = typingOf(name);
+  return t ? matchupOf(t) : null;
+}
+
+/** Defensive matchup for any typing (single Pokémon or fusion). */
+export function matchupOf(mon: Typing): Matchup {
   const result: Matchup = {
     name: mon.name,
     type1: mon.type1,
@@ -46,13 +83,21 @@ export function matchup(name: string): Matchup | null {
  * 2x or more from. Goes by the members' types, not their moves.
  */
 export function sendIn(enemy: string, party: string[]): string[] {
-  const m = matchup(enemy);
-  if (!m) return [];
+  const e = typingOf(enemy);
+  if (!e) return [];
+  const known = party.map(typingOf).filter((t) => !!t);
+  // Keep the names as the user typed them.
+  const picked = new Set(sendInFor(e, known).map((n) => n.toLowerCase()));
+  return party.filter((member) => picked.has(member.trim().toLowerCase()));
+}
+
+/** sendIn for typings: names of party members with a type the enemy is weak to. */
+export function sendInFor(enemy: Typing, party: Typing[]): string[] {
+  const m = matchupOf(enemy);
   const strong = new Set([...m.weak4x, ...m.weak2x]);
-  return party.filter((member) => {
-    const mon = findPokemon(member);
-    return !!mon && (strong.has(mon.type1) || (!!mon.type2 && strong.has(mon.type2)));
-  });
+  return party
+    .filter((mon) => strong.has(mon.type1) || (!!mon.type2 && strong.has(mon.type2)))
+    .map((mon) => mon.name);
 }
 
 export interface WeaknessCount {
@@ -64,7 +109,11 @@ export interface WeaknessCount {
 
 /** For each attacking type, how many party members are weak to it or resist it. */
 export function partyWeakness(party: string[]): Record<string, WeaknessCount> {
-  const members = party.map(findPokemon).filter((m) => !!m);
+  return partyWeaknessFor(party.map(typingOf).filter((m) => !!m));
+}
+
+/** partyWeakness for typings (single Pokémon or fusions). */
+export function partyWeaknessFor(members: Typing[]): Record<string, WeaknessCount> {
   const result: Record<string, WeaknessCount> = {};
   for (const attacking of TYPES) {
     let weak = 0;

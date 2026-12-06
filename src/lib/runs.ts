@@ -66,6 +66,19 @@ export function updateEncounter(run: Run, id: string, changes: Partial<Encounter
   return touch(run, { encounters, party });
 }
 
+/** True if anything has been entered for this location. */
+export function hasEntry(run: Run, id: string): boolean {
+  const enc = run.encounters[id];
+  return !!enc && Object.values(enc).some((v) => String(v).trim() !== '');
+}
+
+/** Wipe everything recorded at a location and take it out of the party. The location itself stays. */
+export function clearEncounter(run: Run, id: string): Run {
+  const encounters = { ...run.encounters };
+  delete encounters[id];
+  return touch(run, { encounters, party: run.party.filter((p) => p !== id) });
+}
+
 export function canJoinParty(run: Run, id: string): boolean {
   return getEncounter(run, id).status === 'Alive' && run.party.length < MAX_PARTY;
 }

@@ -32,7 +32,8 @@
    "pokedex": "The game has its own roster (not every Gen 1-9 species). The tracker uses free text with Gen 1-9 names as suggestions",
    "fusions": true,
    "fusionModel": "Each catch is a head Pokemon and an optional body Pokemon (head first, body second)",
-   "trackTypes": false,
+   "fusionTyping": "First type: the head's first type (a Normal/Flying head counts as Flying). Second type: the body's second type, or its only type; if that repeats the first type, the body's first type instead (FusedSpecies.rb in the game's scripts)",
+   "trackTypes": true,
    "features": [
     "Modes chosen when starting a new game while another save exists: Classic, Remix, Randomizer",
     "Randomizer can randomize wild Pokemon, trainers and items separately; Randomness Degree limits how far base stat totals can drift",

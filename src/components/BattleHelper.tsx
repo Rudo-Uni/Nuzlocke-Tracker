@@ -1,33 +1,73 @@
 import { useState, type ReactNode } from 'react';
 import { TYPES } from '../lib/data';
-import { matchup, partyWeakness, sendIn, weaknessLevel } from '../lib/battle';
+import { fusionTyping, matchupOf, partyWeaknessFor, sendInFor, typingOf, weaknessLevel } from '../lib/battle';
 import { displayName, getEncounter } from '../lib/runs';
 import type { Run } from '../lib/types';
 import { Sprite } from './Sprite';
 import { TypeBadge } from './TypeBadge';
 
 export function BattleHelper({ run }: { run: Run }) {
+  const fusions = run.gameId === 'infinite-fusion';
   const [enemy, setEnemy] = useState('');
-  const partyNames = run.party.map((id) => displayName(getEncounter(run, id))).filter(Boolean);
-  const result = enemy.trim() ? matchup(enemy) : null;
-  const send = enemy.trim() ? sendIn(enemy, partyNames) : [];
-  const weakness = partyWeakness(partyNames);
+  const [enemyBody, setEnemyBody] = useState('');
+  const body = fusions ? enemyBody : '';
+
+  // Party members as typings: fusions get their fused types.
+  const party = run.party
+    .map((id) => {
+      const enc = getEncounter(run, id);
+      return fusions ? fusionTyping(enc.pokemon, enc.body) : typingOf(displayName(enc));
+    })
+    .filter((t) => !!t);
+  const enemyTyping = enemy.trim() ? (fusions ? fusionTyping(enemy, body) : typingOf(enemy)) : null;
+  const result = enemyTyping ? matchupOf(enemyTyping) : null;
+  const send = enemyTyping ? sendInFor(enemyTyping, party) : [];
+  const weakness = partyWeaknessFor(party);
 
   return (
     <div className="battle">
       <section className="card">
         <h2>Enemy lookup</h2>
-        <input
-          list="dex-names"
-          placeholder="Type the enemy Pokémon…"
-          value={enemy}
-          onChange={(e) => setEnemy(e.target.value)}
-          className="enemy-input"
-        />
+        {fusions ? (
+          <div className="enemy-fusion">
+            <input
+              list="dex-names"
+              placeholder="Head"
+              aria-label="Enemy head"
+              value={enemy}
+              onChange={(e) => setEnemy(e.target.value)}
+              className="enemy-input"
+            />
+            <span className="fusion-plus">+</span>
+            <input
+              list="dex-names"
+              placeholder="Body (empty if not fused)"
+              aria-label="Enemy body"
+              value={enemyBody}
+              onChange={(e) => setEnemyBody(e.target.value)}
+              className="enemy-input"
+            />
+          </div>
+        ) : (
+          <input
+            list="dex-names"
+            placeholder="Type the enemy Pokémon…"
+            value={enemy}
+            onChange={(e) => setEnemy(e.target.value)}
+            className="enemy-input"
+          />
+        )}
         {enemy.trim() && !result && <p className="unknown-type big">? Not in the Pokédex</p>}
         {result && (
           <div className="enemy-result">
-          <Sprite name={result.name} size={96} className="enemy-sprite" />
+          {body.trim() ? (
+            <div className="enemy-sprites">
+              <Sprite name={enemy} size={80} />
+              <Sprite name={body} size={80} />
+            </div>
+          ) : (
+            <Sprite name={result.name} size={96} className="enemy-sprite" />
+          )}
           <div className="matchup">
             <Row label="Types">
               <TypeBadge type={result.type1} />
@@ -38,7 +78,7 @@ export function BattleHelper({ run }: { run: Run }) {
             <Row label="Resists" types={result.resists} />
             <Row label="Immune" types={result.immune} />
             <Row label="Send in">
-              {partyNames.length === 0 ? (
+              {party.length === 0 ? (
                 <span className="muted">Add Pokémon to your party first.</span>
               ) : send.length ? (
                 send.map((n) => (
@@ -58,7 +98,7 @@ export function BattleHelper({ run }: { run: Run }) {
 
       <section className="card">
         <h2>Party weakness check</h2>
-        {partyNames.length === 0 ? (
+        {party.length === 0 ? (
           <p className="muted">Add Pokémon to your party to see shared weaknesses.</p>
         ) : (
           <table className="weakness">

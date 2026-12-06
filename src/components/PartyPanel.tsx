@@ -1,4 +1,4 @@
-import { findPokemon } from '../lib/data';
+import { fusionTyping } from '../lib/battle';
 import { MAX_PARTY, displayName, getEncounter, runLocations, statusCounts, toggleParty } from '../lib/runs';
 import type { Run } from '../lib/types';
 import { Sprite } from './Sprite';
@@ -55,7 +55,7 @@ export function PartyPanel({ run, onChange }: Props) {
               <div className="party-species">
                 {fusions ? [enc.pokemon, enc.body].filter(Boolean).join(' + ') : name}
               </div>
-              {!fusions && <PokemonTypes name={name} />}
+              <PokemonTypes name={fusions ? enc.pokemon : name} body={fusions ? enc.body : ''} />
               <div className="party-foot">
                 <span className="muted">{where}</span>
                 <button className="link" onClick={() => onChange(toggleParty(run, id))} title="Remove from party">
@@ -73,10 +73,10 @@ export function PartyPanel({ run, onChange }: Props) {
   );
 }
 
-/** Two-tone bar: head colour on the left, body colour on the right (by each one's first type). */
+/** Two-tone bar in the fusion's colours: first type (from the head) left, second type (from the body) right. */
 function FusionBar({ head, body }: { head: string; body: string }) {
-  const colour = (name: string) => TYPE_COLORS[findPokemon(name)?.type1 ?? ''] ?? '#6b7280';
-  const left = colour(head);
-  const right = body.trim() ? colour(body) : left;
+  const t = fusionTyping(head, body);
+  const left = TYPE_COLORS[t?.type1 ?? ''] ?? '#6b7280';
+  const right = t?.type2 ? (TYPE_COLORS[t.type2] ?? left) : left;
   return <div className="fusion-bar" style={{ background: `linear-gradient(90deg, ${left} 50%, ${right} 50%)` }} />;
 }

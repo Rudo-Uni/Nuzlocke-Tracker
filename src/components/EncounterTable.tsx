@@ -5,8 +5,10 @@ import {
   MAX_PARTY,
   addCustomLocation,
   canJoinParty,
+  clearEncounter,
   displayName,
   getEncounter,
+  hasEntry,
   removeCustomLocation,
   runLocations,
   toggleParty,
@@ -87,7 +89,7 @@ export function EncounterTable({ run, onChange }: Props) {
         </select>
         <input
           type="search"
-          placeholder={fusions ? 'Search locations, Pokémon, nicknames, notes…' : 'Search locations and Pokémon…'}
+          placeholder="Search locations and Pokémon…"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
@@ -101,10 +103,10 @@ export function EncounterTable({ run, onChange }: Props) {
                 <th>Location</th>
                 <th>Head</th>
                 <th>Body</th>
-                <th>Nickname</th>
+                <th>Types</th>
                 <th>Status</th>
-                <th>Notes</th>
                 <th title={`Up to ${MAX_PARTY}, Alive only`}>Party</th>
+                <th aria-label="Clear" />
               </tr>
             ) : (
               <tr>
@@ -113,6 +115,7 @@ export function EncounterTable({ run, onChange }: Props) {
                 <th>Types</th>
                 <th>Status</th>
                 <th title={`Up to ${MAX_PARTY}, Alive only`}>Party</th>
+                <th aria-label="Clear" />
               </tr>
             )}
           </thead>
@@ -123,6 +126,13 @@ export function EncounterTable({ run, onChange }: Props) {
                 run,
                 onUpdate: (changes: Partial<Encounter>) => update(loc.id, changes),
                 onToggleParty: () => onChange(toggleParty(run, loc.id)),
+                onClear: () => {
+                  const enc = getEncounter(run, loc.id);
+                  const what = [enc.pokemon, enc.body].map((n) => n.trim()).filter(Boolean).join(' + ');
+                  if (confirm(`Clear ${loc.name}${what ? ` (${what})` : ''}? This empties the row.`)) {
+                    onChange(clearEncounter(run, loc.id));
+                  }
+                },
                 onRemove: () => {
                   if (confirm(`Remove "${loc.name}" and anything recorded there?`)) onChange(removeCustomLocation(run, loc.id));
                 },
@@ -171,7 +181,20 @@ interface RowProps {
   run: Run;
   onUpdate: (changes: Partial<Encounter>) => void;
   onToggleParty: () => void;
+  onClear: () => void;
   onRemove: () => void;
+}
+
+function ClearCell({ run, loc, onClear }: { run: Run; loc: Location; onClear: () => void }) {
+  return (
+    <td className="clear-cell">
+      {hasEntry(run, loc.id) && (
+        <button className="clear-btn" title={`Clear everything entered for ${loc.name}`} onClick={onClear}>
+          Clear
+        </button>
+      )}
+    </td>
+  );
 }
 
 function LocationCell({ loc, onRemove }: { loc: Location; onRemove: () => void }) {
@@ -234,6 +257,7 @@ function EmeraldRow({
   onUpdate,
   onToggleParty,
   onRemove,
+  onClear,
   onEvolve,
 }: RowProps & { duplicateOf: string[]; onEvolve: () => void }) {
   const enc = getEncounter(run, loc.id);
@@ -297,11 +321,12 @@ function EmeraldRow({
       </td>
       <StatusCell enc={enc} onUpdate={onUpdate} />
       <PartyCell run={run} loc={loc} onToggleParty={onToggleParty} />
+      <ClearCell run={run} loc={loc} onClear={onClear} />
     </tr>
   );
 }
 
-function FusionRow({ loc, run, onUpdate, onToggleParty, onRemove }: RowProps) {
+function FusionRow({ loc, run, onUpdate, onToggleParty, onClear, onRemove }: RowProps) {
   const enc = getEncounter(run, loc.id);
   const gone = enc.status === 'Dead' || enc.status === 'Failed';
   return (
@@ -320,13 +345,11 @@ function FusionRow({ loc, run, onUpdate, onToggleParty, onRemove }: RowProps) {
         </div>
       </td>
       <td>
-        <input value={enc.nickname} onChange={(e) => onUpdate({ nickname: e.target.value })} />
+        <PokemonTypes name={enc.pokemon} body={enc.body} />
       </td>
       <StatusCell enc={enc} onUpdate={onUpdate} />
-      <td>
-        <input value={enc.notes} onChange={(e) => onUpdate({ notes: e.target.value })} />
-      </td>
       <PartyCell run={run} loc={loc} onToggleParty={onToggleParty} />
+      <ClearCell run={run} loc={loc} onClear={onClear} />
     </tr>
   );
 }
