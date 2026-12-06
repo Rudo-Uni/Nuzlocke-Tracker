@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { TYPES } from '../lib/data';
-import { fusionTyping, matchupOf, partyWeaknessFor, sendInFor, typingOf, weaknessLevel } from '../lib/battle';
+import { avoidFor, fusionTyping, matchupOf, partyWeaknessFor, sendInFor, typingOf, weaknessLevel } from '../lib/battle';
 import { displayName, getEncounter } from '../lib/runs';
 import type { Run } from '../lib/types';
 import { fusionName, plainSpriteName } from '../lib/infiniteFusion';
@@ -19,12 +19,17 @@ export function BattleHelper({ run, children }: { run: Run; children?: ReactNode
   const party = run.party
     .map((id) => {
       const enc = getEncounter(run, id);
-      return fusions ? fusionTyping(enc.pokemon, enc.body) : typingOf(displayName(enc));
+      if (!fusions) return typingOf(displayName(enc));
+      // Fusions go by their in-game name (Litchum), not "Litwick/Smoochum".
+      const t = fusionTyping(enc.pokemon, enc.body);
+      return t && { ...t, name: fusionName(enc.pokemon, enc.body) || t.name };
     })
     .filter((t) => !!t);
   const enemyTyping = enemy.trim() ? (fusions ? fusionTyping(enemy, body) : typingOf(enemy)) : null;
   const result = enemyTyping ? matchupOf(enemyTyping) : null;
   const send = enemyTyping ? sendInFor(enemyTyping, party) : [];
+  const avoid = enemyTyping ? avoidFor(enemyTyping, party) : [];
+  const risky = new Set(avoid.map((a) => a.name));
   const weakness = partyWeaknessFor(party);
 
   return (
@@ -100,15 +105,34 @@ export function BattleHelper({ run, children }: { run: Run; children?: ReactNode
               {party.length === 0 ? (
                 <span className="muted">Add Pokémon to your party first.</span>
               ) : send.length ? (
-                send.map((n) => (
-                  <span key={n} className="chip">
-                    {n}
-                  </span>
-                ))
+                send.map((n) =>
+                  risky.has(n) ? (
+                    <span key={n} className="chip risky" title="Also weak to the enemy's types: hits hard, but takes big hits too">
+                      {n} ⚠
+                    </span>
+                  ) : (
+                    <span key={n} className="chip">
+                      {n}
+                    </span>
+                  ),
+                )
               ) : (
                 <span className="muted">No party member has a type it's weak to.</span>
               )}
             </Row>
+            {party.length > 0 && (
+              <Row label="Don't send in">
+                {avoid.length ? (
+                  avoid.map((a) => (
+                    <span key={a.name} className={`chip avoid${a.worst >= 4 ? ' x4' : ''}`} title={`Takes ${a.worst}× from ${a.types.join(' and ')}`}>
+                      {a.name} <span className="chip-note">{a.worst}× {a.types.join('/')}</span>
+                    </span>
+                  ))
+                ) : (
+                  <span className="muted">Nobody: its types don't hit anyone in your party for 2×.</span>
+                )}
+              </Row>
+            )}
           </div>
           </div>
         )}

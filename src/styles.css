@@ -495,9 +495,10 @@ select.status-failed { color: var(--failed); font-weight: 600; }
 }
 .matchup { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .matchup-row { display: flex; gap: 12px; align-items: baseline; }
-.matchup-label { width: 80px; flex-shrink: 0; color: var(--muted); font-weight: 600; }
+.matchup-label { width: 96px; flex-shrink: 0; white-space: nowrap; color: var(--muted); font-weight: 600; }
 .matchup-values { display: flex; gap: 4px; flex-wrap: wrap; }
 .chip {
+  white-space: nowrap;
   padding: 1px 10px;
   border-radius: 999px;
   background: var(--accent);
@@ -505,6 +506,10 @@ select.status-failed { color: var(--failed); font-weight: 600; }
   font-weight: 600;
   font-size: 13px;
 }
+.chip.risky { background: #d97706; color: #fff; }
+.chip.avoid { background: #b91c1c; color: #fff; }
+.chip.avoid.x4 { background: #7f1d1d; box-shadow: inset 0 0 0 2px #f87171; }
+.chip-note { font-weight: 500; opacity: 0.85; font-size: 12px; }
 .weakness td { padding: 4px 6px; }
 .weakness tr.level-orange td { background: var(--orange-bg); }
 .weakness tr.level-red td { background: var(--red-bg); font-weight: 700; }

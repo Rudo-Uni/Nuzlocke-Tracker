@@ -108,6 +108,29 @@ export function sendInFor(enemy: Typing, party: Typing[]): string[] {
     .map((mon) => mon.name);
 }
 
+/** A party member to keep out: the enemy's own types hit it for 2x or more. */
+export interface Avoid {
+  name: string;
+  /** Highest damage multiplier from the enemy's types (2 or 4). */
+  worst: number;
+  /** The enemy's types that hit it for 2x or more. */
+  types: string[];
+}
+
+/**
+ * Party members the enemy's own types hit for 2x or more, worst first.
+ * Goes by types only, like sendIn.
+ */
+export function avoidFor(enemy: Typing, party: Typing[]): Avoid[] {
+  const enemyTypes = [enemy.type1, ...(enemy.type2 ? [enemy.type2] : [])];
+  const result: Avoid[] = [];
+  for (const mon of party) {
+    const hits = enemyTypes.map((t) => ({ t, m: multiplier(t, mon.type1, mon.type2) })).filter((h) => h.m >= 2);
+    if (hits.length) result.push({ name: mon.name, worst: Math.max(...hits.map((h) => h.m)), types: hits.map((h) => h.t) });
+  }
+  return result.sort((a, b) => b.worst - a.worst);
+}
+
 export interface WeaknessCount {
   /** Members taking 2x or more. */
   weak: number;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import expected from '../../tests/expected-results.json';
-import { attackOf, fusionTyping, matchup, matchupOf, partyWeakness, partyWeaknessFor, sendIn, sendInFor, weaknessLevel } from './battle';
+import { attackOf, avoidFor, typingOf, fusionTyping, matchup, matchupOf, partyWeakness, partyWeaknessFor, sendIn, sendInFor, weaknessLevel } from './battle';
 
 describe('enemy matchups (expected-results.json)', () => {
   for (const [name, want] of Object.entries(expected.matchups)) {
@@ -135,5 +135,31 @@ describe('what a Pokémon hits for', () => {
   it('every type lands in exactly one group', () => {
     const a = attackOf({ name: 'x', type1: 'Fire', type2: 'Fighting' });
     expect(a.x2.length + a.x1.length + a.half.length + a.none.length).toBe(18);
+  });
+});
+
+describe("don't send in", () => {
+  const t = (name: string) => typingOf(name)!;
+  it("party members the enemy's types hit for 2x or more, worst first", () => {
+    const party = [t('Pikachu'), t('Bulbasaur'), t('Charizard'), t('Squirtle')];
+    // Ice/Flying (Articuno): both its types hit Bulbasaur 2x; Charizard takes 1x from Ice.
+    expect(avoidFor(t('Articuno'), party)).toEqual([{ name: 'Bulbasaur', worst: 2, types: ['Ice', 'Flying'] }]);
+    // Rock/Ground (Golem): Charizard takes 4x from Rock; Pikachu 2x from Ground.
+    expect(avoidFor(t('Golem'), party)).toEqual([
+      { name: 'Charizard', worst: 4, types: ['Rock'] },
+      { name: 'Pikachu', worst: 2, types: ['Ground'] },
+    ]);
+  });
+
+  it('nobody when the enemy has no good hits', () => {
+    expect(avoidFor(t('Rattata'), [t('Pikachu'), t('Gengar')])).toEqual([]);
+  });
+
+  it('works on fusions', () => {
+    const lit = fusionTyping('Litwick', 'Smoochum')!; // Ghost/Psychic
+    expect(avoidFor(lit, [fusionTyping('Gengar', 'Pikachu')!, fusionTyping('Machop', '')!]).map((a) => a.name)).toEqual([
+      'Gengar/Pikachu',
+      'Machop',
+    ]);
   });
 });
