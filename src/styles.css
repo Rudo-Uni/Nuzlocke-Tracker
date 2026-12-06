@@ -508,3 +508,27 @@ select.status-failed { color: var(--failed); font-weight: 600; }
 .weakness td { padding: 4px 6px; }
 .weakness tr.level-orange td { background: var(--orange-bg); }
 .weakness tr.level-red td { background: var(--red-bg); font-weight: 700; }
+
+/* ---- Ability and nature lookup ---- */
+.lookup-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.lookup-head h2 { margin: 0; }
+.tabs { display: flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.tabs button { border: 0; border-radius: 0; padding: 4px 12px; background: transparent; }
+.tabs button[aria-selected='true'] { background: var(--accent); color: var(--accent-text); }
+.lookup-input { width: 100%; padding: 7px 10px; }
+.lookup-results { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.lookup-results li { padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); font-size: 14px; }
+.lookup-name { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
+.stat-up { color: var(--alive); font-weight: 600; }
+.stat-down { color: var(--danger); font-weight: 600; }
+.nature-grid { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 12px; table-layout: fixed; }
+.nature-grid caption { caption-side: bottom; padding-top: 6px; text-align: left; }
+.nature-grid th { font-weight: 600; color: var(--muted); padding: 4px 2px; }
+.nature-grid thead th { color: var(--danger); }
+.nature-grid tbody th { color: var(--alive); text-align: left; white-space: nowrap; }
+.nature-grid td { border: 1px solid var(--border); text-align: center; padding: 0; }
+.nature-grid td button.link { width: 100%; padding: 5px 0; font-size: 12px; }
+.nature-grid td.neutral { background: var(--surface-2); }
+.nature-grid td.neutral button.link { color: var(--muted); }
+.nature-grid td.picked { background: var(--accent); }
+.nature-grid td.picked button.link { color: var(--accent-text); font-weight: 700; }

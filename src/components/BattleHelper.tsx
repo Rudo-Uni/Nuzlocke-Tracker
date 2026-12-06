@@ -8,7 +8,8 @@ import { FusionSprite } from './FusionSprites';
 import { Sprite } from './Sprite';
 import { TypeBadge } from './TypeBadge';
 
-export function BattleHelper({ run }: { run: Run }) {
+/** Enemy lookup and party weakness check; `children` go between the two (e.g. the ability/nature lookup). */
+export function BattleHelper({ run, children }: { run: Run; children?: ReactNode }) {
   const fusions = run.gameId === 'infinite-fusion';
   const [enemy, setEnemy] = useState('');
   const [enemyBody, setEnemyBody] = useState('');
@@ -113,6 +114,8 @@ export function BattleHelper({ run }: { run: Run }) {
         )}
         <p className="muted small">Goes by types only: abilities (like Levitate) and moves aren't counted.</p>
       </section>
+
+      {children}
 
       <section className="card">
         <h2>Party weakness check</h2>

@@ -4,6 +4,7 @@ import { IF_NAMES } from './lib/infiniteFusion';
 import { createRun, exportRun, importRunFile, loadStore, saveStore, type Store } from './lib/runs';
 import type { GameId, Run } from './lib/types';
 import { BattleHelper } from './components/BattleHelper';
+import { LookupPanel } from './components/LookupPanel';
 import { EncounterTable } from './components/EncounterTable';
 import { GameFolderBar } from './components/FusionSprites';
 import { NewRunForm } from './components/NewRunForm';
@@ -152,7 +153,9 @@ export default function App() {
                 <div className="split">
                   <EncounterTable run={run} onChange={updateRun} />
                   <aside className="side">
-                    <BattleHelper run={run} />
+                    <BattleHelper run={run}>
+                      <LookupPanel />
+                    </BattleHelper>
                   </aside>
                 </div>
               ) : (
