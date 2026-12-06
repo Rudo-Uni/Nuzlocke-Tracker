@@ -7,6 +7,10 @@ import '@fontsource/pixelify-sans/400.css';
 import '@fontsource/pixelify-sans/600.css';
 import '@fontsource/pixelify-sans/700.css';
 import './styles.css';
+import { applyTheme, loadTheme } from './lib/theme';
+
+// Set the saved light/dark colours before the first paint.
+applyTheme(loadTheme(), false);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -212,7 +212,7 @@ main {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 96px;
+  height: 96px;
 }
 .fusion-plus { color: var(--muted); font-weight: 700; margin: 0 -4px; }
 .party-name { font-weight: 700; }
@@ -227,7 +227,7 @@ main {
 }
 .fusion-bar {
   height: 6px;
-  margin: -10px -10px 4px;
+  margin: -10px -10px 0;
 }
 
 /* ---- Encounters ---- */
@@ -810,3 +810,89 @@ td { border-bottom: 2px solid #ecdcb4; }
 }
 .game-folder-bar > span[title] { cursor: help; }
 .game-folder-bar button { font-size: 13px; padding: 1px 10px; }
+
+/* Light/dark switch next to "New run": a pixel track with a sliding knob. */
+.theme-toggle { display: inline-flex; align-items: center; gap: 8px; }
+.theme-toggle-track {
+  position: relative;
+  width: 30px;
+  height: 14px;
+  background: #8fd3f5;
+  box-shadow: 0 0 0 2px var(--outline);
+}
+.theme-toggle-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 10px;
+  height: 10px;
+  background: #ffd166;
+  box-shadow: 0 0 0 1px var(--outline);
+  transition: left 0.12s steps(3);
+}
+.theme-toggle[aria-checked='true'] .theme-toggle-track { background: #2a1f4d; }
+.theme-toggle[aria-checked='true'] .theme-toggle-knob { left: 18px; background: #fff1c4; }
+
+/* =====================================================================
+   Dusk Route (dark mode): the same layout and pixel style, night colours.
+   Only colours change here.
+   ===================================================================== */
+:root[data-theme='dark'] {
+  --bg: #141a33;
+  --surface: #1f2747;
+  --surface-2: #273058;
+  --text: #e9ecff;
+  --muted: #9aa3d6;
+  --border: #3a4677;
+  --outline: #0b0f22;
+  --trim: #3a4677;
+  --accent: #ffd36b;
+  --accent-text: #2a1f4d;
+  --hero: #ffd36b;
+  --danger: #ff7f8e;
+  --warn: #ffb55a;
+  --warn-bg: #3d3020;
+  --red-bg: #5a2430;
+  --orange-bg: #4d3a1f;
+  --alive: #9ff0b0;
+  --boxed: #8fc2ff;
+  --dead: #b9c0e6;
+  --failed: #7c86b8;
+  color-scheme: dark;
+}
+[data-theme='dark'] body {
+  background-image: linear-gradient(90deg, #18203d 50%, transparent 50%), linear-gradient(#18203d 50%, transparent 50%);
+}
+[data-theme='dark'] .card,
+[data-theme='dark'] .modal {
+  box-shadow: var(--pixel-outline), inset 0 0 0 3px var(--trim), inset 0 0 0 5px var(--surface), inset 0 0 0 7px #2c3762;
+}
+[data-theme='dark'] .card h2,
+[data-theme='dark'] .modal h2 { color: var(--accent); }
+[data-theme='dark'] button { background: #2c3762; }
+[data-theme='dark'] button:hover:not(:disabled) { background: #3a4677; }
+[data-theme='dark'] button.primary { background: var(--accent); color: var(--accent-text); }
+[data-theme='dark'] button.primary:hover:not(:disabled) { background: #ffe08f; }
+[data-theme='dark'] button.danger { background: #b8404f; color: #fff; }
+[data-theme='dark'] button.danger:hover:not(:disabled) { background: #cc4f5f; }
+[data-theme='dark'] button.link,
+[data-theme='dark'] button.link:hover:not(:disabled) { background: none; }
+[data-theme='dark'] button.link.danger { color: var(--danger); }
+[data-theme='dark'] .evolve-btn { background: #1d3a2a; }
+[data-theme='dark'] .evolve-btn:hover:not(:disabled) { color: #10261a; }
+[data-theme='dark'] input,
+[data-theme='dark'] select { background: #141a33; }
+[data-theme='dark'] input::placeholder { color: #7c86b8; }
+[data-theme='dark'] .app-header { background: #2a1f4d; }
+[data-theme='dark'] .app-header h1 { color: #fff6dc; background: var(--surface); }
+[data-theme='dark'] .page-nav button { background: #2c3762; }
+[data-theme='dark'] .page-nav button[aria-current='page'] { background: var(--hero); color: #2a1f4d; }
+[data-theme='dark'] .party-card.empty { border-color: #3a4677; background: rgb(31 39 71 / 0.6); }
+[data-theme='dark'] .count { background: var(--surface); }
+[data-theme='dark'] thead th { color: var(--accent); }
+[data-theme='dark'] .nature-grid thead th { color: var(--danger); }
+[data-theme='dark'] td { border-bottom-color: #273058; }
+[data-theme='dark'] .tabs button { background: #2c3762; }
+[data-theme='dark'] .tabs button[aria-selected='true'],
+[data-theme='dark'] .tabs button[aria-selected='true']:hover:not(:disabled) { background: var(--accent); color: var(--accent-text); }
+[data-theme='dark'] a { color: var(--accent); }

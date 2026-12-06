@@ -53,7 +53,7 @@ export function PartyPanel({ run, onChange }: Props) {
                   <FusionSprite
                     head={enc.pokemon}
                     body={enc.body}
-                    size={112}
+                    size={96}
                     fallback={
                       enc.body.trim() ? (
                         <>
@@ -73,12 +73,8 @@ export function PartyPanel({ run, onChange }: Props) {
               <div className="party-name">
                 {fusions ? fusionName(enc.pokemon, enc.body) || enc.pokemon.trim() || '?' : enc.nickname || name || '?'}
               </div>
-              {/* Species under the name: the fusion's parts, or the species when there's a nickname. */}
-              {(fusions || (enc.nickname && enc.nickname !== name)) && (
-                <div className="party-species">
-                  {fusions ? [enc.pokemon, enc.body].filter(Boolean).join(' + ') : name}
-                </div>
-              )}
+              {/* Species under the name when there's a nickname (fusions show just the fusion name). */}
+              {!fusions && enc.nickname && enc.nickname !== name && <div className="party-species">{name}</div>}
               <PokemonTypes name={fusions ? enc.pokemon : name} body={fusions ? enc.body : ''} fusion={fusions} />
               <div className="party-foot">
                 <span className="muted">{where}</span>

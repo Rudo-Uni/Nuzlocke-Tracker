@@ -1,4 +1,6 @@
 import { HeaderScene } from './components/HeaderScene';
+import { ThemeToggle } from './components/ThemeToggle';
+import { applyTheme, loadTheme, type Theme } from './lib/theme';
 import { useEffect, useRef, useState } from 'react';
 import { getGame } from './lib/data';
 import { createRun, exportRun, importRunFile, loadStore, saveStore, type Store } from './lib/runs';
@@ -45,6 +47,11 @@ export default function App() {
     setLastDexName(name);
   };
 
+  const [theme, setThemeState] = useState<Theme>(loadTheme);
+  const setTheme = (t: Theme) => {
+    applyTheme(t);
+    setThemeState(t);
+  };
   const [store, setStore] = useState<Store>(loadStore);
   const [saveFailed, setSaveFailed] = useState(false);
   const [showNewRun, setShowNewRun] = useState(false);
@@ -109,7 +116,7 @@ export default function App() {
     <>
       <UpdateBanner />
       <header className="app-header">
-        <HeaderScene />
+        <HeaderScene dark={theme === 'dark'} />
         <h1 title={`Version ${__APP_VERSION__} · built ${__BUILD_DATE__}`}>Nuzlocke Tracker</h1>
         <nav className="page-nav" aria-label="Pages">
           <button aria-current={page.page === 'tracker' ? 'page' : undefined} onClick={openTracker}>
@@ -138,22 +145,27 @@ export default function App() {
         )}
         {/* Infinite Fusion: where fusion sprites come from (online or the game folder). */}
         {trackerLayout && run?.gameId === 'infinite-fusion' && <GameFolderBar />}
-        <div className="header-actions" hidden={page.page !== 'tracker'}>
-          <button onClick={() => setShowNewRun(true)}>New run</button>
-          {run && <button onClick={renameRun}>Rename</button>}
-          {run && (
-            <button
-              onClick={downloadRun}
-              title="Runs are saved in this browser only. Export saves this run to a file, to back it up or move it to another computer."
-            >
-              Export
-            </button>
-          )}
-          <button onClick={() => fileInput.current?.click()}>Import</button>
-          {run && (
-            <button className="danger" onClick={deleteRun}>
-              Delete
-            </button>
+        <div className="header-actions">
+          <ThemeToggle theme={theme} onChange={setTheme} />
+          {page.page === 'tracker' && (
+            <>
+              <button onClick={() => setShowNewRun(true)}>New run</button>
+              {run && <button onClick={renameRun}>Rename</button>}
+              {run && (
+                <button
+                  onClick={downloadRun}
+                  title="Runs are saved in this browser only. Export saves this run to a file, to back it up or move it to another computer."
+                >
+                  Export
+                </button>
+              )}
+              <button onClick={() => fileInput.current?.click()}>Import</button>
+              {run && (
+                <button className="danger" onClick={deleteRun}>
+                  Delete
+                </button>
+              )}
+            </>
           )}
           <input
             ref={fileInput}
