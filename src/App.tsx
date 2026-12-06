@@ -188,13 +188,13 @@ export default function App() {
           run &&
           game && (
             <>
-              {/* Run, party and encounters on the left (the part that scrolls on wide screens);
-                  the battle helper stays in view on the right. */}
+              {/* Run name across the top; party and encounters on the left (only the locations
+                  list scrolls on wide screens); the battle helper stays in view on the right. */}
+              <div className="run-title">
+                <h2>{run.name}</h2>
+                <span className="muted">{game.name}</span>
+              </div>
               <div className="tracker-left">
-                <div className="run-title">
-                  <h2>{run.name}</h2>
-                  <span className="muted">{game.name}</span>
-                </div>
                 {run.gameId === 'infinite-fusion' && <GameFolderBar />}
                 <PartyPanel run={run} onChange={updateRun} />
                 <EncounterTable run={run} onChange={updateRun} />
