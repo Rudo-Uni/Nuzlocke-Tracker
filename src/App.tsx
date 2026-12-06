@@ -4,7 +4,6 @@ import { getGame } from './lib/data';
 import { createRun, exportRun, importRunFile, loadStore, saveStore, type Store } from './lib/runs';
 import type { GameId, Run } from './lib/types';
 import { BattleHelper } from './components/BattleHelper';
-import { LookupPanel } from './components/LookupPanel';
 import { EncounterTable } from './components/EncounterTable';
 import { GameFolderBar } from './components/FusionSprites';
 import { NewRunForm } from './components/NewRunForm';
@@ -191,20 +190,21 @@ export default function App() {
             <>
               {/* Run name across the top; party and encounters on the left (only the locations
                   list scrolls on wide screens); the battle helper stays in view on the right. */}
-              <div className="run-title">
-                <h2>{run.name}</h2>
-                <span className="muted">{game.name}</span>
+              {/* Run name, plus (Infinite Fusion) where fusion sprites come from, on one line. */}
+              <div className="run-bar">
+                <div className="run-title">
+                  <h2>{run.name}</h2>
+                  <span className="muted">{game.name}</span>
+                </div>
+                {run.gameId === 'infinite-fusion' && <GameFolderBar />}
               </div>
               <div className="tracker-left">
-                {run.gameId === 'infinite-fusion' && <GameFolderBar />}
                 <PartyPanel run={run} onChange={updateRun} />
                 <EncounterTable run={run} onChange={updateRun} />
               </div>
               {game.trackTypes && (
                 <aside className="side">
-                  <BattleHelper run={run}>
-                    <LookupPanel />
-                  </BattleHelper>
+                  <BattleHelper run={run} />
                 </aside>
               )}
             </>

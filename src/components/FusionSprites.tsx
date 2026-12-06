@@ -147,15 +147,24 @@ export function GameFolderBar() {
   return (
     <div className="game-folder-bar">
       {status.kind === 'unsupported' && (
-        <span className="muted small">Fusion sprites are loaded from the game's sprite server.</span>
+        <span className="small" title="Fusion sprites are loaded from the game's sprite server.">
+          Sprites: online
+        </span>
       )}
       {status.kind === 'none' && (
         <>
-          <span className="muted small">
-            Fusion sprites are loaded from the game's sprite server. For exact sprites that also work offline, use your
-            game folder instead.
+          <span
+            className="small"
+            title="Fusion sprites are loaded from the game's sprite server. For exact sprites that also work offline, use your game folder instead."
+          >
+            Sprites: online
           </span>
-          <button onClick={connect}>Use game folder</button>
+          <button
+            onClick={connect}
+            title="For exact sprites that also work offline, read them from your Infinite Fusion folder (never uploaded)."
+          >
+            Use game folder
+          </button>
         </>
       )}
       {status.kind === 'needs-permission' && (
@@ -185,8 +194,8 @@ export function GameFolderBar() {
       )}
       {status.kind === 'ready' && (
         <>
-          <span className="small">
-            Fusion sprites from your game folder "{status.name}" ✓
+          <span className="small" title="Fusion sprites are read from your game folder (never uploaded).">
+            Sprites: game folder "{status.name}" ✓
           </span>
           <button className="link" onClick={connect}>
             Change folder

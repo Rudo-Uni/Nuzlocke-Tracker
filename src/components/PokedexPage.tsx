@@ -9,6 +9,7 @@ import {
   type DetailsTable,
   type FamilyNode,
 } from '../lib/speciesDetails';
+import { LookupPanel } from './LookupPanel';
 import { NameInput } from './NameInput';
 import { Sprite } from './Sprite';
 import { TypeBadge } from './TypeBadge';
@@ -90,6 +91,9 @@ export function PokedexPage({ name, onSelect }: { name: string; onSelect: (name:
           </section>
         </>
       )}
+
+      {/* Abilities and natures, for any game. */}
+      <LookupPanel />
     </div>
   );
 }
