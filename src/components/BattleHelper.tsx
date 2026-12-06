@@ -1,7 +1,9 @@
 import { useState, type ReactNode } from 'react';
 import { TYPES } from '../lib/data';
 import { avoidFor, fusionTyping, matchupOf, partyWeaknessFor, sendInFor, typingOf, weaknessLevel } from '../lib/battle';
-import { displayName, getEncounter } from '../lib/runs';
+import { displayName, getEncounter, runLocations } from '../lib/runs';
+import type { Member } from '../lib/balance';
+import { BalancePanel } from './BalancePanel';
 import type { Run } from '../lib/types';
 import { fusionName, plainSpriteName } from '../lib/infiniteFusion';
 import { FusionSprite } from './FusionSprites';
@@ -15,16 +17,23 @@ export function BattleHelper({ run, children }: { run: Run; children?: ReactNode
   const [enemyBody, setEnemyBody] = useState('');
   const body = fusions ? enemyBody : '';
 
-  // Party members as typings: fusions get their fused types.
-  const party = run.party
-    .map((id) => {
-      const enc = getEncounter(run, id);
-      if (!fusions) return typingOf(displayName(enc));
-      // Fusions go by their in-game name (Litchum), not "Litwick/Smoochum".
-      const t = fusionTyping(enc.pokemon, enc.body);
-      return t && { ...t, name: fusionName(enc.pokemon, enc.body) || t.name };
-    })
-    .filter((t) => !!t);
+  // Party and box as typings: fusions get their fused types and go by their
+  // in-game name (Litchum), not "Litwick/Smoochum".
+  const member = (id: string): Member | null => {
+    const enc = getEncounter(run, id);
+    if (!fusions) {
+      const t = typingOf(displayName(enc));
+      return t && { id, name: t.name, typing: t };
+    }
+    const t = fusionTyping(enc.pokemon, enc.body);
+    return t && { id, name: fusionName(enc.pokemon, enc.body) || enc.pokemon.trim(), typing: { ...t, name: fusionName(enc.pokemon, enc.body) || t.name } };
+  };
+  const members = run.party.map(member).filter((m) => !!m);
+  const party = members.map((m) => m.typing);
+  const box = runLocations(run)
+    .filter((l) => !run.party.includes(l.id) && getEncounter(run, l.id).status === 'Alive')
+    .map((l) => member(l.id))
+    .filter((m) => !!m);
   const enemyTyping = enemy.trim() ? (fusions ? fusionTyping(enemy, body) : typingOf(enemy)) : null;
   const result = enemyTyping ? matchupOf(enemyTyping) : null;
   const send = enemyTyping ? sendInFor(enemyTyping, party) : [];
@@ -171,6 +180,7 @@ export function BattleHelper({ run, children }: { run: Run; children?: ReactNode
               })}
             </div>
             <p className="muted small">Weak: party members it hits for 2× or more. Res: members that resist it or are immune.</p>
+            <BalancePanel party={members} box={box} />
           </>
         )}
       </section>
