@@ -191,25 +191,6 @@ main {
 }
 .actions { display: flex; gap: 8px; }
 
-/* ---- Tabs ---- */
-.tabs {
-  display: flex;
-  gap: 4px;
-  border-bottom: 1px solid var(--border);
-}
-.tabs button {
-  border: none;
-  border-bottom: 2px solid transparent;
-  border-radius: 0;
-  background: none;
-  padding: 8px 14px;
-}
-.tabs button.active {
-  border-bottom-color: var(--accent);
-  color: var(--accent);
-  font-weight: 600;
-}
-
 /* ---- Party ---- */
 .party-header {
   display: flex;
@@ -305,9 +286,99 @@ td {
 }
 .encounters td input:not([type='checkbox']),
 .encounters td select { width: 100%; }
-.encounters td:nth-child(2),
-.encounters td:nth-child(3) { min-width: 150px; }
+.encounters.fusion td:nth-child(2),
+.encounters.fusion td:nth-child(3) { min-width: 170px; }
+.encounters.compact td:nth-child(2) { min-width: 260px; width: 45%; }
+.encounters td { vertical-align: middle; }
 tr.gone td { opacity: 0.45; }
+
+/* Pokémon cell: sprite, name (or input), Evolve button */
+.mon-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mon-main {
+  flex: 1;
+  min-width: 0;
+}
+.mon-cell .sprite { margin: -6px 0; }
+.sprite-slot { width: 48px; height: 36px; flex-shrink: 0; }
+.sprite-slot.small { width: 40px; }
+.evolved-name {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.warn-text { color: var(--warn); }
+.evolve-btn {
+  flex-shrink: 0;
+  font-size: 12px;
+  padding: 3px 10px;
+  border-color: var(--alive);
+  color: var(--alive);
+  font-weight: 600;
+}
+.evolve-btn:hover:not(:disabled) { background: var(--alive); color: #fff; border-color: var(--alive); }
+
+/* ---- Encounters + battle helper side by side ---- */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 16px;
+  align-items: start;
+}
+.side {
+  position: sticky;
+  top: 12px;
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+}
+@media (max-width: 1100px) {
+  .split { grid-template-columns: 1fr; }
+  .side { position: static; max-height: none; }
+}
+
+/* ---- Evolution picker popup ---- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgb(0 0 0 / 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 10;
+}
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  max-width: 720px;
+  width: 100%;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.evolve-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+.evolve-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px;
+  background: var(--surface-2);
+}
+.evolve-option:hover { background: var(--surface); }
+.evolve-name { font-weight: 600; }
 
 .location { min-width: 160px; }
 .loc-name { font-weight: 600; display: flex; align-items: center; gap: 4px; }
@@ -381,13 +452,9 @@ select.status-failed { color: var(--failed); font-weight: 600; }
 
 /* ---- Battle helper ---- */
 .battle {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
   gap: 16px;
-  align-items: start;
-}
-@media (max-width: 1000px) {
-  .battle { grid-template-columns: 1fr; }
 }
 .battle h2 { margin-bottom: 10px; }
 .enemy-input { width: 100%; font-size: 16px; padding: 8px 10px; }

@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import expected from '../../tests/expected-results.json';
 import { LOCATIONS, POKEDEX, SPRITE_BASE, spriteUrl } from './data';
-import { duplicateKey, evolutionOptions, findDuplicates, isDuplicate, isUnexpectedForm } from './evolution';
+import {
+  duplicateKey,
+  evolutionOptions,
+  findDuplicates,
+  isDuplicate,
+  isUnexpectedForm,
+  nextEvolutions,
+  previousStage,
+} from './evolution';
 import { emptyEncounter } from './runs';
 
 describe('evolution options (expected-results.json)', () => {
@@ -45,6 +53,47 @@ describe('whole Pokédex sanity (catches shifted-row bugs like the Pawmi one)', 
         expect(byName.get(target)!.evolutionLine, `${mon.name} -> ${target}`).toBe(mon.evolutionLine);
       }
     }
+  });
+});
+
+describe('next evolution (Evolve button)', () => {
+  const cases: Record<string, string[]> = {
+    Wurmple: ['Silcoon', 'Cascoon'],
+    Silcoon: ['Beautifly'],
+    Pichu: ['Pikachu'],
+    Pikachu: ['Raichu', 'Raichu (Alolan)'],
+    Eevee: ['Vaporeon', 'Jolteon', 'Flareon', 'Espeon', 'Umbreon', 'Leafeon', 'Glaceon', 'Sylveon'],
+    'Mime Jr.': ['Mr. Mime', 'Mr. Mime (Galarian)'],
+    'Mr. Mime (Galarian)': ['Mr. Rime'],
+    Goomy: ['Sliggoo', 'Sliggoo (Hisuian)'],
+    Cyndaquil: ['Quilava'],
+    Quilava: ['Typhlosion', 'Typhlosion (Hisuian)'],
+    'Meowth (Galarian)': ['Perrserker'],
+    Kecleon: [],
+  };
+  for (const [name, want] of Object.entries(cases)) {
+    it(name, () => expect(nextEvolutions(name)).toEqual(want));
+  }
+
+  it('stepping through next evolutions reaches exactly the full evolvesInto list, for every entry', () => {
+    for (const mon of POKEDEX) {
+      const reached = new Set<string>();
+      const queue = nextEvolutions(mon.name);
+      while (queue.length) {
+        const n = queue.shift()!;
+        if (reached.has(n)) continue;
+        reached.add(n);
+        queue.push(...nextEvolutions(n));
+      }
+      expect([...reached].sort(), mon.name).toEqual([...mon.evolvesInto].sort());
+    }
+  });
+
+  it('undo goes back one stage, then to the original catch', () => {
+    expect(previousStage('Wurmple', 'Beautifly')).toBe('Silcoon');
+    expect(previousStage('Wurmple', 'Silcoon')).toBe('');
+    expect(previousStage('Pichu', 'Raichu (Alolan)')).toBe('Pikachu');
+    expect(previousStage('Mudkip', '')).toBe('');
   });
 });
 

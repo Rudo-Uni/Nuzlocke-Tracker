@@ -8,13 +8,10 @@ import { NewRunForm } from './components/NewRunForm';
 import { PartyPanel } from './components/PartyPanel';
 import { UpdateBanner } from './components/UpdateBanner';
 
-type Tab = 'encounters' | 'battle';
-
 export default function App() {
   const [store, setStore] = useState<Store>(loadStore);
   const [saveFailed, setSaveFailed] = useState(false);
   const [showNewRun, setShowNewRun] = useState(false);
-  const [tab, setTab] = useState<Tab>('encounters');
   const fileInput = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -29,7 +26,6 @@ export default function App() {
   const addRun = (next: Run) => {
     setStore((s) => ({ ...s, runs: [...s.runs, next], activeRunId: next.id }));
     setShowNewRun(false);
-    setTab('encounters');
   };
 
   const createNewRun = (gameId: GameId, name: string, keepCustomLocations: boolean) =>
@@ -83,7 +79,6 @@ export default function App() {
             onChange={(e) => {
               setStore((s) => ({ ...s, activeRunId: e.target.value }));
               setShowNewRun(false);
-              setTab('encounters');
             }}
             aria-label="Current run"
           >
@@ -149,18 +144,14 @@ export default function App() {
                 <span className="muted">{game.name}</span>
               </div>
               <PartyPanel run={run} onChange={updateRun} />
-              {game.trackTypes && (
-                <nav className="tabs">
-                  <button className={tab === 'encounters' ? 'active' : ''} onClick={() => setTab('encounters')}>
-                    Encounters
-                  </button>
-                  <button className={tab === 'battle' ? 'active' : ''} onClick={() => setTab('battle')}>
-                    Battle helper
-                  </button>
-                </nav>
-              )}
-              {game.trackTypes && tab === 'battle' ? (
-                <BattleHelper run={run} />
+              {game.trackTypes ? (
+                // Encounters on the left, battle helper alongside on the right.
+                <div className="split">
+                  <EncounterTable run={run} onChange={updateRun} />
+                  <aside className="side">
+                    <BattleHelper run={run} />
+                  </aside>
+                </div>
               ) : (
                 <EncounterTable run={run} onChange={updateRun} />
               )}

@@ -27,7 +27,7 @@ export function BattleHelper({ run }: { run: Run }) {
         {enemy.trim() && !result && <p className="unknown-type big">? Not in the Pokédex</p>}
         {result && (
           <div className="enemy-result">
-          <Sprite name={result.name} size={128} className="enemy-sprite" />
+          <Sprite name={result.name} size={96} className="enemy-sprite" />
           <div className="matchup">
             <Row label="Types">
               <TypeBadge type={result.type1} />
