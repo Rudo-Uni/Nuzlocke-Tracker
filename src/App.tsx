@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ALL_NAMES, getGame } from './lib/data';
-import { IF_NAMES } from './lib/infiniteFusion';
+import { getGame } from './lib/data';
 import { createRun, exportRun, importRunFile, loadStore, saveStore, type Store } from './lib/runs';
 import type { GameId, Run } from './lib/types';
 import { BattleHelper } from './components/BattleHelper';
@@ -210,13 +209,6 @@ export default function App() {
           )
         )}
       </main>
-
-      {/* One shared suggestion list: full Pokédex for Emerald, the game's own roster for Infinite Fusion. */}
-      <datalist id="dex-names">
-        {(run?.gameId === 'infinite-fusion' ? IF_NAMES : ALL_NAMES).map((n) => (
-          <option key={n} value={n} />
-        ))}
-      </datalist>
 
       <footer className="app-footer muted">
         Version {__APP_VERSION__} · built {__BUILD_DATE__} · Runs are saved in this browser only. Use Export to back them

@@ -9,8 +9,11 @@ import {
   type DetailsTable,
   type FamilyNode,
 } from '../lib/speciesDetails';
+import { NameInput } from './NameInput';
 import { Sprite } from './Sprite';
 import { TypeBadge } from './TypeBadge';
+
+const SPECIES_LIST = SPECIES.map((p) => p.name);
 
 /** The Pokédex page: look up a Pokémon's types, base stats and evolutions (normal forms). */
 export function PokedexPage({ name, onSelect }: { name: string; onSelect: (name: string, push: boolean) => void }) {
@@ -42,20 +45,14 @@ export function PokedexPage({ name, onSelect }: { name: string; onSelect: (name:
     <div className="pokedex">
       <section className="card dex-search">
         <h2>Pokédex</h2>
-        <input
-          type="search"
-          list="species-names"
+        <NameInput
+          names={SPECIES_LIST}
           className="lookup-input"
           aria-label="Search Pokémon"
           placeholder="Type a Pokémon, e.g. Ralts…"
           value={query}
-          onChange={(e) => type(e.target.value)}
+          onChange={type}
         />
-        <datalist id="species-names">
-          {SPECIES.map((p) => (
-            <option key={p.id} value={p.name} />
-          ))}
-        </datalist>
         {query.trim() && !mon && <p className="muted small">No Pokémon called “{query.trim()}” (normal forms only).</p>}
         {loadFailed && <p className="warn-text small">Couldn't load stats and evolutions. Check your connection and reload.</p>}
       </section>

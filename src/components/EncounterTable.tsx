@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { REGIONS, findPokemon } from '../lib/data';
+import { ALL_NAMES, REGIONS, findPokemon } from '../lib/data';
 import { findDuplicates, isUnexpectedForm, nextEvolutions, previousStage } from '../lib/evolution';
 import {
   MAX_PARTY,
@@ -15,9 +15,10 @@ import {
   updateEncounter,
 } from '../lib/runs';
 import { STATUSES, type Encounter, type Location, type Run } from '../lib/types';
-import { fusionName, plainSpriteName } from '../lib/infiniteFusion';
+import { IF_NAMES, fusionName, plainSpriteName } from '../lib/infiniteFusion';
 import { EvolutionPicker } from './EvolutionPicker';
 import { FusionSprite } from './FusionSprites';
+import { NameInput } from './NameInput';
 import { Sprite } from './Sprite';
 import { PokemonTypes } from './TypeBadge';
 
@@ -99,6 +100,22 @@ export function EncounterTable({ run, onChange }: Props) {
 
       <div className="table-wrap">
         <table className={`encounters ${fusions ? 'fusion' : 'compact'}`}>
+          {/* Fixed column widths, so columns don't shift as rows change (Evolve buttons, long names). */}
+          <colgroup>
+            <col className="col-location" />
+            {fusions ? (
+              <>
+                <col className="col-mon" />
+                <col className="col-mon" />
+              </>
+            ) : (
+              <col className="col-mon" />
+            )}
+            <col className={fusions ? 'col-types fusion' : 'col-types'} />
+            <col className="col-status" />
+            <col className="col-party" />
+            <col className="col-clear" />
+          </colgroup>
           <thead>
             {fusions ? (
               <tr>
@@ -292,13 +309,14 @@ function EmeraldRow({
                 <div className="muted small">Caught as {enc.pokemon}</div>
               </>
             ) : (
-              <input
-                list="dex-names"
+              <NameInput
+                names={ALL_NAMES}
                 value={enc.pokemon}
                 placeholder="Not caught"
+                aria-label={`Pokémon caught at ${loc.name}`}
                 className={unknown ? 'warn' : undefined}
                 title={unknown ? "Not in the Pokédex. That's allowed, but typing and evolutions won't work." : undefined}
-                onChange={(e) => onUpdate({ pokemon: e.target.value })}
+                onChange={(pokemon) => onUpdate({ pokemon })}
               />
             )}
             {duplicateOf.length > 0 && (
@@ -337,13 +355,26 @@ function FusionRow({ loc, run, onUpdate, onToggleParty, onClear, onRemove }: Row
       <td>
         <div className="mon-cell">
           {enc.pokemon.trim() ? <Sprite name={plainSpriteName(enc.pokemon)} size={40} /> : <span className="sprite-slot small" />}
-          <input list="dex-names" value={enc.pokemon} onChange={(e) => onUpdate({ pokemon: e.target.value })} />
+          <NameInput
+            names={IF_NAMES}
+            spriteName={plainSpriteName}
+            value={enc.pokemon}
+            aria-label={`Head caught at ${loc.name}`}
+            onChange={(pokemon) => onUpdate({ pokemon })}
+          />
         </div>
       </td>
       <td>
         <div className="mon-cell">
           {enc.body.trim() ? <Sprite name={plainSpriteName(enc.body)} size={40} /> : <span className="sprite-slot small" />}
-          <input list="dex-names" value={enc.body} placeholder="Unfused" onChange={(e) => onUpdate({ body: e.target.value })} />
+          <NameInput
+            names={IF_NAMES}
+            spriteName={plainSpriteName}
+            value={enc.body}
+            placeholder="Unfused"
+            aria-label={`Body caught at ${loc.name}`}
+            onChange={(body) => onUpdate({ body })}
+          />
         </div>
       </td>
       <td>

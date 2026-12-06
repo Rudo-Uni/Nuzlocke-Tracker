@@ -1,12 +1,13 @@
 import { useState, type ReactNode } from 'react';
-import { TYPES } from '../lib/data';
+import { ALL_NAMES, TYPES } from '../lib/data';
 import { avoidFor, fusionTyping, matchupOf, partyWeaknessFor, sendInFor, typingOf, weaknessLevel } from '../lib/battle';
 import { displayName, getEncounter, runLocations } from '../lib/runs';
 import type { Member } from '../lib/balance';
 import { BalancePanel } from './BalancePanel';
 import type { Run } from '../lib/types';
-import { fusionName, plainSpriteName } from '../lib/infiniteFusion';
+import { IF_NAMES, fusionName, plainSpriteName } from '../lib/infiniteFusion';
 import { FusionSprite } from './FusionSprites';
+import { NameInput } from './NameInput';
 import { Sprite } from './Sprite';
 import { TypeBadge } from './TypeBadge';
 
@@ -47,30 +48,33 @@ export function BattleHelper({ run, children }: { run: Run; children?: ReactNode
         <h2>Enemy lookup</h2>
         {fusions ? (
           <div className="enemy-fusion">
-            <input
-              list="dex-names"
+            <NameInput
+              names={IF_NAMES}
+              spriteName={plainSpriteName}
               placeholder="Head"
               aria-label="Enemy head"
               value={enemy}
-              onChange={(e) => setEnemy(e.target.value)}
+              onChange={setEnemy}
               className="enemy-input"
             />
             <span className="fusion-plus">+</span>
-            <input
-              list="dex-names"
+            <NameInput
+              names={IF_NAMES}
+              spriteName={plainSpriteName}
               placeholder="Body (empty if not fused)"
               aria-label="Enemy body"
               value={enemyBody}
-              onChange={(e) => setEnemyBody(e.target.value)}
+              onChange={setEnemyBody}
               className="enemy-input"
             />
           </div>
         ) : (
-          <input
-            list="dex-names"
+          <NameInput
+            names={ALL_NAMES}
             placeholder="Type the enemy Pokémon…"
+            aria-label="Enemy Pokémon"
             value={enemy}
-            onChange={(e) => setEnemy(e.target.value)}
+            onChange={setEnemy}
             className="enemy-input"
           />
         )}

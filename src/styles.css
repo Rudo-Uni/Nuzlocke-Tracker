@@ -287,10 +287,17 @@ td {
 }
 .encounters td input:not([type='checkbox']),
 .encounters td select { width: 100%; }
-.encounters.fusion td:nth-child(2),
-.encounters.fusion td:nth-child(3) { min-width: 170px; width: 26%; }
-.encounters td select.status { min-width: 96px; }
-.encounters.compact td:nth-child(2) { min-width: 260px; width: 45%; }
+.encounters { table-layout: fixed; min-width: 860px; }
+.encounters.fusion { min-width: 1000px; }
+.encounters col.col-location { width: 24%; }
+.encounters.fusion col.col-location { width: 18%; }
+.encounters col.col-types { width: 160px; }
+.encounters col.col-types.fusion { width: 190px; }
+.encounters col.col-status { width: 128px; }
+.encounters col.col-party { width: 60px; }
+.encounters col.col-clear { width: 76px; }
+.encounters td, .encounters th { overflow-wrap: anywhere; }
+.encounters td select.status { min-width: 0; }
 .encounters td { vertical-align: middle; }
 tr.gone td { opacity: 0.45; }
 tr.gone td.clear-cell { opacity: 1; }
@@ -659,3 +666,31 @@ select.status-failed { color: var(--failed); font-weight: 600; }
 .balance-change { font-size: 12px; font-weight: 600; padding: 0 6px; border-radius: 999px; white-space: nowrap; }
 .balance-change.better { color: #22c55e; background: rgb(34 197 94 / 0.12); }
 .balance-change.worse { color: #ef4444; background: rgb(239 68 68 / 0.12); }
+
+/* ---- Pokémon name suggestions (NameInput) ---- */
+.name-list {
+  position: fixed;
+  z-index: 60;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.35);
+  scrollbar-width: thin;
+}
+.name-list.above { transform: translateY(-100%); }
+.name-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 8px 2px 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.name-list li.active { background: var(--accent); color: var(--accent-text); }
+.name-list .sprite { flex-shrink: 0; image-rendering: pixelated; }
+.name-list .sprite-missing { font-size: 12px; }
