@@ -103,6 +103,8 @@ export default function App() {
 
   const game = run ? getGame(run.gameId) : null;
   const showWelcome = !run || showNewRun;
+  // Wide screens: encounters scroll on the left, battle helper fixed on the right.
+  const trackerLayout = page.page === 'tracker' && !showWelcome && !!game?.trackTypes;
 
   return (
     <>
@@ -164,7 +166,7 @@ export default function App() {
         </div>
       )}
 
-      <main>
+      <main className={trackerLayout ? 'tracker-main' : undefined}>
         {page.page === 'pokedex' ? (
           <PokedexPage name={page.name} onSelect={selectDex} />
         ) : showWelcome ? (
@@ -186,24 +188,23 @@ export default function App() {
           run &&
           game && (
             <>
-              <div className="run-title">
-                <h2>{run.name}</h2>
-                <span className="muted">{game.name}</span>
-              </div>
-              {run.gameId === 'infinite-fusion' && <GameFolderBar />}
-              <PartyPanel run={run} onChange={updateRun} />
-              {game.trackTypes ? (
-                // Encounters on the left, battle helper alongside on the right.
-                <div className="split">
-                  <EncounterTable run={run} onChange={updateRun} />
-                  <aside className="side">
-                    <BattleHelper run={run}>
-                      <LookupPanel />
-                    </BattleHelper>
-                  </aside>
+              {/* Run, party and encounters on the left (the part that scrolls on wide screens);
+                  the battle helper stays in view on the right. */}
+              <div className="tracker-left">
+                <div className="run-title">
+                  <h2>{run.name}</h2>
+                  <span className="muted">{game.name}</span>
                 </div>
-              ) : (
+                {run.gameId === 'infinite-fusion' && <GameFolderBar />}
+                <PartyPanel run={run} onChange={updateRun} />
                 <EncounterTable run={run} onChange={updateRun} />
+              </div>
+              {game.trackTypes && (
+                <aside className="side">
+                  <BattleHelper run={run}>
+                    <LookupPanel />
+                  </BattleHelper>
+                </aside>
               )}
             </>
           )

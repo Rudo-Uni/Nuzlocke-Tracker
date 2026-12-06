@@ -8,7 +8,7 @@ import { FusionSprite } from './FusionSprites';
 import { Sprite } from './Sprite';
 import { TypeBadge } from './TypeBadge';
 
-/** Enemy lookup and party weakness check; `children` go between the two (e.g. the ability/nature lookup). */
+/** Enemy lookup and party weakness check; `children` go below them (e.g. the ability/nature lookup). */
 export function BattleHelper({ run, children }: { run: Run; children?: ReactNode }) {
   const fusions = run.gameId === 'infinite-fusion';
   const [enemy, setEnemy] = useState('');
@@ -139,39 +139,43 @@ export function BattleHelper({ run, children }: { run: Run; children?: ReactNode
         <p className="muted small">Goes by types only: abilities (like Levitate) and moves aren't counted.</p>
       </section>
 
-      {children}
 
       <section className="card">
         <h2>Party weakness check</h2>
         {party.length === 0 ? (
           <p className="muted">Add Pokémon to your party to see shared weaknesses.</p>
         ) : (
-          <table className="weakness">
-            <thead>
-              <tr>
-                <th>Attacking type</th>
-                <th>Weak</th>
-                <th>Resist / immune</th>
-              </tr>
-            </thead>
-            <tbody>
+          <>
+            <div className="weak-grid">
+              {[0, 1, 2].map((i) => (
+                <div key={i} className="weak-cell weak-head">
+                  <span>Type</span>
+                  <span className="n" title="Party members weak to it">Weak</span>
+                  <span className="n" title="Party members that resist it or are immune">Res</span>
+                </div>
+              ))}
               {TYPES.map((t) => {
                 const { weak, resistOrImmune } = weakness[t];
                 const level = weaknessLevel(weak);
                 return (
-                  <tr key={t} className={level ? `level-${level}` : undefined}>
-                    <td>
-                      <TypeBadge type={t} />
-                    </td>
-                    <td className="center">{weak}</td>
-                    <td className="center">{resistOrImmune}</td>
-                  </tr>
+                  <div
+                    key={t}
+                    className={`weak-cell${level ? ` level-${level}` : ''}`}
+                    title={`${t}: ${weak} weak, ${resistOrImmune} resist or immune`}
+                  >
+                    <TypeBadge type={t} />
+                    <span className={`n${weak ? '' : ' zero'}`}>{weak}</span>
+                    <span className={`n${resistOrImmune ? '' : ' zero'}`}>{resistOrImmune}</span>
+                  </div>
                 );
               })}
-            </tbody>
-          </table>
+            </div>
+            <p className="muted small">Weak: party members it hits for 2× or more. Res: members that resist it or are immune.</p>
+          </>
         )}
       </section>
+
+      {children}
     </div>
   );
 }
