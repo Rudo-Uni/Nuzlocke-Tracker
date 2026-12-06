@@ -1,7 +1,7 @@
 import { fusionTyping } from '../lib/battle';
 import { MAX_PARTY, displayName, getEncounter, runLocations, statusCounts, toggleParty } from '../lib/runs';
 import type { Run } from '../lib/types';
-import { plainSpriteName } from '../lib/infiniteFusion';
+import { fusionName, plainSpriteName } from '../lib/infiniteFusion';
 import { FusionSprite } from './FusionSprites';
 import { Sprite } from './Sprite';
 import { PokemonTypes, TYPE_COLORS } from './TypeBadge';
@@ -65,7 +65,9 @@ export function PartyPanel({ run, onChange }: Props) {
                   <Sprite name={name} />
                 )}
               </div>
-              <div className="party-name">{enc.nickname || name || '?'}</div>
+              <div className="party-name">
+                {fusions ? fusionName(enc.pokemon, enc.body) || enc.pokemon.trim() || '?' : enc.nickname || name || '?'}
+              </div>
               <div className="party-species">
                 {fusions ? [enc.pokemon, enc.body].filter(Boolean).join(' + ') : name}
               </div>

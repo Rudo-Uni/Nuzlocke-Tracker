@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { POKEDEX, findPokemon } from './data';
-import { IF_DEX, baseName, findIF, plainSpriteName } from './infiniteFusion';
+import { IF_DEX, baseName, findIF, fusionName, plainSpriteName } from './infiniteFusion';
 import { cellFits, cellPosition, onlineUrl, parseCustomList, sheetSources, sourcesForNames } from './fusionSprites';
 import { findGameRoot, readFile, type Folder } from './gameFolder';
 import { fusionTyping } from './battle';
@@ -88,6 +88,30 @@ describe('sprite sheets', () => {
     expect(sourcesForNames('Litwick', 'Smoochum')?.[0].index).toBe(238);
     expect(sourcesForNames('Treecko', '  ')?.[0].kind).toBe('base');
     expect(sourcesForNames('Krillia', 'Pikachu')).toBeNull();
+  });
+});
+
+describe('fusion names', () => {
+  it("head's start + body's end, like the game", () => {
+    expect(fusionName('Litwick', 'Smoochum')).toBe('Litchum');
+    expect(fusionName('Gengar', 'Pikachu')).toBe('Genchu');
+    expect(fusionName('Pikachu', 'Gengar')).toBe('Pikagar');
+    expect(fusionName('Pidgey', 'Charmander')).toBe('Pidmander');
+  });
+
+  it('a space before the end capitalises it', () => {
+    expect(fusionName('Mr. Mime', 'Pikachu')).toBe('Mr. Chu');
+  });
+
+  it("Pokémon missing from the game's own table use their species", () => {
+    expect(fusionName('Pikachu', 'Gastrodon (West)')).toBe('Pikatrodon');
+    expect(fusionName('Inkay', 'Pikachu')).toBe('Inkchu');
+  });
+
+  it('unfused, unknown and empty names', () => {
+    expect(fusionName('Litwick', '')).toBe('Litwick');
+    expect(fusionName('Krillia', 'Pikachu')).toBe('');
+    expect(fusionName('', '')).toBe('');
   });
 });
 

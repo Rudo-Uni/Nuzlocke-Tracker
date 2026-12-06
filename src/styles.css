@@ -246,6 +246,7 @@ main {
 .fusion-plus { color: var(--muted); font-weight: 700; margin: 0 -4px; }
 .party-name { font-weight: 700; }
 .party-species { font-size: 13px; }
+.fusion-name { font-weight: 600; font-size: 13px; margin-bottom: 3px; }
 .party-foot {
   display: flex;
   justify-content: space-between;

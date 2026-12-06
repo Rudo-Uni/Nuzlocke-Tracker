@@ -15,7 +15,7 @@ import {
   updateEncounter,
 } from '../lib/runs';
 import { STATUSES, type Encounter, type Location, type Run } from '../lib/types';
-import { plainSpriteName } from '../lib/infiniteFusion';
+import { fusionName, plainSpriteName } from '../lib/infiniteFusion';
 import { EvolutionPicker } from './EvolutionPicker';
 import { FusionSprite } from './FusionSprites';
 import { Sprite } from './Sprite';
@@ -349,7 +349,12 @@ function FusionRow({ loc, run, onUpdate, onToggleParty, onClear, onRemove }: Row
       <td>
         <div className="fusion-types">
           {enc.pokemon.trim() && enc.body.trim() && <FusionSprite head={enc.pokemon} body={enc.body} size={56} />}
-          <PokemonTypes name={enc.pokemon} body={enc.body} fusion />
+          <div>
+            {enc.body.trim() && fusionName(enc.pokemon, enc.body) && (
+              <div className="fusion-name">{fusionName(enc.pokemon, enc.body)}</div>
+            )}
+            <PokemonTypes name={enc.pokemon} body={enc.body} fusion />
+          </div>
         </div>
       </td>
       <StatusCell enc={enc} onUpdate={onUpdate} />

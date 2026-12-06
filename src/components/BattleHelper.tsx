@@ -3,7 +3,7 @@ import { TYPES } from '../lib/data';
 import { fusionTyping, matchupOf, partyWeaknessFor, sendInFor, typingOf, weaknessLevel } from '../lib/battle';
 import { displayName, getEncounter } from '../lib/runs';
 import type { Run } from '../lib/types';
-import { plainSpriteName } from '../lib/infiniteFusion';
+import { fusionName, plainSpriteName } from '../lib/infiniteFusion';
 import { FusionSprite } from './FusionSprites';
 import { Sprite } from './Sprite';
 import { TypeBadge } from './TypeBadge';
@@ -82,6 +82,11 @@ export function BattleHelper({ run }: { run: Run }) {
             <Sprite name={result.name} size={96} className="enemy-sprite" />
           )}
           <div className="matchup">
+            {fusions && body.trim() && fusionName(enemy, body) && (
+              <Row label="Name">
+                <strong>{fusionName(enemy, body)}</strong>
+              </Row>
+            )}
             <Row label="Types">
               <TypeBadge type={result.type1} />
               {result.type2 && <TypeBadge type={result.type2} />}

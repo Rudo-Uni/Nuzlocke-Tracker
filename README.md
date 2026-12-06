@@ -3,7 +3,7 @@
 A website for tracking Nuzlocke runs. It covers two games:
 
 - **Emerald Randolocke**: encounters, evolutions, typing, duplicate check, party, and a battle helper (enemy weaknesses, who to send in, shared party weaknesses).
-- **Pokémon Infinite Fusion**: encounters with fusions (head + body), fusion types worked out the way the game does, battle helper (enemy head + body), party cards, filters and custom locations. Shows the game's own fusion sprites, loaded from the game's sprite server. Optionally (Chrome or Edge) point the tracker at your Infinite Fusion folder instead, for exact sprites that also work offline (read from the folder, never uploaded).
+- **Pokémon Infinite Fusion**: encounters with fusions (head + body), fusion names and types worked out the way the game does (Litwick + Smoochum = Litchum, Ghost/Psychic), battle helper (enemy head + body), party cards, filters and custom locations. Shows the game's own fusion sprites, loaded from the game's sprite server. Optionally (Chrome or Edge) point the tracker at your Infinite Fusion folder instead, for exact sprites that also work offline (read from the folder, never uploaded).
 
 Each person's runs are saved in their own browser. **Export** saves a run to a file and **Import** loads it back. Import also reads saves from the old Infinite Fusion tracker page.
 

@@ -9,7 +9,10 @@ Source: the Pokédex tables on the Infinite Fusion wiki (every page uses the
 same numbers). Checked against the base sprite sheets in the game folder.
 
 Usage:
-    python scripts/build_if_dex.py
+    python scripts/build_if_dex.py ["path/to/Pokemon Infinite Fusion"]
+
+    With the game folder, fusion name parts are (re)read from the game's
+    SplitNames.rb. Without it, the name parts already in the JSON are kept.
 
 Output: data/infinite-fusion-dex.json
     [{"id": 365, "name": "Litwick", "form": null, "type1": "Ghost", "type2": "Fire"}, ...]
@@ -17,6 +20,8 @@ Output: data/infinite-fusion-dex.json
     "Name (Form)", e.g. "Oricorio (Pom-Pom Style)". Types are the game's own:
     they sometimes differ from the main series (Magnemite is Steel/Electric),
     and a fusion's typing depends on the order.
+    "prefix"/"suffix": the game's name parts. A fusion's name is the head's
+    prefix + the body's suffix (Lit + chum = Litchum).
 """
 import json
 import os
@@ -49,6 +54,38 @@ def fetch(page):
     req = urllib.request.Request(f"{API}?{query}", headers={"User-Agent": "nuzlocke-tracker-build"})
     with urllib.request.urlopen(req) as r:
         return json.load(r)["parse"]["wikitext"]["*"]
+
+
+SPLIT_NAMES = os.path.join("Data", "Scripts", "052_InfiniteFusion", "Fusion", "Data", "SplitNames.rb")
+
+
+def split_names(game, dex, out):
+    """{IF number: (prefix, suffix)} from the game's SplitNames.rb.
+
+    The game keeps name parts by national dex number, with a table from its own
+    numbers to national ones. That table is missing the newest Pokémon (the game
+    then picks the wrong row: Pikachu + Gastrodon becomes "Pikatelle"), so those
+    are looked up by species instead.
+    """
+    path = os.path.join(game, SPLIT_NAMES)
+    if not os.path.exists(path):
+        path = os.path.join(game, "InfiniteFusion", SPLIT_NAMES)
+    text = open(path, encoding="utf-8").read()
+    parts = re.findall(r'\["([^"]*)", "([^"]*)"\]', text)
+    mapping = {int(a): int(b) for a, b in re.findall(r"(\d+) => (\d+)", text)}
+    national = {p["name"]: p["id"] for p in dex if not p["form"]}
+    names = {}
+    for r in out:
+        if r["id"] <= 251:
+            nat = r["id"]
+        elif r["id"] in mapping:
+            nat = mapping[r["id"]]
+        else:
+            base = r["name"].split(" (")[0]
+            nat = national[base]
+            print(f"  not in the game's table, using {base} (national #{nat}): {r['name']}")
+        names[r["id"]] = parts[nat]
+    return names
 
 
 def main():
@@ -88,6 +125,14 @@ def main():
         sys.exit("Numbers are not a continuous 1..N list")
 
     path = os.path.join(DATA, "infinite-fusion-dex.json")
+    if len(sys.argv) > 1:
+        names = split_names(sys.argv[1], dex, out)
+    else:
+        old = {r["id"]: r for r in json.load(open(path, encoding="utf-8"))} if os.path.exists(path) else {}
+        names = {i: (r["prefix"], r["suffix"]) for i, r in old.items() if "prefix" in r}
+    for r in out:
+        if r["id"] in names:
+            r["prefix"], r["suffix"] = names[r["id"]]
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False) for r in out) + "\n]\n")
     print(f"Wrote {len(out)} entries to {path}")
