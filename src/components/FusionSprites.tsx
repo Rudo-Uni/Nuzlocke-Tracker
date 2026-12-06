@@ -7,7 +7,10 @@ import {
   pickFolder,
   saveFolder,
 } from '../lib/gameFolder';
-import { FusionSpriteLoader } from '../lib/fusionSprites';
+import { FusionSpriteLoader, OnlineSpriteLoader, type SpriteImage } from '../lib/fusionSprites';
+
+// Online sprites are the default; one loader for the whole app.
+const online = new OnlineSpriteLoader();
 
 type Status =
   | { kind: 'unsupported' }
@@ -81,21 +84,27 @@ export function FusionSpritesProvider({ children }: { children: ReactNode }) {
   return <FusionSpritesContext.Provider value={ctx}>{children}</FusionSpritesContext.Provider>;
 }
 
-/** Image address of the game's sprite for head + body, or null (no folder, unknown name, still loading). */
-export function useFusionSprite(head: string, body: string): string | null {
+/**
+ * The game's sprite for head + body: from the game folder if one is connected,
+ * otherwise from the game's sprite server. Null while loading or if there's none.
+ */
+export function useFusionSprite(head: string, body: string): SpriteImage | null {
   const { status } = useContext(FusionSpritesContext);
-  const loader = status.kind === 'ready' ? status.loader : null;
-  const [url, setUrl] = useState<string | null>(null);
+  const folder = status.kind === 'ready' ? status.loader : null;
+  const [img, setImg] = useState<SpriteImage | null>(null);
   useEffect(() => {
-    setUrl(null);
-    if (!loader || !head.trim()) return;
+    setImg(null);
+    if (!head.trim()) return;
     let live = true;
-    loader.sprite(head, body).then((u) => live && setUrl(u));
+    (async () => {
+      const found = (folder && (await folder.sprite(head, body))) || (await online.sprite(head, body));
+      if (live) setImg(found);
+    })();
     return () => {
       live = false;
     };
-  }, [loader, head, body]);
-  return url;
+  }, [folder, head, body]);
+  return img;
 }
 
 /** The game's own sprite for a fusion (or unfused Pokémon); shows `fallback` until one is found. */
@@ -110,37 +119,49 @@ export function FusionSprite({
   size: number;
   fallback?: ReactNode;
 }) {
-  const url = useFusionSprite(head, body);
-  if (!url) return <>{fallback}</>;
+  const img = useFusionSprite(head, body);
+  if (!img) return <>{fallback}</>;
   const label = body.trim() ? `${head.trim()}/${body.trim()}` : head.trim();
-  return <img src={url} width={size} height={size} alt={label} title={label} className="sprite fusion-sprite" />;
+  const scale = size / 96;
+  return (
+    <span
+      role="img"
+      aria-label={label}
+      title={label}
+      className="sprite fusion-sprite"
+      style={{
+        width: size,
+        height: size,
+        backgroundImage: `url("${img.src}")`,
+        backgroundPosition: `${-img.x * scale}px ${-img.y * scale}px`,
+        backgroundSize: `${img.sheetWidth * scale}px ${img.sheetHeight * scale}px`,
+      }}
+    />
+  );
 }
 
-/** One-line bar for connecting the game folder. */
+/** One-line bar: where fusion sprites come from, with the optional game folder. */
 export function GameFolderBar() {
   const { status, connect, allow, disconnect } = useContext(FusionSpritesContext);
   if (status.kind === 'checking') return null;
   return (
     <div className="game-folder-bar">
       {status.kind === 'unsupported' && (
-        <span className="muted">Real fusion sprites need Chrome or Edge (they're read from your game folder).</span>
+        <span className="muted small">Fusion sprites are loaded from the game's sprite server.</span>
       )}
       {status.kind === 'none' && (
         <>
-          <span>
-            <strong>Fusion sprites:</strong> point the tracker at your Pokémon Infinite Fusion folder to show the game's
-            own fusion sprites.
+          <span className="muted small">
+            Fusion sprites are loaded from the game's sprite server. For exact sprites that also work offline, use your
+            game folder instead.
           </span>
-          <button className="primary" onClick={connect}>
-            Choose game folder
-          </button>
-          <span className="muted small">Nothing is uploaded; sprites are only read from the folder.</span>
+          <button onClick={connect}>Use game folder</button>
         </>
       )}
       {status.kind === 'needs-permission' && (
         <>
-          <span>
-            <strong>Fusion sprites:</strong> your browser needs permission again to read "{status.handle.name}".
+          <span className="small">
+            Your browser needs permission again to read "{status.handle.name}" (using online sprites until then).
           </span>
           <button className="primary" onClick={allow}>
             Allow
@@ -152,23 +173,26 @@ export function GameFolderBar() {
       )}
       {status.kind === 'wrong-folder' && (
         <>
-          <span className="warn-text">
+          <span className="warn-text small">
             "{status.name}" doesn't look like the Infinite Fusion folder. Pick the folder with Game.exe in it (or the
-            one above it).
+            one above it). Using online sprites for now.
           </span>
           <button onClick={connect}>Choose again</button>
+          <button className="link" onClick={disconnect}>
+            Cancel
+          </button>
         </>
       )}
       {status.kind === 'ready' && (
         <>
-          <span>
-            <strong>Fusion sprites</strong> from "{status.name}" ✓
+          <span className="small">
+            Fusion sprites from your game folder "{status.name}" ✓
           </span>
           <button className="link" onClick={connect}>
             Change folder
           </button>
           <button className="link danger" onClick={disconnect}>
-            Stop using
+            Use online sprites
           </button>
         </>
       )}

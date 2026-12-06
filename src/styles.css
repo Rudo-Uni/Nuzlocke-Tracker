@@ -438,6 +438,8 @@ select.status-failed { color: var(--failed); font-weight: 600; }
 }
 .fusion-types { display: flex; align-items: center; gap: 6px; }
 .fusion-types .fusion-sprite { margin: -8px 0; }
+/* Game sprites: one square of a sprite sheet, enlarged without blurring. */
+.fusion-sprite { display: inline-block; background-repeat: no-repeat; }
 
 /* ---- Sprites ---- */
 .sprite {

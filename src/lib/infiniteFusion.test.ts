@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { POKEDEX, findPokemon } from './data';
 import { IF_DEX, baseName, findIF, plainSpriteName } from './infiniteFusion';
-import { cellPosition, sheetSources, sourcesForNames } from './fusionSprites';
+import { cellFits, cellPosition, onlineUrl, parseCustomList, sheetSources, sourcesForNames } from './fusionSprites';
 import { findGameRoot, readFile, type Folder } from './gameFolder';
 import { fusionTyping } from './battle';
 
@@ -88,6 +88,28 @@ describe('sprite sheets', () => {
     expect(sourcesForNames('Litwick', 'Smoochum')?.[0].index).toBe(238);
     expect(sourcesForNames('Treecko', '  ')?.[0].kind).toBe('base');
     expect(sourcesForNames('Krillia', 'Pikachu')).toBeNull();
+  });
+});
+
+describe('online sprites', () => {
+  it("sheet addresses on the game's sprite server", () => {
+    const [custom, autogen] = sheetSources(365, 238);
+    expect(onlineUrl(custom)).toBe('https://infinitefusion.net/customsprites/spritesheets/spritesheets_custom/365/365.png');
+    expect(onlineUrl(autogen)).toBe('https://infinitefusion.net/customsprites/spritesheets/spritesheets_autogen/365.png');
+    expect(onlineUrl(sheetSources(25, null)[0])).toBe(
+      'https://infinitefusion.net/customsprites/spritesheets/spritesheets_base/25.png',
+    );
+  });
+
+  it('custom sprite list: alternates count as the same fusion', () => {
+    const list = parseCustomList('1.1.png\n1.100a.png\r\n365.238.png\nnotes.txt\n');
+    expect([...list].sort()).toEqual(['1.1', '1.100', '365.238']);
+  });
+
+  it('squares past the end of a shorter sheet are not used', () => {
+    // Online auto-generated sheets are 960x4896: 510 squares.
+    expect(cellFits(509, 10, 960, 4896)).toBe(true);
+    expect(cellFits(510, 10, 960, 4896)).toBe(false);
   });
 });
 

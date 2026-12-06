@@ -30,6 +30,12 @@ export default defineConfig({
               cacheableResponse: { statuses: [0, 200] },
             },
           },
+          {
+            // Infinite Fusion's list of drawn custom sprites (big; changes monthly).
+            urlPattern: /^https:\/\/raw\.githubusercontent\.com\/infinitefusion\/pif-downloadables\//,
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'infinite-fusion-lists', cacheableResponse: { statuses: [200] } },
+          },
         ],
       },
       manifest: {
