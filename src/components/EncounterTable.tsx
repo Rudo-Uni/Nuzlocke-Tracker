@@ -325,15 +325,18 @@ function EmeraldRow({
               </div>
             )}
           </div>
-          {next.length > 0 && (
-            <button
-              className="evolve-btn"
-              title={next.length === 1 ? `Evolve into ${next[0]}` : `Evolve (${next.length} options)`}
-              onClick={onEvolve}
-            >
-              Evolve
-            </button>
-          )}
+          {/* Always the same space, so the name box is the same width with or without the button. */}
+          <div className="evolve-slot">
+            {next.length > 0 && (
+              <button
+                className="evolve-btn"
+                title={next.length === 1 ? `Evolve into ${next[0]}` : `Evolve (${next.length} options)`}
+                onClick={onEvolve}
+              >
+                Evolve
+              </button>
+            )}
+          </div>
         </div>
       </td>
       <td>

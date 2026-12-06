@@ -53,7 +53,6 @@ export function PokedexPage({ name, onSelect }: { name: string; onSelect: (name:
           value={query}
           onChange={type}
         />
-        {query.trim() && !mon && <p className="muted small">No Pokémon called “{query.trim()}” (normal forms only).</p>}
         {loadFailed && <p className="warn-text small">Couldn't load stats and evolutions. Check your connection and reload.</p>}
       </section>
 

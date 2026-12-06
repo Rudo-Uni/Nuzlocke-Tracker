@@ -329,6 +329,7 @@ tr.gone td.clear-cell { opacity: 1; }
   gap: 2px;
 }
 .warn-text { color: var(--warn); }
+.evolve-slot { flex-shrink: 0; width: 72px; display: flex; justify-content: flex-end; }
 .evolve-btn {
   flex-shrink: 0;
   font-size: 12px;
@@ -583,7 +584,7 @@ select.status-failed { color: var(--failed); font-weight: 600; }
 .page-nav button[aria-current='page'] { background: var(--accent); color: var(--accent-text); }
 
 /* ---- Pokédex page ---- */
-.pokedex { display: flex; flex-direction: column; gap: 16px; max-width: 1100px; margin: 0 auto; }
+.pokedex { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 1100px; margin: 0 auto; }
 .dex-search { display: flex; flex-direction: column; gap: 8px; }
 .dex-search .lookup-input { max-width: 420px; font-size: 16px; }
 .dex-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 16px; }
