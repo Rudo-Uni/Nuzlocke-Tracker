@@ -1,3 +1,4 @@
+import { HeaderScene } from './components/HeaderScene';
 import { useEffect, useRef, useState } from 'react';
 import { getGame } from './lib/data';
 import { createRun, exportRun, importRunFile, loadStore, saveStore, type Store } from './lib/runs';
@@ -109,6 +110,7 @@ export default function App() {
     <>
       <UpdateBanner />
       <header className="app-header">
+        <HeaderScene />
         <h1>Nuzlocke Tracker</h1>
         <nav className="page-nav" aria-label="Pages">
           <button aria-current={page.page === 'tracker' ? 'page' : undefined} onClick={openTracker}>

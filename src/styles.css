@@ -1,44 +1,28 @@
 :root {
-  --bg: #f3f4f6;
-  --surface: #ffffff;
-  --surface-2: #f9fafb;
-  --text: #111827;
-  --muted: #6b7280;
-  --border: #d1d5db;
-  --accent: #2563eb;
+  /* Overworld Day: sky, grass and cream game-window panels. */
+  --bg: #7cc46a;
+  --surface: #fff8e1;
+  --surface-2: #fdeec2;
+  --text: #3a2e2a;
+  --muted: #6f5f50;
+  --border: #dcc48e;
+  --outline: #3a2e2a;
+  --trim: #e8c98a;
+  --accent: #2f5aa8;
   --accent-text: #ffffff;
-  --danger: #dc2626;
-  --warn: #ea580c;
-  --warn-bg: #fff7ed;
-  --red-bg: #fee2e2;
-  --orange-bg: #ffedd5;
-  --alive: #16a34a;
-  --boxed: #2563eb;
-  --dead: #6b7280;
-  --failed: #9ca3af;
+  --hero: #c0392b;
+  --danger: #c0392b;
+  --warn: #b35400;
+  --warn-bg: #fff1d6;
+  --red-bg: #f6c1b8;
+  --orange-bg: #fbe0a8;
+  --alive: #2e7d32;
+  --boxed: #2f5aa8;
+  --dead: #6d5f52;
+  --failed: #9a8b7c;
+  --pixel-outline: 0 -4px 0 0 var(--outline), 0 4px 0 0 var(--outline), -4px 0 0 0 var(--outline), 4px 0 0 0 var(--outline);
+  --pixel-small: 0 -3px 0 0 var(--outline), 0 3px 0 0 var(--outline), -3px 0 0 0 var(--outline), 3px 0 0 0 var(--outline);
   color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0f172a;
-    --surface: #1e293b;
-    --surface-2: #172033;
-    --text: #e5e7eb;
-    --muted: #94a3b8;
-    --border: #334155;
-    --accent: #3b82f6;
-    --danger: #f87171;
-    --warn: #fb923c;
-    --warn-bg: #3b2414;
-    --red-bg: #4c1d1d;
-    --orange-bg: #4a2c12;
-    --alive: #4ade80;
-    --boxed: #60a5fa;
-    --dead: #94a3b8;
-    --failed: #64748b;
-    color-scheme: dark;
-  }
 }
 
 * {
@@ -49,7 +33,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 14px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font: 15px/1.45 'Pixelify Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
 h1, h2 {
@@ -68,7 +52,7 @@ select {
 button {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 0;
   padding: 5px 12px;
   cursor: pointer;
 }
@@ -88,7 +72,7 @@ input,
 select {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 0;
   padding: 4px 8px;
   min-width: 0;
 }
@@ -137,7 +121,7 @@ main {
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 0;
   padding: 16px;
 }
 
@@ -203,7 +187,7 @@ main {
 .counts { display: flex; gap: 8px; }
 .count {
   padding: 2px 10px;
-  border-radius: 999px;
+  border-radius: 0;
   font-weight: 600;
   font-size: 13px;
   border: 1px solid currentColor;
@@ -222,7 +206,7 @@ main {
 }
 .party-card {
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 0;
   padding: 10px;
   background: var(--surface-2);
   display: flex;
@@ -396,7 +380,7 @@ tr.gone td.clear-cell { opacity: 1; }
 .modal {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 0;
   padding: 20px;
   max-width: 720px;
   width: 100%;
@@ -429,7 +413,7 @@ tr.gone td.clear-cell { opacity: 1; }
   font-size: 11px;
   text-transform: uppercase;
   padding: 0 6px;
-  border-radius: 4px;
+  border-radius: 0;
   border: 1px solid var(--border);
 }
 .kind-water { color: var(--boxed); }
@@ -466,7 +450,7 @@ select.status-failed { color: var(--failed); font-weight: 600; }
   flex-wrap: wrap;
   padding: 8px 14px;
   border: 1px dashed var(--border);
-  border-radius: 10px;
+  border-radius: 0;
   background: var(--surface);
 }
 .fusion-types { display: flex; align-items: center; gap: 6px; }
@@ -497,7 +481,7 @@ select.status-failed { color: var(--failed); font-weight: 600; }
 .type-badge {
   display: inline-block;
   padding: 1px 8px;
-  border-radius: 4px;
+  border-radius: 0;
   color: #fff;
   font-size: 12px;
   font-weight: 600;
@@ -532,7 +516,7 @@ select.status-failed { color: var(--failed); font-weight: 600; }
 .chip {
   white-space: nowrap;
   padding: 1px 10px;
-  border-radius: 999px;
+  border-radius: 0;
   background: var(--accent);
   color: var(--accent-text);
   font-weight: 600;
@@ -544,7 +528,7 @@ select.status-failed { color: var(--failed); font-weight: 600; }
 .chip-note { font-weight: 500; opacity: 0.85; font-size: 12px; }
 /* Party weakness check: 3 columns of type / weak / resist. */
 .weak-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
-.weak-cell { display: grid; grid-template-columns: minmax(0, 1fr) 28px 28px; align-items: center; gap: 2px; padding: 3px 4px; border-radius: 6px; }
+.weak-cell { display: grid; grid-template-columns: minmax(0, 1fr) 28px 28px; align-items: center; gap: 2px; padding: 3px 4px; border-radius: 0; }
 .weak-cell .type-badge { text-align: center; padding: 1px 0; }
 .weak-cell .n { text-align: center; font-variant-numeric: tabular-nums; }
 .weak-cell .n.zero { color: var(--muted); opacity: 0.6; }
@@ -555,12 +539,12 @@ select.status-failed { color: var(--failed); font-weight: 600; }
 /* ---- Ability and nature lookup ---- */
 .lookup-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
 .lookup-head h2 { margin: 0; }
-.tabs { display: flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.tabs { display: flex; border: 1px solid var(--border); border-radius: 0; overflow: hidden; }
 .tabs button { border: 0; border-radius: 0; padding: 4px 12px; background: transparent; }
 .tabs button[aria-selected='true'] { background: var(--accent); color: var(--accent-text); }
 .lookup-input { width: 100%; padding: 7px 10px; }
 .lookup-results { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-.lookup-results li { padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); font-size: 14px; }
+.lookup-results li { padding: 8px 10px; border: 1px solid var(--border); border-radius: 0; background: var(--surface-2); font-size: 14px; }
 .lookup-name { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
 .stat-up { color: var(--alive); font-weight: 600; }
 .stat-down { color: var(--danger); font-weight: 600; }
@@ -579,7 +563,7 @@ select.status-failed { color: var(--failed); font-weight: 600; }
 [hidden] { display: none !important; }
 
 /* ---- Page switch (Tracker / Pokédex) ---- */
-.page-nav { display: flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.page-nav { display: flex; border: 1px solid var(--border); border-radius: 0; overflow: hidden; }
 .page-nav button { border: 0; border-radius: 0; padding: 5px 14px; background: transparent; }
 .page-nav button[aria-current='page'] { background: var(--accent); color: var(--accent-text); }
 
@@ -596,7 +580,7 @@ select.status-failed { color: var(--failed); font-weight: 600; }
 .stat-table th { text-align: left; font-weight: 600; color: var(--muted); width: 72px; padding: 4px 0; white-space: nowrap; }
 .stat-value { width: 44px; text-align: right; padding-right: 10px; font-variant-numeric: tabular-nums; font-weight: 600; }
 .stat-bar-cell { width: 100%; }
-.stat-bar { height: 10px; border-radius: 5px; min-width: 4px; }
+.stat-bar { height: 10px; border-radius: 0; min-width: 4px; }
 .stat-bar.low { background: #ef4444; }
 .stat-bar.mid { background: #f59e0b; }
 .stat-bar.good { background: #22c55e; }
@@ -613,7 +597,7 @@ select.status-failed { color: var(--failed); font-weight: 600; }
 .evo-arrow { font-size: 22px; color: var(--muted); line-height: 1; }
 .evo-mon {
   display: flex; flex-direction: column; align-items: center; gap: 2px;
-  padding: 6px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); min-width: 104px;
+  padding: 6px 10px; border: 1px solid var(--border); border-radius: 0; background: var(--surface-2); min-width: 104px;
 }
 .evo-mon.current { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; font-weight: 700; }
 
@@ -627,7 +611,7 @@ select.status-failed { color: var(--failed); font-weight: 600; }
   max-width: calc(100vw - 16px);
   padding: 12px 14px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 0;
   background: var(--surface);
   box-shadow: 0 10px 30px rgb(0 0 0 / 0.35);
   pointer-events: none;
@@ -648,7 +632,7 @@ select.status-failed { color: var(--failed); font-weight: 600; }
   font-size: 13px;
   font-weight: 700;
   border: 2px solid rgb(255 255 255 / 0.35);
-  border-radius: 6px;
+  border-radius: 0;
   text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
 }
 @media (max-width: 620px) {
@@ -662,9 +646,9 @@ select.status-failed { color: var(--failed); font-weight: 600; }
 .balance h3 { margin: 0 0 6px; font-size: 14px; }
 .balance p { margin: 4px 0; }
 .balance-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.balance-list li { padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); }
+.balance-list li { padding: 6px 8px; border: 1px solid var(--border); border-radius: 0; background: var(--surface-2); }
 .balance-changes { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
-.balance-change { font-size: 12px; font-weight: 600; padding: 0 6px; border-radius: 999px; white-space: nowrap; }
+.balance-change { font-size: 12px; font-weight: 600; padding: 0 6px; border-radius: 0; white-space: nowrap; }
 .balance-change.better { color: #22c55e; background: rgb(34 197 94 / 0.12); }
 .balance-change.worse { color: #ef4444; background: rgb(239 68 68 / 0.12); }
 
@@ -678,7 +662,7 @@ select.status-failed { color: var(--failed); font-weight: 600; }
   overflow-y: auto;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 0;
   box-shadow: 0 10px 30px rgb(0 0 0 / 0.35);
   scrollbar-width: thin;
 }
@@ -688,10 +672,148 @@ select.status-failed { color: var(--failed); font-weight: 600; }
   align-items: center;
   gap: 8px;
   padding: 2px 8px 2px 4px;
-  border-radius: 6px;
+  border-radius: 0;
   cursor: pointer;
   font-size: 14px;
 }
 .name-list li.active { background: var(--accent); color: var(--accent-text); }
 .name-list .sprite { flex-shrink: 0; image-rendering: pixelated; }
 .name-list .sprite-missing { font-size: 12px; }
+
+/* =====================================================================
+   Overworld Day theme: pixel outlines, game-window panels, grass ground.
+   Outlines are drawn with box-shadows (square "pixel" corners), so
+   scrolling containers get a little padding to keep them in view.
+   ===================================================================== */
+body {
+  background-color: var(--bg);
+  background-image: linear-gradient(90deg, #74bb62 50%, transparent 50%), linear-gradient(#74bb62 50%, transparent 50%);
+  background-size: 32px 32px;
+}
+h1, h2, h3 { font-weight: 700; }
+
+/* Panels look like game text windows: dark outline, gold trim inside. */
+.card,
+.modal {
+  border: 0;
+  background: var(--surface);
+  box-shadow: var(--pixel-outline), inset 0 0 0 3px var(--trim), inset 0 0 0 5px var(--surface), inset 0 0 0 7px #d9b26a;
+  padding: 20px;
+}
+.tracker-main .tracker-left,
+.tracker-main .side { padding: 4px 4px 16px; }
+
+/* Buttons: chunky, outlined, press down when clicked. */
+button {
+  border: 0;
+  background: var(--surface);
+  box-shadow: var(--pixel-small), inset 0 -3px 0 0 rgb(0 0 0 / 0.15);
+  margin: 3px;
+  padding: 4px 12px;
+}
+button:hover:not(:disabled) { background: #fff; }
+button:active:not(:disabled) { transform: translateY(2px); box-shadow: var(--pixel-small); }
+button.primary { background: var(--accent); color: var(--accent-text); }
+button.primary:hover:not(:disabled) { background: #3a6cc4; }
+button.danger { background: var(--danger); color: #fff; }
+button.danger:hover:not(:disabled) { background: #d4473a; }
+button.link,
+button.link:hover:not(:disabled),
+button.link:active:not(:disabled) { box-shadow: none; background: none; margin: 0; transform: none; text-decoration: underline; text-underline-offset: 3px; }
+button.link.danger { background: none; color: var(--danger); }
+.clear-btn { font-size: 13px; }
+.clear-btn:hover:not(:disabled) { color: var(--danger); }
+.evolve-btn { background: #e7f6e2; color: var(--alive); box-shadow: 0 -3px 0 0 var(--alive), 0 3px 0 0 var(--alive), -3px 0 0 0 var(--alive), 3px 0 0 0 var(--alive); }
+
+/* Inputs: white boxes with a dark pixel border. */
+input,
+select {
+  background: #fff;
+  border: 2px solid var(--outline);
+  padding: 4px 8px;
+}
+input:focus,
+select:focus { outline: 3px solid var(--accent); outline-offset: 0; }
+input[type='checkbox'] { accent-color: var(--accent); width: 16px; height: 16px; }
+
+/* Header: the scene behind, a cream name plate and pixel buttons in front. */
+.app-header {
+  position: relative;
+  overflow: hidden;
+  min-height: 104px;
+  padding: 18px 24px;
+  background: #8fd3f5;
+  border-bottom: 4px solid var(--outline);
+}
+.app-header > :not(.header-scene) { position: relative; }
+.header-scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.app-header h1 {
+  font-size: 26px;
+  padding: 2px 14px;
+  background: var(--surface);
+  box-shadow: var(--pixel-small), inset 0 -4px 0 0 rgb(0 0 0 / 0.12);
+  margin: 3px 6px 3px 3px;
+}
+.page-nav { border: 0; overflow: visible; gap: 8px; }
+.page-nav button { background: var(--surface); box-shadow: var(--pixel-small), inset 0 -3px 0 0 rgb(0 0 0 / 0.15); padding: 4px 14px; }
+.page-nav button[aria-current='page'] { background: var(--hero); color: #fff; font-weight: 700; }
+.run-select { box-shadow: var(--pixel-small); border: 0; margin: 3px; }
+
+/* The run name sits on a small plate over the grass. */
+.run-title {
+  justify-self: start;
+  align-self: start;
+  width: fit-content;
+  padding: 2px 12px;
+  background: var(--surface);
+  box-shadow: var(--pixel-small);
+  margin: 3px;
+}
+
+/* Party cards, counts and type badges. */
+.party-card { border: 3px solid var(--outline); background: var(--surface-2); }
+.party-card.empty { border: 3px dashed #b79a63; background: rgb(255 248 225 / 0.6); }
+.party-card[tabindex]:hover,
+.party-card[tabindex]:focus-visible { border-color: var(--accent); }
+.count { border: 2px solid currentColor; background: #fff; }
+.type-badge { border: 2px solid var(--outline); text-shadow: 1px 1px 0 rgb(0 0 0 / 0.45); padding: 0 6px; }
+.matchup-badges .type-badge { border: 2px solid var(--outline); }
+.chip { box-shadow: 0 2px 0 0 var(--outline); }
+
+/* Tables: a dark header bar with cream text. */
+thead th { background: var(--outline); color: var(--surface); border-bottom: 0; }
+tbody th { color: var(--muted); }
+.tracker-main .encounters thead th { background: var(--outline); }
+td { border-bottom: 2px solid #ecdcb4; }
+
+/* Popups and dropdowns: same window style. */
+.matchup-pop,
+.name-list {
+  border: 0;
+  background: var(--surface);
+  box-shadow: var(--pixel-outline), 6px 10px 0 0 rgb(0 0 0 / 0.25);
+}
+.name-list li.active { background: var(--accent); color: var(--accent-text); }
+
+/* Text that sits straight on the grass gets a cream plate. */
+.welcome > p.muted {
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: var(--pixel-small);
+  padding: 8px 12px;
+  margin: 3px 3px 16px;
+}
+
+/* Small bits. */
+.update-banner { background: var(--accent); }
+.app-footer { color: var(--outline); }
+.app-footer.muted { color: var(--outline); }
+.tabs { border: 0; box-shadow: var(--pixel-small); margin: 3px; }
+.tabs button { box-shadow: none; margin: 0; }
+.lookup-results li,
+.balance-list li,
+.evo-mon { border: 2px solid var(--outline); }
+.stat-bar { border: 2px solid var(--outline); }
+/* The pixel font is wider: keep long type names inside the weakness grid. */
+.weak-cell { grid-template-columns: minmax(0, 1fr) 22px 22px; padding: 3px 2px; }
+.weak-cell .type-badge { font-size: 11px; padding: 0; border-width: 1px; overflow: hidden; }

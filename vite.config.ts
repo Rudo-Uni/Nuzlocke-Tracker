@@ -19,6 +19,8 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: ['icon.svg'],
       workbox: {
+        // App code plus the pixel font, so everything works offline.
+        globPatterns: ['**/*.{js,css,html,woff2}'],
         // Keep sprites once they've been seen, so the party still shows offline.
         runtimeCaching: [
           {
@@ -42,8 +44,8 @@ export default defineConfig({
         name: 'Nuzlocke Tracker',
         short_name: 'Nuzlocke',
         description: 'Track Nuzlocke runs: encounters, party and battle help.',
-        theme_color: '#1f2937',
-        background_color: '#111827',
+        theme_color: '#8fd3f5',
+        background_color: '#7cc46a',
         display: 'standalone',
         start_url: '.',
         icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
