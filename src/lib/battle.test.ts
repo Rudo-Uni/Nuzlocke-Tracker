@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import expected from '../../tests/expected-results.json';
-import { fusionTyping, matchup, matchupOf, partyWeakness, partyWeaknessFor, sendIn, sendInFor, weaknessLevel } from './battle';
+import { attackOf, fusionTyping, matchup, matchupOf, partyWeakness, partyWeaknessFor, sendIn, sendInFor, weaknessLevel } from './battle';
 
 describe('enemy matchups (expected-results.json)', () => {
   for (const [name, want] of Object.entries(expected.matchups)) {
@@ -110,5 +110,30 @@ describe('Infinite Fusion typing', () => {
     const party = [fusionTyping('Gengar', 'Pikachu')!, fusionTyping('Pikachu', '')!];
     expect(sendInFor(lit, party)).toEqual(['Gengar/Pikachu']);
     expect(partyWeaknessFor(party).Ground.weak).toBe(2);
+  });
+});
+
+describe('what a Pokémon hits for', () => {
+  it('a single type (Ice)', () => {
+    const a = attackOf({ name: 'Glalie', type1: 'Ice', type2: null });
+    expect(a.x2).toEqual(['Grass', 'Ground', 'Flying', 'Dragon']);
+    expect(a.half).toEqual(['Fire', 'Water', 'Ice', 'Steel']);
+    expect(a.none).toEqual([]);
+  });
+
+  it('two types: the better of the two counts', () => {
+    // Ghost/Normal: Normal can't touch Ghost, but Ghost can; Ghost can't touch Normal, but Normal can.
+    const a = attackOf({ name: 'x', type1: 'Ghost', type2: 'Normal' });
+    expect(a.none).toEqual([]);
+    expect(a.x2).toEqual(['Psychic', 'Ghost']);
+    const gengar = attackOf({ name: 'Gengar', type1: 'Ghost', type2: 'Poison' });
+    expect(gengar.x2).toEqual(['Grass', 'Psychic', 'Ghost', 'Fairy']);
+    expect(gengar.none).toEqual([]);
+    expect(attackOf({ name: 'Rattata', type1: 'Normal', type2: null }).none).toEqual(['Ghost']);
+  });
+
+  it('every type lands in exactly one group', () => {
+    const a = attackOf({ name: 'x', type1: 'Fire', type2: 'Fighting' });
+    expect(a.x2.length + a.x1.length + a.half.length + a.none.length).toBe(18);
   });
 });

@@ -1,8 +1,9 @@
-import { fusionTyping } from '../lib/battle';
+import { fusionTyping, typingOf } from '../lib/battle';
 import { MAX_PARTY, displayName, getEncounter, runLocations, statusCounts, toggleParty } from '../lib/runs';
 import type { Run } from '../lib/types';
 import { fusionName, plainSpriteName } from '../lib/infiniteFusion';
 import { FusionSprite } from './FusionSprites';
+import { MatchupHover } from './MatchupHover';
 import { Sprite } from './Sprite';
 import { PokemonTypes, TYPE_COLORS } from './TypeBadge';
 
@@ -40,7 +41,11 @@ export function PartyPanel({ run, onChange }: Props) {
           const name = displayName(enc);
           const where = locations.find((l) => l.id === id)?.name ?? id;
           return (
-            <div key={id} className="party-card">
+            <MatchupHover
+              key={id}
+              className="party-card"
+              typing={fusions ? fusionTyping(enc.pokemon, enc.body) : typingOf(name)}
+            >
               {fusions && <FusionBar head={enc.pokemon} body={enc.body} />}
               <div className="party-sprites">
                 {fusions ? (
@@ -78,7 +83,7 @@ export function PartyPanel({ run, onChange }: Props) {
                   Remove
                 </button>
               </div>
-            </div>
+            </MatchupHover>
           );
         })}
       </div>

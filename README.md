@@ -7,6 +7,8 @@ A website for tracking Nuzlocke runs. It covers two games:
 
 The **Pokédex** page (button at the top) looks up any Pokémon (normal forms): sprite, types, base stats, and its whole evolution family with how each evolution happens (level, stone, trade, friendship and so on). Click a Pokémon in the family to open it.
 
+Hover over a Pokémon in your party (or tab to it) to see its weaknesses (4× first, then 2×), resistances and immunities, and what its types hit for 2×.
+
 Both games also have a **Lookup** panel next to the battle helper: search any ability by name or by what it does ("paralyze" finds Static), and a nature grid showing which stat each nature raises and lowers.
 
 Each person's runs are saved in their own browser. **Export** saves a run to a file and **Import** loads it back. Import also reads saves from the old Infinite Fusion tracker page.

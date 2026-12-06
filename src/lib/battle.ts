@@ -142,3 +142,24 @@ export function weaknessLevel(weak: number): 'red' | 'orange' | null {
   if (weak === 2) return 'orange';
   return null;
 }
+
+/** What a Pokémon's own types hit for: the best of its types against each defending type. */
+export interface Attack {
+  x2: string[];
+  x1: string[];
+  half: string[];
+  none: string[];
+}
+
+export function attackOf(mon: Typing): Attack {
+  const result: Attack = { x2: [], x1: [], half: [], none: [] };
+  const own = [mon.type1, ...(mon.type2 ? [mon.type2] : [])];
+  for (const defending of TYPES) {
+    const best = Math.max(...own.map((t) => CHART[t][defending]));
+    if (best >= 2) result.x2.push(defending);
+    else if (best === 1) result.x1.push(defending);
+    else if (best > 0) result.half.push(defending);
+    else result.none.push(defending);
+  }
+  return result;
+}

@@ -573,3 +573,43 @@ select.status-failed { color: var(--failed); font-weight: 600; }
   padding: 6px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); min-width: 104px;
 }
 .evo-mon.current { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; font-weight: 700; }
+
+/* ---- Party hover: weaknesses, resistances, what it hits ---- */
+.party-card[tabindex] { cursor: default; }
+.party-card[tabindex]:hover,
+.party-card[tabindex]:focus-visible { border-color: var(--accent, #6366f1); }
+.matchup-pop {
+  position: fixed;
+  z-index: 50;
+  max-width: calc(100vw - 16px);
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.35);
+  pointer-events: none;
+}
+.matchup-cols { display: flex; gap: 18px; }
+.matchup-col { width: 260px; }
+.matchup-col + .matchup-col { border-left: 1px solid var(--border); padding-left: 18px; }
+.matchup-col h3 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); text-align: center; }
+.matchup-group { margin-top: 8px; text-align: center; }
+.matchup-title { font-weight: 700; font-size: 14px; margin-bottom: 5px; }
+.matchup-title.bad { color: #ef4444; }
+.matchup-title.good { color: #22c55e; }
+.matchup-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
+.matchup-badges .type-badge {
+  width: 78px;
+  padding: 3px 0;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  border: 2px solid rgb(255 255 255 / 0.35);
+  border-radius: 6px;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
+}
+@media (max-width: 620px) {
+  .matchup-cols { flex-direction: column; }
+  .matchup-col + .matchup-col { border-left: 0; padding-left: 0; border-top: 1px solid var(--border); padding-top: 8px; }
+  .matchup-col { width: auto; }
+}
