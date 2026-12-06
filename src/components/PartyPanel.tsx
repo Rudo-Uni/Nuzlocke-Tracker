@@ -73,9 +73,12 @@ export function PartyPanel({ run, onChange }: Props) {
               <div className="party-name">
                 {fusions ? fusionName(enc.pokemon, enc.body) || enc.pokemon.trim() || '?' : enc.nickname || name || '?'}
               </div>
-              <div className="party-species">
-                {fusions ? [enc.pokemon, enc.body].filter(Boolean).join(' + ') : name}
-              </div>
+              {/* Species under the name: the fusion's parts, or the species when there's a nickname. */}
+              {(fusions || (enc.nickname && enc.nickname !== name)) && (
+                <div className="party-species">
+                  {fusions ? [enc.pokemon, enc.body].filter(Boolean).join(' + ') : name}
+                </div>
+              )}
               <PokemonTypes name={fusions ? enc.pokemon : name} body={fusions ? enc.body : ''} fusion={fusions} />
               <div className="party-foot">
                 <span className="muted">{where}</span>
