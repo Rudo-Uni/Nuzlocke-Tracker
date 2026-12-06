@@ -110,7 +110,7 @@ export default function App() {
       <UpdateBanner />
       <header className="app-header">
         <HeaderScene />
-        <h1>Nuzlocke Tracker</h1>
+        <h1 title={`Version ${__APP_VERSION__} · built ${__BUILD_DATE__}`}>Nuzlocke Tracker</h1>
         <nav className="page-nav" aria-label="Pages">
           <button aria-current={page.page === 'tracker' ? 'page' : undefined} onClick={openTracker}>
             Tracker
@@ -136,10 +136,19 @@ export default function App() {
             ))}
           </select>
         )}
+        {/* Infinite Fusion: where fusion sprites come from (online or the game folder). */}
+        {trackerLayout && run?.gameId === 'infinite-fusion' && <GameFolderBar />}
         <div className="header-actions" hidden={page.page !== 'tracker'}>
           <button onClick={() => setShowNewRun(true)}>New run</button>
           {run && <button onClick={renameRun}>Rename</button>}
-          {run && <button onClick={downloadRun}>Export</button>}
+          {run && (
+            <button
+              onClick={downloadRun}
+              title="Runs are saved in this browser only. Export saves this run to a file, to back it up or move it to another computer."
+            >
+              Export
+            </button>
+          )}
           <button onClick={() => fileInput.current?.click()}>Import</button>
           {run && (
             <button className="danger" onClick={deleteRun}>
@@ -190,14 +199,6 @@ export default function App() {
             <>
               {/* Run name across the top; party and encounters on the left (only the locations
                   list scrolls on wide screens); the battle helper stays in view on the right. */}
-              {/* Run name, plus (Infinite Fusion) where fusion sprites come from, on one line. */}
-              <div className="run-bar">
-                <div className="run-title">
-                  <h2>{run.name}</h2>
-                  <span className="muted">{game.name}</span>
-                </div>
-                {run.gameId === 'infinite-fusion' && <GameFolderBar />}
-              </div>
               <div className="tracker-left">
                 <PartyPanel run={run} onChange={updateRun} />
                 <EncounterTable run={run} onChange={updateRun} />
@@ -212,10 +213,6 @@ export default function App() {
         )}
       </main>
 
-      <footer className="app-footer muted">
-        Version {__APP_VERSION__} · built {__BUILD_DATE__} · Runs are saved in this browser only. Use Export to back them
-        up or move them to another computer.
-      </footer>
     </>
   );
 }

@@ -125,19 +125,6 @@ main {
   padding: 16px;
 }
 
-.run-title {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-}
-.run-title h2 { font-size: 18px; }
-
-.app-footer {
-  text-align: center;
-  padding: 16px 20px 24px;
-  font-size: 12px;
-}
-
 .update-banner,
 .save-warning {
   display: flex;
@@ -338,10 +325,9 @@ tr.gone td.clear-cell { opacity: 1; }
     display: grid;
     max-width: none;
     grid-template-columns: minmax(0, 1fr) clamp(400px, 24vw, 480px);
-    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
     padding-bottom: 0;
   }
-  .tracker-main > .run-bar { grid-column: 1 / -1; }
   /* The helper column is as tall as the left side: its last card stretches to the bottom. */
   .tracker-main .side {
     overflow-y: auto;
@@ -353,7 +339,6 @@ tr.gone td.clear-cell { opacity: 1; }
   }
   .tracker-main .side > .battle { flex: 1 0 auto; }
   .tracker-main .side > .battle > :last-child { flex: 1 0 auto; }
-  #root:has(> main.tracker-main) .app-footer { padding: 6px 20px; }
   /* Short windows: party and locations scroll together. */
   .tracker-main .tracker-left { overflow-y: auto; min-height: 0; padding-bottom: 16px; padding-right: 4px; }
 }
@@ -748,17 +733,6 @@ input[type='checkbox'] { accent-color: var(--accent); width: 16px; height: 16px;
 .page-nav button[aria-current='page'] { background: var(--hero); color: #fff; font-weight: 700; }
 .run-select { box-shadow: var(--pixel-small); border: 0; margin: 3px; }
 
-/* The run name sits on a small plate over the grass. */
-.run-title {
-  justify-self: start;
-  align-self: start;
-  width: fit-content;
-  padding: 2px 12px;
-  background: var(--surface);
-  box-shadow: var(--pixel-small);
-  margin: 3px;
-}
-
 /* Party cards, counts and type badges. */
 .party-card { border: 3px solid var(--outline); background: var(--surface-2); }
 .party-card.empty { border: 3px dashed #b79a63; background: rgb(255 248 225 / 0.6); }
@@ -795,8 +769,6 @@ td { border-bottom: 2px solid #ecdcb4; }
 
 /* Small bits. */
 .update-banner { background: var(--accent); }
-.app-footer { color: var(--outline); }
-.app-footer.muted { color: var(--outline); }
 .tabs { border: 0; box-shadow: var(--pixel-small); margin: 3px; }
 .tabs button { box-shadow: none; margin: 0; }
 .lookup-results li,
@@ -819,7 +791,7 @@ td { border-bottom: 2px solid #ecdcb4; }
 .side .matchup { gap: 3px; }
 .side .matchup-values { gap: 3px 4px; }
 .side .weak-grid + p { margin: 6px 0 0; }
-.tracker-main .side { padding-bottom: 6px; }
+.tracker-main .side { padding-bottom: 16px; }
 .weak-cell { grid-template-columns: minmax(0, 1fr) 25px 25px; }
 .weak-head .n { font-size: 10px; }
 /* Selected tab stays blue when hovered; nature grid headings on cream. */
@@ -827,8 +799,7 @@ td { border-bottom: 2px solid #ecdcb4; }
 .tabs button[aria-selected='true']:hover:not(:disabled) { background: var(--accent); color: var(--accent-text); }
 .nature-grid thead th { background: transparent; color: var(--danger); }
 
-/* Run name and the Infinite Fusion sprite source share one line above the party. */
-.run-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+/* Infinite Fusion sprite source, shown in the header. */
 .game-folder-bar {
   padding: 2px 4px 2px 12px;
   border: 0;
