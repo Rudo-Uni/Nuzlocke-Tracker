@@ -14,6 +14,12 @@ export interface IFDexEntry {
   /** The game's name parts: a fusion is named head prefix + body suffix ("Lit" + "chum"). */
   prefix: string;
   suffix: string;
+  /**
+   * The game's own base stats (HP, Attack, Defense, Sp. Atk, Sp. Def, Speed), from
+   * its species data (scripts/build_if_stats.py). Some differ from the main series.
+   * Missing for the few wiki entries the installed game doesn't have.
+   */
+  stats?: number[];
 }
 
 export const IF_DEX = ifDexJson as IFDexEntry[];
@@ -70,4 +76,31 @@ export function fusionName(head: string, body: string): string {
   // Ruby's capitalize: first letter upper case, the rest lower case.
   if (prefix.endsWith(' ')) suffix = suffix.charAt(0).toUpperCase() + suffix.slice(1).toLowerCase();
   return prefix + suffix;
+}
+
+/** Base stats of a Pokémon in Infinite Fusion (the game's own numbers), if known. */
+export function ifStats(name: string): number[] | null {
+  return findIF(name)?.stats ?? null;
+}
+
+// Which part leads each stat, as in the game (FusedSpecies.rb, calculate_base_stats):
+// the head leads HP, Sp. Atk and Sp. Def; the body leads Attack, Defense and Speed.
+const HEAD_LEADS = [true, false, false, true, true, false];
+
+/**
+ * A fusion's base stats, worked out the way the game does (FusedSpecies.rb,
+ * calculate_fused_stats): two thirds of the leading part's stat plus a third of
+ * the other's, each rounded down. Unfused: the Pokémon's own stats.
+ * Null if either part's stats aren't known.
+ */
+export function fusionStats(head: string, body: string): number[] | null {
+  const h = ifStats(head);
+  if (!h) return null;
+  if (!body.trim()) return h;
+  const b = ifStats(body);
+  if (!b) return null;
+  return h.map((hv, i) => {
+    const [lead, other] = HEAD_LEADS[i] ? [hv, b[i]] : [b[i], hv];
+    return Math.floor((2 * lead) / 3) + Math.floor(other / 3);
+  });
 }

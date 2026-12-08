@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
   SPECIES,
-  STAT_NAMES,
   evolutionFamily,
   findSpecies,
   loadDetails,
@@ -12,6 +11,7 @@ import {
 import { LookupPanel } from './LookupPanel';
 import { NameInput } from './NameInput';
 import { Sprite } from './Sprite';
+import { StatBars } from './StatBars';
 import { TypeBadge } from './TypeBadge';
 
 const SPECIES_LIST = SPECIES.map((p) => p.name);
@@ -95,38 +95,6 @@ export function PokedexPage({ name, onSelect }: { name: string; onSelect: (name:
       {/* Abilities and natures, for any game. */}
       <LookupPanel />
     </div>
-  );
-}
-
-/** Bar colour by how high a base stat is. */
-function statLevel(value: number): string {
-  if (value < 50) return 'low';
-  if (value < 80) return 'mid';
-  if (value < 110) return 'good';
-  return 'high';
-}
-
-function StatBars({ stats }: { stats: number[] }) {
-  const total = stats.reduce((a, b) => a + b, 0);
-  return (
-    <table className="stat-table">
-      <tbody>
-        {stats.map((value, i) => (
-          <tr key={STAT_NAMES[i]}>
-            <th scope="row">{STAT_NAMES[i]}</th>
-            <td className="stat-value">{value}</td>
-            <td className="stat-bar-cell">
-              <div className={`stat-bar ${statLevel(value)}`} style={{ width: `${Math.min(100, (value / 200) * 100)}%` }} />
-            </td>
-          </tr>
-        ))}
-        <tr className="stat-total">
-          <th scope="row">Total</th>
-          <td className="stat-value">{total}</td>
-          <td />
-        </tr>
-      </tbody>
-    </table>
   );
 }
 

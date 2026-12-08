@@ -3,7 +3,7 @@ import { MAX_PARTY, displayName, getEncounter, runLocations, statusCounts, toggl
 import type { Run } from '../lib/types';
 import { fusionName, plainSpriteName } from '../lib/infiniteFusion';
 import { FusionSprite } from './FusionSprites';
-import { MatchupHover } from './MatchupHover';
+import { MatchupHover, fusionHoverStats } from './MatchupHover';
 import { Sprite } from './Sprite';
 import { PokemonTypes, TYPE_COLORS } from './TypeBadge';
 
@@ -45,6 +45,7 @@ export function PartyPanel({ run, onChange }: Props) {
               key={id}
               className="party-card"
               typing={fusions ? fusionTyping(enc.pokemon, enc.body) : typingOf(name)}
+              stats={fusions ? fusionHoverStats(enc.pokemon, enc.body) : { species: name }}
             >
               {fusions && <FusionBar head={enc.pokemon} body={enc.body} />}
               <div className="party-sprites">

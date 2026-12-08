@@ -7,7 +7,7 @@ A website for tracking Nuzlocke runs. It covers two games:
 
 The **Pokédex** page (button at the top) looks up any Pokémon (normal forms): sprite, types, base stats, and its whole evolution family with how each evolution happens (level, stone, trade, friendship and so on). Click a Pokémon in the family to open it.
 
-Hover over a Pokémon in your party (or tab to it) to see its weaknesses (4× first, then 2×), resistances and immunities, and what its types hit for 2×.
+Hover over a Pokémon in your party, or over any sprite in the encounter list (or tab to it), to see its weaknesses (4× first, then 2×), resistances and immunities, what its types hit for 2×, and its base stats. In Infinite Fusion, base stats are the game's own (a few differ from the main series), and a fusion's stats are combined the way the game does it: the head leads HP, Sp. Atk and Sp. Def, the body leads Attack, Defense and Speed. The game's stats are read from its files with `python scripts/build_if_stats.py "path/to/InfiniteFusion"`.
 
 The Pokédex page also has a **Lookup** panel: search any ability by name or by what it does ("paralyze" finds Static), and a nature grid showing which stat each nature raises and lowers.
 

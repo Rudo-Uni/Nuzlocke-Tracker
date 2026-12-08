@@ -4,3 +4,4 @@ dev-dist/
 .pokeapi-cache/
 *.log
 .DS_Store
+__pycache__/

@@ -896,3 +896,16 @@ td { border-bottom: 2px solid #ecdcb4; }
 [data-theme='dark'] .tabs button[aria-selected='true'],
 [data-theme='dark'] .tabs button[aria-selected='true']:hover:not(:disabled) { background: var(--accent); color: var(--accent-text); }
 [data-theme='dark'] a { color: var(--accent); }
+
+/* Hover cards on sprites and party cards: base stats as a third column. */
+.sprite-hover { display: inline-flex; flex-shrink: 0; cursor: help; }
+.sprite-hover:empty { display: none; }
+.sprite-hover:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.matchup-col.stats-col { width: 210px; }
+.stat-table.compact { margin-top: 2px; font-size: 13px; }
+.stat-table.compact th { width: 58px; padding: 1px 0; font-size: 12px; }
+.stat-table.compact .stat-value { width: 34px; padding-right: 8px; }
+.stat-table.compact .stat-bar { height: 8px; border-width: 1px; }
+.stat-table.compact .stat-total th,
+.stat-table.compact .stat-total td { padding-top: 4px; }
+.stats-note { margin: 6px 0 0; line-height: 1.3; }

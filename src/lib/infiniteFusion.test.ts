@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { POKEDEX, findPokemon } from './data';
-import { IF_DEX, baseName, findIF, fusionName, plainSpriteName } from './infiniteFusion';
+import { IF_DEX, baseName, findIF, fusionName, fusionStats, ifStats, plainSpriteName } from './infiniteFusion';
 import { cellFits, cellPosition, onlineUrl, parseCustomList, sheetSources, sourcesForNames } from './fusionSprites';
 import { findGameRoot, readFile, type Folder } from './gameFolder';
 import { fusionTyping } from './battle';
@@ -169,5 +169,34 @@ describe('finding the game folder', () => {
     const root = fakeFolder('InfiniteFusion', game);
     expect((await readFile(root, ['Graphics', 'Battlers', 'spritesheets_autogen', '1.png']))?.name).toBe('1.png');
     expect(await readFile(root, ['Graphics', 'Battlers', 'spritesheets_autogen', '2.png'])).toBeNull();
+  });
+});
+
+describe('fusion base stats', () => {
+  it("uses the game's own stats, which sometimes differ from the main series", () => {
+    // Pikachu's Sp. Def is still 40 in Infinite Fusion (50 in the main series since Gen 6).
+    expect(ifStats('Pikachu')).toEqual([35, 55, 40, 50, 40, 90]);
+  });
+
+  it('works fusion stats out like the game: head leads HP/Sp. Atk/Sp. Def, body leads Atk/Def/Speed', () => {
+    // Litwick [50, 30, 55, 65, 55, 20] + Smoochum [45, 30, 15, 85, 65, 65], by hand:
+    // HP 33+15, Atk 20+10, Def 10+18, SpA 43+28, SpD 36+21, Spe 43+6.
+    expect(fusionStats('Litwick', 'Smoochum')).toEqual([48, 30, 28, 71, 57, 49]);
+    // Swapped, the other part leads: HP 30+16, Atk 20+10, Def 36+5, SpA 56+21, SpD 43+18, Spe 13+21.
+    expect(fusionStats('Smoochum', 'Litwick')).toEqual([46, 30, 41, 77, 61, 34]);
+  });
+
+  it('gives an unfused Pokémon its own stats', () => {
+    expect(fusionStats('Litwick', '')).toEqual(ifStats('Litwick'));
+  });
+
+  it("gives no stats when a part isn't in the installed game", () => {
+    expect(fusionStats('Tornadus', 'Litwick')).toBeNull();
+    expect(fusionStats('Litwick', 'Nope')).toBeNull();
+  });
+
+  it('has stats for every entry except the few the installed game lacks', () => {
+    expect(IF_DEX.filter((e) => !e.stats).length).toBeLessThanOrEqual(18);
+    for (const e of IF_DEX) if (e.stats) expect(e.stats).toHaveLength(6);
   });
 });

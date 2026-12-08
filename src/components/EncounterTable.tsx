@@ -16,6 +16,8 @@ import {
 } from '../lib/runs';
 import { STATUSES, type Encounter, type Location, type Run } from '../lib/types';
 import { IF_NAMES, fusionName, plainSpriteName } from '../lib/infiniteFusion';
+import { fusionTyping, ifTypingOf, typingOf } from '../lib/battle';
+import { MatchupHover, fusionHoverStats } from './MatchupHover';
 import { EvolutionPicker } from './EvolutionPicker';
 import { FusionSprite } from './FusionSprites';
 import { NameInput } from './NameInput';
@@ -292,7 +294,13 @@ function EmeraldRow({
       <LocationCell loc={loc} onRemove={onRemove} />
       <td>
         <div className="mon-cell">
-          {current ? <Sprite name={current} size={48} /> : <span className="sprite-slot" />}
+          {current ? (
+            <MatchupHover typing={typingOf(current)} stats={{ species: current }} className="sprite-hover" label={`${current}: matchups and base stats`}>
+              <Sprite name={current} size={48} />
+            </MatchupHover>
+          ) : (
+            <span className="sprite-slot" />
+          )}
           <div className="mon-main">
             {evolved ? (
               <>
@@ -357,7 +365,7 @@ function FusionRow({ loc, run, onUpdate, onToggleParty, onClear, onRemove }: Row
       <LocationCell loc={loc} onRemove={onRemove} />
       <td>
         <div className="mon-cell">
-          {enc.pokemon.trim() ? <Sprite name={plainSpriteName(enc.pokemon)} size={40} /> : <span className="sprite-slot small" />}
+          {enc.pokemon.trim() ? <PartSprite name={enc.pokemon} /> : <span className="sprite-slot small" />}
           <NameInput
             names={IF_NAMES}
             spriteName={plainSpriteName}
@@ -369,7 +377,7 @@ function FusionRow({ loc, run, onUpdate, onToggleParty, onClear, onRemove }: Row
       </td>
       <td>
         <div className="mon-cell">
-          {enc.body.trim() ? <Sprite name={plainSpriteName(enc.body)} size={40} /> : <span className="sprite-slot small" />}
+          {enc.body.trim() ? <PartSprite name={enc.body} /> : <span className="sprite-slot small" />}
           <NameInput
             names={IF_NAMES}
             spriteName={plainSpriteName}
@@ -382,7 +390,16 @@ function FusionRow({ loc, run, onUpdate, onToggleParty, onClear, onRemove }: Row
       </td>
       <td>
         <div className="fusion-types">
-          {enc.pokemon.trim() && enc.body.trim() && <FusionSprite head={enc.pokemon} body={enc.body} size={56} />}
+          {enc.pokemon.trim() && enc.body.trim() && (
+            <MatchupHover
+              typing={fusionTyping(enc.pokemon, enc.body)}
+              stats={fusionHoverStats(enc.pokemon, enc.body)}
+              className="sprite-hover"
+              label={`${fusionName(enc.pokemon, enc.body) || 'Fusion'}: matchups and base stats`}
+            >
+              <FusionSprite head={enc.pokemon} body={enc.body} size={56} />
+            </MatchupHover>
+          )}
           <div>
             {enc.body.trim() && fusionName(enc.pokemon, enc.body) && (
               <div className="fusion-name">{fusionName(enc.pokemon, enc.body)}</div>
@@ -395,6 +412,15 @@ function FusionRow({ loc, run, onUpdate, onToggleParty, onClear, onRemove }: Row
       <PartyCell run={run} loc={loc} onToggleParty={onToggleParty} />
       <ClearCell run={run} loc={loc} onClear={onClear} />
     </tr>
+  );
+}
+
+/** A head or body sprite in an Infinite Fusion row; hovering it shows that Pokémon on its own. */
+function PartSprite({ name }: { name: string }) {
+  return (
+    <MatchupHover typing={ifTypingOf(name)} stats={fusionHoverStats(name, '')} className="sprite-hover" label={`${name}: matchups and base stats`}>
+      <Sprite name={plainSpriteName(name)} size={40} />
+    </MatchupHover>
   );
 }
 
