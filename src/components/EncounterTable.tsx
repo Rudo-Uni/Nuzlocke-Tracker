@@ -15,7 +15,7 @@ import {
   updateEncounter,
 } from '../lib/runs';
 import { STATUSES, type Encounter, type Location, type Run } from '../lib/types';
-import { IF_NAMES, fusionName, plainSpriteName } from '../lib/infiniteFusion';
+import { IF_NAMES, fusionName, ifNextEvolutions, plainSpriteName } from '../lib/infiniteFusion';
 import { fusionTyping, ifTypingOf, typingOf } from '../lib/battle';
 import { MatchupHover, fusionHoverStats } from './MatchupHover';
 import { EvolutionPicker } from './EvolutionPicker';
@@ -35,7 +35,13 @@ interface PickerState {
   locationId: string;
   from: string;
   options: string[];
+  /** Infinite Fusion: which box evolves, and how each option evolves (the game's methods). */
+  part?: FusionPart;
+  how?: Record<string, string[]>;
 }
+
+/** The two name boxes of an Infinite Fusion row. */
+type FusionPart = 'pokemon' | 'body';
 
 export function EncounterTable({ run, onChange }: Props) {
   const fusions = run.gameId === 'infinite-fusion';
@@ -72,6 +78,22 @@ export function EncounterTable({ run, onChange }: Props) {
     const options = nextEvolutions(from);
     if (options.length === 1) update(id, { currentForm: options[0] });
     else if (options.length > 1) setPicker({ locationId: id, from, options });
+  };
+
+  // Infinite Fusion: the head and body evolve separately, each with the game's own evolutions.
+  // The box holds what you have now, so evolving replaces the name in it.
+  const evolvePart = (id: string, part: FusionPart) => {
+    const from = getEncounter(run, id)[part];
+    const evolutions = ifNextEvolutions(from);
+    if (evolutions.length === 1) update(id, { [part]: evolutions[0].to });
+    else if (evolutions.length > 1)
+      setPicker({
+        locationId: id,
+        from,
+        part,
+        options: evolutions.map((e) => e.to),
+        how: Object.fromEntries(evolutions.map((e) => [e.to, e.how])),
+      });
   };
 
   return (
@@ -159,7 +181,7 @@ export function EncounterTable({ run, onChange }: Props) {
                 },
               };
               return fusions ? (
-                <FusionRow key={loc.id} {...common} />
+                <FusionRow key={loc.id} {...common} onEvolve={(part) => evolvePart(loc.id, part)} />
               ) : (
                 <EmeraldRow
                   key={loc.id}
@@ -186,9 +208,11 @@ export function EncounterTable({ run, onChange }: Props) {
         <EvolutionPicker
           from={picker.from}
           options={picker.options}
+          how={picker.how}
+          fusion={!!picker.part}
           onClose={() => setPicker(null)}
           onPick={(name) => {
-            update(picker.locationId, { currentForm: name });
+            update(picker.locationId, picker.part ? { [picker.part]: name } : { currentForm: name });
             setPicker(null);
           }}
         />
@@ -357,7 +381,7 @@ function EmeraldRow({
   );
 }
 
-function FusionRow({ loc, run, onUpdate, onToggleParty, onClear, onRemove }: RowProps) {
+function FusionRow({ loc, run, onUpdate, onToggleParty, onClear, onRemove, onEvolve }: RowProps & { onEvolve: (part: FusionPart) => void }) {
   const enc = getEncounter(run, loc.id);
   const gone = enc.status === 'Dead' || enc.status === 'Failed';
   return (
@@ -373,6 +397,7 @@ function FusionRow({ loc, run, onUpdate, onToggleParty, onClear, onRemove }: Row
             aria-label={`Head caught at ${loc.name}`}
             onChange={(pokemon) => onUpdate({ pokemon })}
           />
+          <PartEvolveButton name={enc.pokemon} part="Head" onEvolve={() => onEvolve('pokemon')} />
         </div>
       </td>
       <td>
@@ -386,6 +411,7 @@ function FusionRow({ loc, run, onUpdate, onToggleParty, onClear, onRemove }: Row
             aria-label={`Body caught at ${loc.name}`}
             onChange={(body) => onUpdate({ body })}
           />
+          <PartEvolveButton name={enc.body} part="Body" onEvolve={() => onEvolve('body')} />
         </div>
       </td>
       <td>
@@ -412,6 +438,27 @@ function FusionRow({ loc, run, onUpdate, onToggleParty, onClear, onRemove }: Row
       <PartyCell run={run} loc={loc} onToggleParty={onToggleParty} />
       <ClearCell run={run} loc={loc} onClear={onClear} />
     </tr>
+  );
+}
+
+/**
+ * Evolve button beside a head or body box, shown when that Pokémon can evolve in
+ * the game. The slot keeps its width either way, so the boxes stay the same size.
+ */
+function PartEvolveButton({ name, part, onEvolve }: { name: string; part: 'Head' | 'Body'; onEvolve: () => void }) {
+  const evolutions = ifNextEvolutions(name);
+  const title =
+    evolutions.length === 1
+      ? `Evolve ${part.toLowerCase()} into ${evolutions[0].to} (${evolutions[0].how.join(' or ')})`
+      : `Evolve ${part.toLowerCase()} (${evolutions.length} options)`;
+  return (
+    <div className="evolve-slot">
+      {evolutions.length > 0 && (
+        <button className="evolve-btn" title={title} aria-label={`Evolve ${part.toLowerCase()} ${name.trim()}`} onClick={onEvolve}>
+          Evolve
+        </button>
+      )}
+    </div>
   );
 }
 

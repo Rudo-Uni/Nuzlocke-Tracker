@@ -1,5 +1,5 @@
 """Minimal reader for Ruby's Marshal format (version 4.8), enough for the
-Pokémon Essentials .dat files Infinite Fusion ships. Used by build_if_stats.py."""
+Pokémon Essentials .dat files Infinite Fusion ships. Used by build_if_game_data.py."""
 import struct
 class RObj:
     def __init__(s, cls): s.cls = cls; s.ivars = {}

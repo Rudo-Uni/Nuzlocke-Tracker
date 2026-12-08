@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { POKEDEX, findPokemon } from './data';
-import { IF_DEX, baseName, findIF, fusionName, fusionStats, ifStats, plainSpriteName } from './infiniteFusion';
+import { IF_DEX, baseName, findIF, fusionName, fusionStats, ifNextEvolutions, ifStats, plainSpriteName } from './infiniteFusion';
 import { cellFits, cellPosition, onlineUrl, parseCustomList, sheetSources, sourcesForNames } from './fusionSprites';
 import { findGameRoot, readFile, type Folder } from './gameFolder';
 import { fusionTyping } from './battle';
@@ -198,5 +198,26 @@ describe('fusion base stats', () => {
   it('has stats for every entry except the few the installed game lacks', () => {
     expect(IF_DEX.filter((e) => !e.stats).length).toBeLessThanOrEqual(18);
     for (const e of IF_DEX) if (e.stats) expect(e.stats).toHaveLength(6);
+  });
+});
+
+describe("Infinite Fusion's own evolutions", () => {
+  it('uses the game methods, not the main series', () => {
+    expect(ifNextEvolutions('Haunter')).toEqual([{ to: 'Gengar', how: ['Level 40', 'Use Linking Cord'] }]);
+    expect(ifNextEvolutions('Eevee').find((e) => e.to === 'Espeon')?.how).toEqual(['Use Sun Stone']);
+  });
+
+  it('lists only the next stage, with branches', () => {
+    expect(ifNextEvolutions('Kirlia').map((e) => e.to)).toEqual(['Gardevoir', 'Gallade']);
+    expect(ifNextEvolutions('Ralts').map((e) => e.to)).toEqual(['Kirlia']);
+  });
+
+  it("is empty for final stages and Pokémon the game doesn't have", () => {
+    expect(ifNextEvolutions('Gengar')).toEqual([]);
+    expect(ifNextEvolutions('Tornadus')).toEqual([]);
+  });
+
+  it('only evolves into Pokémon that are in the game dex', () => {
+    for (const e of IF_DEX) for (const evo of e.evolutions ?? []) expect(findIF(evo.to)).toBeTruthy();
   });
 });

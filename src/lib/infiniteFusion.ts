@@ -16,10 +16,18 @@ export interface IFDexEntry {
   suffix: string;
   /**
    * The game's own base stats (HP, Attack, Defense, Sp. Atk, Sp. Def, Speed), from
-   * its species data (scripts/build_if_stats.py). Some differ from the main series.
+   * its species data (scripts/build_if_game_data.py). Some differ from the main series.
    * Missing for the few wiki entries the installed game doesn't have.
    */
   stats?: number[];
+  /** What it evolves into next in the game, and how (the game's own methods). */
+  evolutions?: IFEvolution[];
+}
+
+export interface IFEvolution {
+  to: string;
+  /** Ways to evolve, in plain English; any one of them works ("Level 40", "Use Linking Cord"). */
+  how: string[];
 }
 
 export const IF_DEX = ifDexJson as IFDexEntry[];
@@ -103,4 +111,13 @@ export function fusionStats(head: string, body: string): number[] | null {
     const [lead, other] = HEAD_LEADS[i] ? [hv, b[i]] : [b[i], hv];
     return Math.floor((2 * lead) / 3) + Math.floor(other / 3);
   });
+}
+
+/**
+ * What a head or body can evolve into next in Infinite Fusion, from the game's
+ * own evolution data (it differs from the main series: Haunter evolves at level
+ * 40 or with a Linking Cord, Eevee uses stones). Empty if it doesn't evolve.
+ */
+export function ifNextEvolutions(name: string): IFEvolution[] {
+  return findIF(name)?.evolutions ?? [];
 }
