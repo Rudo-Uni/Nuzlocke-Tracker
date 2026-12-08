@@ -1,0 +1,12 @@
+/*
+ * Pixelify Sans draws some digits alike (3 and 8, 1 and 7), so the digits 0-9
+ * come from DotGothic16, another pixel font with clear numbers. Letters stay
+ * Pixelify Sans. unicode-range makes the browser use this face for digits only.
+ */
+@font-face {
+  font-family: 'Pixel Digits';
+  font-style: normal;
+  font-display: swap;
+  src: url('@fontsource/dotgothic16/files/dotgothic16-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0030-0039;
+}
