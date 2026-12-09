@@ -1,6 +1,6 @@
 // Base stats and evolutions for the Pokédex page (built by scripts/build_species_details.py).
 // The file is only downloaded when the Pokédex page is opened.
-import { POKEDEX } from './data';
+import { POKEDEX, findPokemon } from './data';
 import type { PokedexEntry } from './types';
 
 export interface Evolution {
@@ -36,6 +36,34 @@ let loading: Promise<DetailsTable> | null = null;
 export function loadDetails(): Promise<DetailsTable> {
   loading ??= import('../../data/species-details.json').then((m) => m.default as DetailsTable);
   return loading;
+}
+
+/** Base stats of alternate forms ("Linoone (Galarian)"), by Pokédex name. */
+export type FormStats = Record<string, number[]>;
+
+let loadingForms: Promise<FormStats> | null = null;
+/** Form stats (built with the species details); a separate download, fetched on first use. */
+export function loadFormStats(): Promise<FormStats> {
+  loadingForms ??= import('../../data/form-stats.json').then((m) => m.default as FormStats);
+  return loadingForms;
+}
+
+/** Everything needed to look up any Pokédex entry's base stats. */
+export interface StatsData {
+  details: DetailsTable;
+  forms: FormStats;
+}
+
+/**
+ * Base stats of a species or an alternate form, by name (ignores case).
+ * Null for names the Pokédex doesn't know.
+ */
+export function baseStatsOf(name: string, data: StatsData | null): number[] | null {
+  if (!data) return null;
+  const sp = findSpecies(name);
+  if (sp) return data.details[sp.id]?.stats ?? null;
+  const mon = findPokemon(name);
+  return (mon && data.forms[mon.name]) || null;
 }
 
 /** One Pokémon in an evolution family, with what it evolves into. */

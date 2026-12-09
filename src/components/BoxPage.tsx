@@ -9,7 +9,7 @@ import { MatchupHover } from './MatchupHover';
 import { MonSprite } from './MonSprite';
 import { PartyWeakness } from './PartyWeakness';
 import { TypeBadge } from './TypeBadge';
-import { useDetails } from './useDetails';
+import { useStatsData } from './useStatsData';
 import { useEvolve, type FusionPart } from './useEvolve';
 
 type StatusShown = 'all' | 'Alive' | 'Boxed';
@@ -26,7 +26,7 @@ export function BoxPage({ run, onChange }: { run: Run; onChange: (run: Run) => v
   const [status, setStatus] = useState<StatusShown>('all');
   const [type, setType] = useState('');
   const [sort, setSort] = useState<BoxSort>('caught');
-  const { details } = useDetails(!fusions);
+  const { data } = useStatsData(!fusions);
   const { evolve, evolvePart, picker } = useEvolve(run, onChange);
 
   const all = boxMons(run);
@@ -39,7 +39,7 @@ export function BoxPage({ run, onChange }: { run: Run; onChange: (run: Run) => v
     }),
     sort,
     run,
-    details,
+    data,
   );
   const full = run.party.length >= MAX_PARTY;
 
@@ -87,7 +87,7 @@ export function BoxPage({ run, onChange }: { run: Run; onChange: (run: Run) => v
                   run={run}
                   mon={m}
                   fusions={fusions}
-                  stats={monStats(run, m.enc, details)}
+                  stats={monStats(run, m.enc, data)}
                   inTeam={run.party.includes(m.id)}
                   teamFull={full}
                   onToggle={() => onChange(toggleTeam(run, m.id))}

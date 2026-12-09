@@ -3,7 +3,7 @@
 import { fusionTyping, typingOf, type Typing } from './battle';
 import { fusionName, fusionStats } from './infiniteFusion';
 import { MAX_PARTY, displayName, getEncounter, runLocations, toggleParty, updateEncounter } from './runs';
-import { findSpecies, type DetailsTable } from './speciesDetails';
+import { baseStatsOf, type StatsData } from './speciesDetails';
 import type { Encounter, Run } from './types';
 
 const isFusionRun = (run: Run) => run.gameId === 'infinite-fusion';
@@ -22,12 +22,11 @@ export function monTyping(run: Run, enc: Encounter): Typing | null {
 
 /**
  * Base stats: Infinite Fusion's own (combined for a fusion); otherwise the
- * Pokédex stats of the current form, which need the details table loaded.
+ * Pokédex stats of the current species or form, which need loading first.
  */
-export function monStats(run: Run, enc: Encounter, details: DetailsTable | null): number[] | null {
+export function monStats(run: Run, enc: Encounter, data: StatsData | null): number[] | null {
   if (isFusionRun(run)) return fusionStats(enc.pokemon, enc.body);
-  const sp = findSpecies(displayName(enc));
-  return (sp && details?.[sp.id]?.stats) || null;
+  return baseStatsOf(displayName(enc), data);
 }
 
 /** The party as typings, for the battle helper and the weakness check. */
@@ -55,9 +54,9 @@ export function boxMons(run: Run): BoxMon[] {
 export type BoxSort = 'caught' | 'total' | 'name';
 
 /** Sorted copy: catch order, base stat total (highest first, unknown last) or name. */
-export function sortBox(mons: BoxMon[], sort: BoxSort, run: Run, details: DetailsTable | null): BoxMon[] {
+export function sortBox(mons: BoxMon[], sort: BoxSort, run: Run, data: StatsData | null): BoxMon[] {
   if (sort === 'caught') return mons;
-  const total = (m: BoxMon) => monStats(run, m.enc, details)?.reduce((a, b) => a + b, 0) ?? -1;
+  const total = (m: BoxMon) => monStats(run, m.enc, data)?.reduce((a, b) => a + b, 0) ?? -1;
   const name = (m: BoxMon) => monName(run, m.enc).toLowerCase();
   return [...mons].sort((a, b) => (sort === 'total' ? total(b) - total(a) : 0) || name(a).localeCompare(name(b)));
 }

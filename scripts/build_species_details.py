@@ -8,6 +8,11 @@ Usage:
     python scripts/build_species_details.py            # downloads the CSVs into ./.pokeapi-cache
     python scripts/build_species_details.py --offline  # reuses the cached CSVs
 
+Also writes data/form-stats.json: base stats of the alternate forms in the
+tracker Pokédex (regional forms, Rotom, Ogerpon's masks...), keyed by their
+Pokédex name, from the same stats file:
+    {"Linoone (Galarian)": [78, 70, 61, 50, 61, 100], ...}
+
 Output: data/species-details.json, keyed by national dex number:
     {"1": {"stats": [45, 49, 49, 65, 65, 45],
            "evolutions": [{"to": 2, "how": ["Level 16"]}]}, ...}
@@ -231,6 +236,25 @@ def main():
         f.write("{\n" + ",\n".join(f'"{k}": {json.dumps(v, ensure_ascii=False)}' for k, v in out.items()) + "\n}\n")
     total = sum(len(v.get("evolutions", [])) for v in out.values())
     print(f"Wrote {len(out)} species, {total} evolutions to {path}")
+
+    # Alternate forms: their own stats, by PokeAPI pokemon id (the Pokédex spriteId).
+    by_pokemon = defaultdict(lambda: [0] * 6)
+    for r in t["pokemon_stats"]:
+        if 1 <= int(r["stat_id"]) <= 6:
+            by_pokemon[r["pokemon_id"]][int(r["stat_id"]) - 1] = int(r["base_stat"])
+    form_stats = {}
+    for p in pokedex:
+        if not p["form"]:
+            continue
+        values = by_pokemon.get(str(p["spriteId"]))
+        if not values or 0 in values:
+            sys.exit(f"Missing stats for {p['name']} (pokemon id {p['spriteId']})")
+        form_stats[p["name"]] = values
+    path = os.path.join(DATA, "form-stats.json")
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        lines = (f"{json.dumps(k, ensure_ascii=False)}: {json.dumps(v)}" for k, v in form_stats.items())
+        f.write("{\n" + ",\n".join(lines) + "\n}\n")
+    print(f"Wrote {len(form_stats)} form stats to {path}")
 
 
 if __name__ == "__main__":

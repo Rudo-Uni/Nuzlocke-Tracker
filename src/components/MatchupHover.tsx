@@ -2,10 +2,10 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { attackOf, matchupOf, type Typing } from '../lib/battle';
 import { fusionStats } from '../lib/infiniteFusion';
-import { findSpecies } from '../lib/speciesDetails';
+import { baseStatsOf } from '../lib/speciesDetails';
 import { StatBars } from './StatBars';
 import { TypeBadge } from './TypeBadge';
-import { useDetails } from './useDetails';
+import { useStatsData } from './useStatsData';
 
 /**
  * Where a hover card's base stats come from: a main-series species (looked up in
@@ -139,16 +139,14 @@ function MatchupDetails({ typing }: { typing: Typing }) {
 }
 
 function StatsColumn({ stats }: { stats: HoverStats }) {
-  const { details, failed } = useDetails('species' in stats);
+  const { data, failed } = useStatsData('species' in stats);
   let values: number[] | null = null;
   let note: string | undefined;
   let missing = 'Base stats unknown.';
   if ('species' in stats) {
-    const sp = findSpecies(stats.species);
-    if (!sp) missing = 'No base stats for this form.';
-    else if (failed) missing = "Couldn't load base stats.";
-    else if (!details) missing = 'Loading…';
-    else values = details[sp.id]?.stats ?? null;
+    if (failed) missing = "Couldn't load base stats.";
+    else if (!data) missing = 'Loading…';
+    else values = baseStatsOf(stats.species, data);
   } else {
     values = stats.stats;
     note = stats.note;
