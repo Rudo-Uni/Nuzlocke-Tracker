@@ -1,13 +1,16 @@
 import { useState } from 'react';
 import { TYPES } from '../lib/data';
 import { boxMons, monName, monStats, monTyping, partyTypings, sortBox, toggleTeam, type BoxMon, type BoxSort } from '../lib/party';
-import { MAX_PARTY, getEncounter } from '../lib/runs';
+import { nextEvolutions } from '../lib/evolution';
+import { baseName, ifNextEvolutions } from '../lib/infiniteFusion';
+import { MAX_PARTY, displayName, getEncounter } from '../lib/runs';
 import type { Run } from '../lib/types';
 import { MatchupHover } from './MatchupHover';
 import { MonSprite } from './MonSprite';
 import { PartyWeakness } from './PartyWeakness';
 import { TypeBadge } from './TypeBadge';
 import { useDetails } from './useDetails';
+import { useEvolve, type FusionPart } from './useEvolve';
 
 type StatusShown = 'all' | 'Alive' | 'Boxed';
 
@@ -24,6 +27,7 @@ export function BoxPage({ run, onChange }: { run: Run; onChange: (run: Run) => v
   const [type, setType] = useState('');
   const [sort, setSort] = useState<BoxSort>('caught');
   const { details } = useDetails(!fusions);
+  const { evolve, evolvePart, picker } = useEvolve(run, onChange);
 
   const all = boxMons(run);
   const shown = sortBox(
@@ -87,6 +91,8 @@ export function BoxPage({ run, onChange }: { run: Run; onChange: (run: Run) => v
                   inTeam={run.party.includes(m.id)}
                   teamFull={full}
                   onToggle={() => onChange(toggleTeam(run, m.id))}
+                  onEvolve={() => evolve(m.id)}
+                  onEvolvePart={(part) => evolvePart(m.id, part)}
                 />
               ))}
             </div>
@@ -99,6 +105,7 @@ export function BoxPage({ run, onChange }: { run: Run; onChange: (run: Run) => v
           <PartyWeakness party={partyTypings(run)} />
         </div>
       </aside>
+      {picker}
     </>
   );
 }
@@ -111,6 +118,8 @@ function BoxCard({
   inTeam,
   teamFull,
   onToggle,
+  onEvolve,
+  onEvolvePart,
 }: {
   run: Run;
   mon: BoxMon;
@@ -119,9 +128,14 @@ function BoxCard({
   inTeam: boolean;
   teamFull: boolean;
   onToggle: () => void;
+  onEvolve: () => void;
+  onEvolvePart: (part: FusionPart) => void;
 }) {
   const typing = monTyping(run, mon.enc);
   const name = monName(run, mon.enc) || '?';
+  // "Linoone (Galarian)": the species on the first line, the form under it, so long names fit.
+  const base = baseName(name);
+  const form = base !== name ? name.slice(base.length).trim().replace(/^\(|\)$/g, '') : '';
   const blocked = !inTeam && teamFull;
   const action = inTeam
     ? `Click to take ${name} out of your team.`
@@ -131,35 +145,79 @@ function BoxCard({
   const title = `${name}, caught at ${mon.where}${mon.enc.status === 'Boxed' ? ' (Boxed)' : ''}. ${action}`;
   return (
     <MatchupHover typing={typing} className="box-card-wrap" focusable={false}>
-      <button
-        className={`box-mon${inTeam ? ' in-team' : ''}`}
-        aria-pressed={inTeam}
-        aria-disabled={blocked || undefined}
-        title={title}
-        onClick={() => !blocked && onToggle()}
-      >
-        <div className="box-top">
-          <div className="box-sprite">
-            <MonSprite enc={mon.enc} fusions={fusions} size={48} />
+      <div className={`box-mon${inTeam ? ' in-team' : ''}${blocked ? ' blocked' : ''}`}>
+        <button className="box-toggle" aria-pressed={inTeam} aria-disabled={blocked || undefined} title={title} onClick={() => !blocked && onToggle()}>
+          <div className="box-top">
+            <div className="box-sprite">
+              <MonSprite enc={mon.enc} fusions={fusions} size={64} />
+            </div>
+            <div className="box-info">
+              <div className="box-name">{base}</div>
+              {form && <div className="box-form muted">{form}</div>}
+              <span className="types">
+                {typing ? (
+                  <>
+                    <TypeBadge type={typing.type1} />
+                    {typing.type2 && <TypeBadge type={typing.type2} />}
+                  </>
+                ) : (
+                  <span className="unknown-type">?</span>
+                )}
+              </span>
+            </div>
+            {inTeam ? <span className="box-tag team">Team</span> : mon.enc.status === 'Boxed' && <span className="box-tag">Boxed</span>}
           </div>
-          <div className="box-info">
-            <div className="box-name">{name}</div>
-            <span className="types">
-              {typing ? (
-                <>
-                  <TypeBadge type={typing.type1} />
-                  {typing.type2 && <TypeBadge type={typing.type2} />}
-                </>
-              ) : (
-                <span className="unknown-type">?</span>
-              )}
-            </span>
-          </div>
-          {inTeam ? <span className="box-tag team">Team</span> : mon.enc.status === 'Boxed' && <span className="box-tag">Boxed</span>}
-        </div>
-        <MiniStats stats={stats} />
-      </button>
+          <MiniStats stats={stats} />
+        </button>
+        <EvolveButtons mon={mon} fusions={fusions} onEvolve={onEvolve} onEvolvePart={onEvolvePart} />
+      </div>
     </MatchupHover>
+  );
+}
+
+/** Evolve buttons under a card: one for a normal catch, head and body for a fusion. */
+function EvolveButtons({
+  mon,
+  fusions,
+  onEvolve,
+  onEvolvePart,
+}: {
+  mon: BoxMon;
+  fusions: boolean;
+  onEvolve: () => void;
+  onEvolvePart: (part: FusionPart) => void;
+}) {
+  const buttons: { label: string; title: string; onClick: () => void }[] = [];
+  if (fusions) {
+    for (const [part, label] of [['pokemon', 'head'], ['body', 'body']] as const) {
+      const from = mon.enc[part].trim();
+      const evos = from ? ifNextEvolutions(from) : [];
+      if (!evos.length) continue;
+      const title =
+        evos.length === 1
+          ? `Evolve the ${label} (${from}) into ${evos[0].to}: ${evos[0].how.join(' or ')}`
+          : `Evolve the ${label} (${from}): ${evos.length} options`;
+      buttons.push({ label: `Evolve ${label}`, title, onClick: () => onEvolvePart(part) });
+    }
+  } else {
+    const from = displayName(mon.enc);
+    const next = nextEvolutions(from);
+    if (next.length)
+      buttons.push({
+        label: 'Evolve',
+        title: next.length === 1 ? `Evolve ${from} into ${next[0]}` : `Evolve ${from} (${next.length} options)`,
+        onClick: onEvolve,
+      });
+  }
+  if (!buttons.length) return null;
+  return (
+    <div className="box-actions">
+      {buttons.map((b) => (
+        <button key={b.label} className="evolve-btn" title={b.title} onClick={b.onClick}>
+          {b.label}
+        </button>
+      ))}
+    </div>
   );
 }
 

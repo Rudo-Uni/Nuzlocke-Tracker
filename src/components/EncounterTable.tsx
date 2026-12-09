@@ -18,7 +18,7 @@ import { STATUSES, type Encounter, type Location, type Run } from '../lib/types'
 import { IF_NAMES, fusionName, ifNextEvolutions, plainSpriteName } from '../lib/infiniteFusion';
 import { fusionTyping, ifTypingOf, typingOf } from '../lib/battle';
 import { MatchupHover, fusionHoverStats } from './MatchupHover';
-import { EvolutionPicker } from './EvolutionPicker';
+import { useEvolve, type FusionPart } from './useEvolve';
 import { FusionSprite } from './FusionSprites';
 import { NameInput } from './NameInput';
 import { Sprite } from './Sprite';
@@ -31,17 +31,6 @@ interface Props {
   onChange: (run: Run) => void;
 }
 
-interface PickerState {
-  locationId: string;
-  from: string;
-  options: string[];
-  /** Infinite Fusion: which box evolves, and how each option evolves (the game's methods). */
-  part?: FusionPart;
-  how?: Record<string, string[]>;
-}
-
-/** The two name boxes of an Infinite Fusion row. */
-type FusionPart = 'pokemon' | 'body';
 
 export function EncounterTable({ run, onChange }: Props) {
   const fusions = run.gameId === 'infinite-fusion';
@@ -49,7 +38,6 @@ export function EncounterTable({ run, onChange }: Props) {
   const [region, setRegion] = useState('all');
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
   const [search, setSearch] = useState('');
-  const [picker, setPicker] = useState<PickerState | null>(null);
 
   const locations = useMemo(() => runLocations(run), [run]);
   const duplicates = useMemo(
@@ -71,30 +59,8 @@ export function EncounterTable({ run, onChange }: Props) {
   });
 
   const update = (id: string, changes: Partial<Encounter>) => onChange(updateEncounter(run, id, changes));
+  const { evolve, evolvePart, picker } = useEvolve(run, onChange);
 
-  // One option evolves straight away; several open the picker.
-  const evolve = (id: string) => {
-    const from = displayName(getEncounter(run, id));
-    const options = nextEvolutions(from);
-    if (options.length === 1) update(id, { currentForm: options[0] });
-    else if (options.length > 1) setPicker({ locationId: id, from, options });
-  };
-
-  // Infinite Fusion: the head and body evolve separately, each with the game's own evolutions.
-  // The box holds what you have now, so evolving replaces the name in it.
-  const evolvePart = (id: string, part: FusionPart) => {
-    const from = getEncounter(run, id)[part];
-    const evolutions = ifNextEvolutions(from);
-    if (evolutions.length === 1) update(id, { [part]: evolutions[0].to });
-    else if (evolutions.length > 1)
-      setPicker({
-        locationId: id,
-        from,
-        part,
-        options: evolutions.map((e) => e.to),
-        how: Object.fromEntries(evolutions.map((e) => [e.to, e.how])),
-      });
-  };
 
   return (
     <section className="card encounters-card">
@@ -202,21 +168,10 @@ export function EncounterTable({ run, onChange }: Props) {
         </table>
       </div>
 
+      {picker}
+
       <AddLocationForm regions={regions} onAdd={(r, n, note) => onChange(addCustomLocation(run, r, n, note))} />
 
-      {picker && (
-        <EvolutionPicker
-          from={picker.from}
-          options={picker.options}
-          how={picker.how}
-          fusion={!!picker.part}
-          onClose={() => setPicker(null)}
-          onPick={(name) => {
-            update(picker.locationId, picker.part ? { [picker.part]: name } : { currentForm: name });
-            setPicker(null);
-          }}
-        />
-      )}
     </section>
   );
 }

@@ -920,32 +920,48 @@ td { border-bottom: 2px solid #ecdcb4; }
 .box-hint { margin: 6px 0 10px; }
 .box-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
   padding: 4px;
 }
-.box-card-wrap { display: flex; }
+.box-card-wrap { display: flex; min-width: 0; }
 .box-mon {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  margin: 0;
-  padding: 6px 8px;
-  text-align: left;
   background: var(--surface-2);
   box-shadow: 0 0 0 3px var(--outline);
 }
-.box-mon:hover:not(:disabled) { background: var(--surface); box-shadow: 0 0 0 3px var(--accent); }
-.box-mon:active:not(:disabled) { transform: none; }
+.box-mon:hover { background: var(--surface); box-shadow: 0 0 0 3px var(--accent); }
 .box-mon.in-team { box-shadow: 0 0 0 3px var(--accent), inset 0 0 0 2px var(--accent); background: var(--surface); }
-.box-mon[aria-disabled='true'] { cursor: not-allowed; }
-.box-mon[aria-disabled='true']:hover { box-shadow: 0 0 0 3px var(--outline); background: var(--surface-2); }
+.box-mon.blocked:hover { box-shadow: 0 0 0 3px var(--outline); background: var(--surface-2); }
+/* The card's main area is one big button (add to team / take out); evolve buttons sit under it. */
+.box-toggle,
+.box-toggle:hover:not(:disabled),
+.box-toggle:active:not(:disabled) {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 8px 10px 6px;
+  text-align: left;
+  background: none;
+  box-shadow: none;
+  transform: none;
+}
+.box-toggle[aria-disabled='true'] { cursor: not-allowed; }
+.box-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.box-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding: 0 10px 8px; }
+.box-actions .evolve-btn { margin: 3px 3px 0; padding: 0 10px; font-size: 12px; }
 .box-top { display: flex; align-items: center; gap: 8px; position: relative; min-width: 0; }
-.box-sprite { width: 48px; height: 48px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.box-sprite { width: 64px; height: 64px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .box-sprite .fusion-plus { margin: 0 -6px; font-size: 11px; }
 .box-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.box-name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 34px; }
+.box-name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 40px; }
+.box-form { font-size: 11px; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: -2px; }
 .box-info .types { flex-wrap: nowrap; }
 .box-info .types .type-badge { font-size: 11px; padding: 0 4px; }
 .box-tag {
@@ -986,3 +1002,5 @@ td { border-bottom: 2px solid #ecdcb4; }
   .tracker-main .tracker-left > .box-card { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
   .tracker-main .box-card .box-grid { flex: 1 1 0; min-height: 0; overflow-y: auto; align-content: start; scrollbar-width: thin; }
 }
+[data-theme='dark'] .box-toggle,
+[data-theme='dark'] .box-toggle:hover:not(:disabled) { background: none; }
