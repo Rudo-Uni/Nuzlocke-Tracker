@@ -1,10 +1,11 @@
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { attackOf, matchupOf, type Typing } from '../lib/battle';
 import { fusionStats } from '../lib/infiniteFusion';
-import { findSpecies, loadDetails, type DetailsTable } from '../lib/speciesDetails';
+import { findSpecies } from '../lib/speciesDetails';
 import { StatBars } from './StatBars';
 import { TypeBadge } from './TypeBadge';
+import { useDetails } from './useDetails';
 
 /**
  * Where a hover card's base stats come from: a main-series species (looked up in
@@ -33,6 +34,7 @@ export function MatchupHover({
   stats,
   className,
   label,
+  focusable = true,
   children,
 }: {
   typing: Typing | null;
@@ -40,6 +42,8 @@ export function MatchupHover({
   className: string;
   /** Accessible name, for wrappers (like a sprite) that have no text of their own. */
   label?: string;
+  /** False when the content is a button already, so keyboard users get one stop, not two. */
+  focusable?: boolean;
   children: ReactNode;
 }) {
   const card = useRef<HTMLDivElement>(null);
@@ -80,8 +84,8 @@ export function MatchupHover({
     <div
       ref={card}
       className={className}
-      tabIndex={typing ? 0 : undefined}
-      aria-label={typing ? label : undefined}
+      tabIndex={typing && focusable ? 0 : undefined}
+      aria-label={typing && focusable ? label : undefined}
       onMouseEnter={show}
       onMouseLeave={hide}
       onFocus={show}
@@ -134,27 +138,8 @@ function MatchupDetails({ typing }: { typing: Typing }) {
   );
 }
 
-// Main-series stats are a separate download; start it once, the first time a card needs it.
-let detailsCache: DetailsTable | null = null;
-
 function StatsColumn({ stats }: { stats: HoverStats }) {
-  const [details, setDetails] = useState(detailsCache);
-  const [failed, setFailed] = useState(false);
-  const needsDetails = 'species' in stats && !details;
-  useEffect(() => {
-    if (!needsDetails) return;
-    let live = true;
-    loadDetails()
-      .then((d) => {
-        detailsCache = d;
-        if (live) setDetails(d);
-      })
-      .catch(() => live && setFailed(true));
-    return () => {
-      live = false;
-    };
-  }, [needsDetails]);
-
+  const { details, failed } = useDetails('species' in stats);
   let values: number[] | null = null;
   let note: string | undefined;
   let missing = 'Base stats unknown.';

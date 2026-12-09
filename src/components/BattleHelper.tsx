@@ -1,11 +1,12 @@
 import { useState, type ReactNode } from 'react';
-import { ALL_NAMES, TYPES } from '../lib/data';
-import { avoidFor, fusionTyping, matchupOf, partyWeaknessFor, sendInFor, typingOf, weaknessLevel } from '../lib/battle';
-import { displayName, getEncounter } from '../lib/runs';
+import { ALL_NAMES } from '../lib/data';
+import { avoidFor, fusionTyping, matchupOf, sendInFor, typingOf } from '../lib/battle';
+import { partyTypings } from '../lib/party';
 import type { Run } from '../lib/types';
 import { IF_NAMES, fusionName, plainSpriteName } from '../lib/infiniteFusion';
 import { FusionSprite } from './FusionSprites';
 import { NameInput } from './NameInput';
+import { PartyWeakness } from './PartyWeakness';
 import { Sprite } from './Sprite';
 import { TypeBadge } from './TypeBadge';
 
@@ -16,22 +17,12 @@ export function BattleHelper({ run }: { run: Run }) {
   const [enemyBody, setEnemyBody] = useState('');
   const body = fusions ? enemyBody : '';
 
-  // Party members as typings: fusions get their fused types and go by their
-  // in-game name (Litchum), not "Litwick/Smoochum".
-  const party = run.party
-    .map((id) => {
-      const enc = getEncounter(run, id);
-      if (!fusions) return typingOf(displayName(enc));
-      const t = fusionTyping(enc.pokemon, enc.body);
-      return t && { ...t, name: fusionName(enc.pokemon, enc.body) || t.name };
-    })
-    .filter((t) => !!t);
+  const party = partyTypings(run);
   const enemyTyping = enemy.trim() ? (fusions ? fusionTyping(enemy, body) : typingOf(enemy)) : null;
   const result = enemyTyping ? matchupOf(enemyTyping) : null;
   const send = enemyTyping ? sendInFor(enemyTyping, party) : [];
   const avoid = enemyTyping ? avoidFor(enemyTyping, party) : [];
   const risky = new Set(avoid.map((a) => a.name));
-  const weakness = partyWeaknessFor(party);
 
   return (
     <div className="battle">
@@ -148,40 +139,7 @@ export function BattleHelper({ run }: { run: Run }) {
       </section>
 
 
-      <section className="card">
-        <h2>Party weakness check</h2>
-        {party.length === 0 ? (
-          <p className="muted">Add Pokémon to your party to see shared weaknesses.</p>
-        ) : (
-          <>
-            <div className="weak-grid">
-              {[0, 1, 2].map((i) => (
-                <div key={i} className="weak-cell weak-head">
-                  <span>Type</span>
-                  <span className="n" title="Party members weak to it">Weak</span>
-                  <span className="n" title="Party members that resist it or are immune">Res</span>
-                </div>
-              ))}
-              {TYPES.map((t) => {
-                const { weak, resistOrImmune } = weakness[t];
-                const level = weaknessLevel(weak);
-                return (
-                  <div
-                    key={t}
-                    className={`weak-cell${level ? ` level-${level}` : ''}`}
-                    title={`${t}: ${weak} weak, ${resistOrImmune} resist or immune`}
-                  >
-                    <TypeBadge type={t} />
-                    <span className={`n${weak ? '' : ' zero'}`}>{weak}</span>
-                    <span className={`n${resistOrImmune ? '' : ' zero'}`}>{resistOrImmune}</span>
-                  </div>
-                );
-              })}
-            </div>
-            <p className="muted small">Weak: hits them for 2× or more · Res: resisted or no effect</p>
-          </>
-        )}
-      </section>
+      <PartyWeakness party={party} />
 
     </div>
   );

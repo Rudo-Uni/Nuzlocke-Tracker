@@ -1,10 +1,9 @@
 import { fusionTyping, typingOf } from '../lib/battle';
 import { MAX_PARTY, displayName, getEncounter, runLocations, statusCounts, toggleParty } from '../lib/runs';
 import type { Run } from '../lib/types';
-import { fusionName, plainSpriteName } from '../lib/infiniteFusion';
-import { FusionSprite } from './FusionSprites';
+import { fusionName } from '../lib/infiniteFusion';
+import { MonSprite } from './MonSprite';
 import { MatchupHover, fusionHoverStats } from './MatchupHover';
-import { Sprite } from './Sprite';
 import { PokemonTypes, TYPE_COLORS } from './TypeBadge';
 
 interface Props {
@@ -49,27 +48,7 @@ export function PartyPanel({ run, onChange }: Props) {
             >
               {fusions && <FusionBar head={enc.pokemon} body={enc.body} />}
               <div className="party-sprites">
-                {fusions ? (
-                  // The game's own sprite when the game folder is connected; otherwise head + body.
-                  <FusionSprite
-                    head={enc.pokemon}
-                    body={enc.body}
-                    size={96}
-                    fallback={
-                      enc.body.trim() ? (
-                        <>
-                          <Sprite name={plainSpriteName(enc.pokemon)} size={88} />
-                          <span className="fusion-plus">+</span>
-                          <Sprite name={plainSpriteName(enc.body)} size={88} />
-                        </>
-                      ) : (
-                        <Sprite name={plainSpriteName(enc.pokemon)} />
-                      )
-                    }
-                  />
-                ) : (
-                  <Sprite name={name} />
-                )}
+                <MonSprite enc={enc} fusions={fusions} size={96} />
               </div>
               <div className="party-name">
                 {fusions ? fusionName(enc.pokemon, enc.body) || enc.pokemon.trim() || '?' : enc.nickname || name || '?'}

@@ -10,15 +10,17 @@ import { EncounterTable } from './components/EncounterTable';
 import { GameFolderBar } from './components/FusionSprites';
 import { NewRunForm } from './components/NewRunForm';
 import { PartyPanel } from './components/PartyPanel';
+import { BoxPage } from './components/BoxPage';
 import { PokedexPage } from './components/PokedexPage';
 import { UpdateBanner } from './components/UpdateBanner';
 
 // Which page is open, from the address: "#pokedex/Ralts" is the Pokédex page; anything else is the tracker.
-type Page = { page: 'tracker' } | { page: 'pokedex'; name: string };
+type Page = { page: 'tracker' } | { page: 'box' } | { page: 'pokedex'; name: string };
 
 function readPage(): Page {
   const hash = decodeURIComponent(window.location.hash.slice(1));
   if (hash === 'pokedex' || hash.startsWith('pokedex/')) return { page: 'pokedex', name: hash.slice('pokedex/'.length) };
+  if (hash === 'box') return { page: 'box' };
   return { page: 'tracker' };
 }
 
@@ -36,6 +38,9 @@ export default function App() {
 
   const openTracker = () => {
     window.location.hash = '';
+  };
+  const openBox = () => {
+    window.location.hash = 'box';
   };
   const openPokedex = (name = lastDexName) => {
     window.location.hash = name ? `pokedex/${encodeURIComponent(name)}` : 'pokedex';
@@ -111,6 +116,8 @@ export default function App() {
   const showWelcome = !run || showNewRun;
   // Wide screens: encounters scroll on the left, battle helper fixed on the right.
   const trackerLayout = page.page === 'tracker' && !showWelcome && !!game?.trackTypes;
+  // The box uses the same two-column, no-page-scroll layout: box on the left, team on the right.
+  const boxLayout = page.page === 'box' && !!run;
 
   return (
     <>
@@ -122,11 +129,14 @@ export default function App() {
           <button aria-current={page.page === 'tracker' ? 'page' : undefined} onClick={openTracker}>
             Tracker
           </button>
+          <button aria-current={page.page === 'box' ? 'page' : undefined} onClick={openBox}>
+            Box
+          </button>
           <button aria-current={page.page === 'pokedex' ? 'page' : undefined} onClick={() => openPokedex()}>
             Pokédex
           </button>
         </nav>
-        {page.page === 'tracker' && store.runs.length > 0 && (
+        {(page.page === 'tracker' || page.page === 'box') && store.runs.length > 0 && (
           <select
             className="run-select"
             value={store.activeRunId ?? ''}
@@ -187,9 +197,17 @@ export default function App() {
         </div>
       )}
 
-      <main className={trackerLayout ? 'tracker-main' : undefined}>
+      <main className={trackerLayout || boxLayout ? 'tracker-main' : undefined}>
         {page.page === 'pokedex' ? (
           <PokedexPage name={page.name} onSelect={selectDex} />
+        ) : page.page === 'box' ? (
+          run ? (
+            <BoxPage run={run} onChange={updateRun} />
+          ) : (
+            <div className="welcome">
+              <p className="muted">Start a run on the Tracker tab: the Pokémon you catch will show up here.</p>
+            </div>
+          )
         ) : showWelcome ? (
           <div className="welcome">
             {!run && (
